@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拍照食用手册</title>
+<meta name="claude:search" content="A quick phone photography finder in Chinese, styled like a recipe picker. Tap what you are shooting, where you are, the light and the look you want, and it instantly lists matching camera setups with phone height, tilt, distance, zoom, three steps and a drawn preview. Includes a short basics section, favourites and a random pick. Like a cheat sheet or recipe finder for photo angles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaigbscreen.css">
+<style>
+.stg{--ink:#f1f1f1;--sub:#d6d6d6;--gnd:#5d6064;--mut:#9a9a9a;--line:#34363a;--card:#232427;--bg:#141516;margin-top:22px;background:#141516;color:#eee;border-radius:20px;padding:clamp(14px,2.2vw,22px)}
+.stg-in{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:22px;align-items:start}
+.phn{background:#000;border:9px solid #2a2b2e;border-radius:36px;padding:12px 10px 14px;max-width:330px;margin:0 auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px #0006}
+.pv.sv{max-width:none;border-radius:12px;perspective:none}
+.zp{display:flex;justify-content:center;gap:8px}
+.zp button{width:40px;height:40px;border-radius:50%;background:#26272a;color:#ddd;border:0;font:700 13px Archivo,sans-serif;cursor:pointer}
+.zp button[aria-pressed=true]{background:#f2c94c;color:#111}
+.sht{width:60px;height:60px;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:inset 0 0 0 3px #000;margin:0 auto;cursor:pointer;transition:transform .1s}
+.sht:active{transform:scale(.92)}
+.pv.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:fl .4s ease-out forwards;pointer-events:none}
+@keyframes fl{from{opacity:.95}to{opacity:0}}
+.rd{text-align:center;color:#aaa;font-size:14px;margin-top:10px}.rd b{color:#fff}
+.svw{background:#1d1e20;border-radius:14px;padding:10px 12px}
+.svh{font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}.svh span{font-weight:500;color:#999}
+svg.dg3{width:100%;height:auto;display:block}
+.ctl3{margin-top:12px;display:flex;flex-direction:column;gap:2px}
+.srow{display:grid;grid-template-columns:4.6em minmax(0,1fr) 8.8em;align-items:center;gap:10px}
+.srow .seg{grid-column:2/-1}
+.sl{font-size:14px;color:#bbb}
+.srow output{font:600 14px Archivo,"Noto Sans SC",sans-serif;color:#eee;white-space:nowrap}
+.stg input[type=range]{accent-color:#f2c94c;height:40px}
+.stg .seg button{background:#232427;border-color:#3a3c40;color:#eee;min-height:38px;font-size:14px}
+.stg .seg button[aria-pressed=true]{background:#f2c94c;border-color:#f2c94c;color:#111}
+.stg .seg button[aria-pressed=true] .bd{background:#111;color:#fff}
+.kp{display:flex;gap:8px;align-items:center;font-size:14px;color:#ddd;margin:6px 0}
+.kp input{width:18px;height:18px;accent-color:#f2c94c}
+.coach{margin-top:12px;background:#1d1e20;border-radius:14px;padding:12px 14px}
+.coh{font-weight:800;font-size:15px;margin-bottom:4px}
+.coach p{margin:6px 0;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5}
+.coach p i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;background:#888}
+.coach p.g i{background:#4cc38a}.coach p.w i{background:#f2c94c}.coach p.b i{background:#ff5a4f}.coach p.lt i{background:#9fc3ff}
+.rs{margin-top:10px;background:transparent!important;color:#eee!important;border-color:#444!important}
+.sj{margin-bottom:16px}
+.tvp{margin-top:20px;max-width:560px}
+.dtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px 28px;margin-top:14px}
+.dtg h3{font-size:18px;margin:14px 0 4px}
+main>*{animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.chg a,.fc,.wb .fc{transition:transform .2s,box-shadow .2s}
+.chg a:hover,.wb .fc:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0000001a}
+.hvf{display:flex;flex-direction:column;align-items:center;gap:10px}
+.hvf .phn{max-width:250px;width:100%}
+.hcap{color:#ddd;font-size:15px;text-align:center;min-height:2.4em;transition:opacity .3s}
+#hVF svg{transition:opacity .35s}
+@media(max-width:900px){.stg-in{grid-template-columns:minmax(0,1fr)}.phn{max-width:290px}}
+@media(max-width:480px){.srow{grid-template-columns:3em minmax(0,1fr)}.srow output{grid-column:2}}
+@media(prefers-reduced-motion:reduce){main>*{animation:none}}
+.svs{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+.svs .svw{padding:10px}
+.svs.one{grid-template-columns:minmax(0,1fr)}
+[hidden]{display:none!important}
+.tvw2 svg{width:100%;height:auto;display:block}
+.tg{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.tgb{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid #3a3c40;background:#232427;color:#eee;font-size:14px;cursor:pointer}
+.tgb[aria-pressed=true]{background:#f2c94c;color:#111;border-color:#f2c94c}
+.phn.land{max-width:460px}
+@media(max-width:900px){.svs{grid-template-columns:minmax(0,1fr)}}
+.pv{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:10px;background:#000;perspective:260cqw;container-type:inline-size;width:100%;max-width:420px;margin:0 auto}
+.pv.h{aspect-ratio:4/3;max-width:none}
+.pv>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pv .g{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.33% - .5px),#ffffff70 calc(33.33% - .5px),#ffffff70 calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),#ffffff70 calc(66.66% - .5px),#ffffff70 calc(66.66% + .5px),transparent calc(66.66% + .5px)),linear-gradient(transparent calc(33.33% - .5px),#ffffff70 calc(33.33% - .5px),#ffffff70 calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),#ffffff70 calc(66.66% - .5px),#ffffff70 calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+.pv .zm{position:absolute;left:10px;top:9px;font:700 13px Archivo,sans-serif;color:#fff;display:flex;align-items:center;gap:6px;text-shadow:0 1px 2px #0008}
+.pv .zm::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.btn{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:42px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.seg button .bd{font-size:12px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:999px}
+.bd.g{background:#2f9e6a;color:#fff}.bd.o{background:var(--line);color:var(--ink)}.bd.b{background:#1d1d1f;color:#fff}
+.pv .lo{position:absolute;inset:0;pointer-events:none;transition:background .3s}
+.stg .seg button{background:#232427;border-color:#3a3c40;color:#eee;min-height:38px;font-size:14px}
+.stg .seg button[aria-pressed=true]{background:#f2c94c;border-color:#f2c94c;color:#111}
+.stg .seg button[aria-pressed=true] .bd{background:#111;color:#fff}
+
+/* VOICE everyday, playful and fast, like a recipe picker
+   IDEA "拍照食用手册": tap your ingredients (subject, place, light, look) and get recipes (camera setups)
+   PICTURE each recipe card carries a drawn preview of the photo it produces
+   COLOUR white or near-black ground, ink, one warm accent (#e5322d) for selected chips
+   TYPE Noto Sans SC, emoji as the chip icons (as in the reference)
+   LAYOUT one centred column; chips first, results below; tabs at top on laptop, bottom bar on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1b1b,#efefef);--mut:light-dark(#666,#a3a3a3);--line:light-dark(#e6e6e6,#2c2c2c);--chip:light-dark(#f4f4f4,#1e1e1e);--card:light-dark(#fff,#1a1a1a);--acc:#e5322d;--red:#e5322d;--sub:light-dark(#2a2a2a,#e6e6e6);--gnd:light-dark(#bdbdbd,#5a5d61)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "LXGW WenKai Screen","PingFang SC","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body.lock{overflow:hidden}
+button,input{font-family:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.stg,.stg *{font-family:inherit!important}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,4vw)}
+header{text-align:center;padding:34px 0 8px}
+header h1{font-size:clamp(30px,6vw,44px);font-weight:900;margin:0;letter-spacing:-.02em}
+header p{margin:8px 0 0;color:var(--mut)}
+.tabs{display:flex;justify-content:center;gap:6px;margin:18px 0 6px}
+.tabs button{border:0;background:var(--chip);border-radius:999px;padding:9px 16px;min-height:42px;font-weight:700}
+.tabs button[aria-current=page]{background:var(--ink);color:var(--bg)}
+.srch{display:flex;gap:8px;margin:18px 0 4px}
+.srch input{flex:1;font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.srch input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.grp{margin-top:22px}
+.grp h2{font-size:18px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px 7px 10px;min-height:42px;font-size:15px;transition:transform .12s,background .15s}
+.chip:hover{transform:translateY(-1px)}
+.chip .em{font-size:19px;line-height:1}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:28px 0 12px;padding-top:20px;border-top:1px dashed var(--line)}
+.bar h2{margin:0;font-size:20px}
+.bar h2 small{font-size:14px;color:var(--mut);font-weight:400;margin-left:6px}
+.ctr{display:flex;gap:8px;flex-wrap:wrap}
+.mode{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px}
+.mode button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+.mode button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002;font-weight:700}
+.smb{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;min-height:42px}
+.hint{color:var(--mut);text-align:center;margin:26px 0}
+.lk{border:0;background:none;color:var(--acc);font-weight:700;padding:4px}
+.sub{font-size:16px;margin:10px 0}
+.rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.rc{display:flex;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:10px;align-items:stretch;transition:transform .15s,box-shadow .15s}
+.rc:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0000001c}
+.th{flex:none;width:78px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#000}
+.th.wide{width:96px;aspect-ratio:4/3;align-self:center}
+.th svg,.dpv svg{width:100%;height:100%;display:block}
+.rb{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rb b{font-size:17px;line-height:1.3}
+.st{color:#e0a100}
+.cm{display:flex;flex-wrap:wrap;gap:4px}
+.cm em{font-style:normal;font-size:12.5px;background:var(--chip);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.tgs{display:flex;flex-wrap:wrap;gap:4px}
+.tgs i{font-style:normal;font-size:12px;color:var(--acc)}
+#dlg{position:fixed;inset:0;background:#000a;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
+#dlg[hidden]{display:none}
+.dc{position:relative;background:var(--bg);border-radius:22px;max-width:780px;width:100%;max-height:92vh;overflow:auto;padding:22px;animation:pop .2s ease}
+@keyframes pop{from{transform:translateY(16px);opacity:0}}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);font-size:18px}
+.dg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:start}
+.dpv{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#000}
+.dpv.wide{aspect-ratio:4/3}
+.grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.2%,#fff7 33.2%,#fff7 33.5%,transparent 33.5%,transparent 66.5%,#fff7 66.5%,#fff7 66.8%,transparent 66.8%),linear-gradient(transparent 33.2%,#fff7 33.2%,#fff7 33.5%,transparent 33.5%,transparent 66.5%,#fff7 66.5%,#fff7 66.8%,transparent 66.8%)}
+.dc h2{font-size:28px;margin:0 0 12px;padding-right:40px;line-height:1.2}
+.dcam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dcam div{background:var(--chip);border-radius:12px;padding:8px 12px}
+.dcam span{display:block;font-size:13px;color:var(--mut)}
+.dcam b{font-size:17px}
+.dc ol{padding-left:22px;margin:16px 0 10px}
+.dc li{margin:6px 0}
+.no{background:light-dark(#fff1ef,#2a1a18);border-radius:12px;padding:10px 12px;margin:10px 0}
+.dtags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.dtags i{font-style:normal;font-size:13px;background:var(--chip);border-radius:999px;padding:2px 10px}
+.da{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.btn[aria-pressed=true]{background:#e0a100;border-color:#e0a100;color:#fff}
+.lc{border:1.5px solid var(--line);border-radius:16px;margin-top:12px;background:var(--card)}
+.lc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:14px 16px;align-items:center}
+.lc summary::-webkit-details-marker{display:none}
+.lc .em{font-size:28px;grid-row:span 2}
+.lc summary b{font-size:18px}
+.lc .k{color:var(--mut);font-size:15px}
+.lb{padding:0 16px 14px}
+.lb ul{margin:6px 0 0;padding-left:20px}
+.lb li{margin:5px 0}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 10px}
+.lv figure{margin:0}
+.mini{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#000}
+.mini svg{width:100%;height:100%;display:block}
+.lv figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
+#jump{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:15;border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:999px;padding:12px 20px;box-shadow:0 8px 22px #0004;min-height:46px}
+@media(max-width:640px){#jump{bottom:calc(76px + env(safe-area-inset-bottom))}}
+
+.real{display:block;text-align:center;margin-top:8px;font-weight:700;color:var(--acc);text-decoration:none;font-size:15px;padding:6px}
+.pd{margin:10px 0;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+.pd summary{cursor:pointer;font-weight:700}
+.pd ul{list-style:none;margin:8px 0 2px;padding:0}
+.pd li{display:flex;gap:8px;margin:5px 0;font-size:15px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.sth{font-size:20px;margin:22px 0 0}
+#dstage .stg{margin-top:12px}
+.cl1{margin-left:auto;border:0;background:none;color:var(--mut);font-size:13px;font-weight:400;padding:6px}
+.lsim h2{font-size:22px;margin:22px 0 0}
+.lv.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini{position:relative}
+.mini .lo{position:absolute;inset:0;pointer-events:none}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:6px 0 10px}
+.pr b{display:block;margin-bottom:6px}
+.dc{max-width:980px}
+@media(max-width:900px){.stg .vfw{position:sticky;top:-18px;z-index:3;background:#141516;padding:6px 0 8px;margin:0 -4px}.stg .phn{max-width:200px;padding:6px 6px 8px;border-width:5px;border-radius:24px;gap:6px}.stg .sht{display:none}.stg .zp button{width:34px;height:34px}.stg .rd{margin-top:4px}.stg .tg{margin-top:4px}}
+.ms{font-size:12px;color:var(--mut)}
+.sub small{font-weight:400;color:var(--mut);font-size:14px;margin-left:4px}
+.mexp{font-size:13px;color:var(--mut);margin:-4px 0 14px}
+.dc .dg{grid-template-columns:minmax(0,1fr);max-width:720px}
+.hw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;margin:6px 0 10px}
+.hw.three{grid-template-columns:minmax(0,.75fr) minmax(0,1.15fr) minmax(0,.8fr)}
+.hp{margin:0;background:var(--chip);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.hp figcaption{font-weight:700;font-size:16px}
+.hsv{background:var(--card);border-radius:12px;padding:6px}
+.hsv svg{width:100%;height:auto;display:block}
+.hp .dcam div{background:var(--card)}
+@media(max-width:760px){.hw,.hw.three{grid-template-columns:minmax(0,1fr)}.hp .dpv{max-width:240px;margin:0 auto;width:100%}.hp .dpv.wide{max-width:none}}
+.cmp{border:2px solid var(--acc);border-radius:20px;padding:16px;margin:0 0 26px;background:var(--card)}
+.cmph span{font-size:14px;font-weight:700;color:var(--acc)}
+.cmph h3{font-size:22px;margin:4px 0 12px;line-height:1.35}
+.cmp .dpv{position:relative}
+.cmp .dpv .lo{position:absolute;inset:0;pointer-events:none}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:6px}
+.sc{background:var(--chip);border-radius:14px;padding:12px 14px}
+.sc h4{margin:0 0 6px;font-size:16px;line-height:1.4}
+.sc ul{margin:0;padding-left:18px}
+.sc li{margin:4px 0;font-size:15.5px}
+.sc.wn{background:light-dark(#fff1ef,#2a1a18)}
+.secs .pd{grid-column:1/-1;margin:0}
+#cstage .stg{margin-top:12px}
+footer{text-align:center;color:var(--mut);font-size:13px;margin:40px 0 20px}
+@media(max-width:640px){.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:20;justify-content:space-around}.tabs button{flex:1}.dg{grid-template-columns:minmax(0,1fr)}.dpv{max-width:260px;margin:0 auto;width:100%}.dc{padding:18px;max-height:94vh}.lv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>📸 拍照食用手册</h1><p>选一下拍什么、在哪、什么光、想要什么效果，马上告诉你手机怎么拿。共 <b id="total"></b> 个拍法。</p></header>
+<nav class="tabs" aria-label="页面"><button type="button" data-t="find" aria-current="page">🔍 找拍法</button><button type="button" data-t="learn" aria-current="false">📖 入门</button><button type="button" data-t="fav" aria-current="false">⭐ 收藏</button></nav>
+<main>
+<div id="find">
+<div class="srch"><input id="q" type="search" placeholder="一句话找拍法，比如：海边 情侣 日落" aria-label="搜索拍法"></div>
+<div id="chipsw"></div>
+<div class="bar" id="resbar"><h2>🎬 来看看这些拍法<small id="cnt"></small></h2><div class="ctr"><div class="mode" role="group" aria-label="匹配方式"><button type="button" data-m="loose" aria-pressed="true">宽松匹配</button><button type="button" data-m="strict" aria-pressed="false">严格匹配</button></div><button type="button" class="smb" id="rnd">🎲 随便来一个</button><button type="button" class="smb" id="clr">🧹 清空</button></div></div>
+<p class="mexp">“拍什么”一定要对上；其他条件：宽松匹配是对上一个就显示，严格匹配是每一组都要对上。</p><div id="res"></div>
+</div>
+<div id="learnp" hidden><p class="hint" style="margin:18px 0 6px">先玩一下模拟器，再看 11 张卡片，就入门了。</p><div id="learn"></div></div>
+<div id="favp" hidden><div id="fav"></div></div>
+</main>
+<footer>所有图都是按真实机位算出来的示意图 · 菜单名称因手机品牌略有不同</footer>
+</div>
+<button type="button" id="jump" hidden></button>
+<div id="dlg" hidden></div>
+<script>
+{
+const RAD=Math.PI/180;
+const LT={
+front:{zh:'顺光',en:'Front',fx:'光从你身后照向被拍的东西。很亮、颜色鲜艳，但比较平。人容易被晒得眯眼。',a:20,lt:'sun'},
+side:{zh:'侧光',en:'Side',fx:'光从侧面来，一半亮一半暗，很立体、有质感。',a:90,lt:'sun'},
+back:{zh:'逆光',en:'Back',fx:'光在被拍的东西后面。边缘有一圈光，很有氛围；正面会偏暗，要把曝光拉亮。',a:180,lt:'sun'},
+top:{zh:'正午顶光',en:'Overhead',fx:'太阳在头顶。人的眼睛、鼻子下面会有很深的黑影，颜色也很平。',a:0,lt:'top'},
+shade:{zh:'阴影里 / 阴天',en:'Open shade',fx:'光很柔，几乎没有硬影子，皮肤最干净。站在树荫或屋檐阴影的边上，脸朝向亮的那一边。',a:20,lt:'none'},
+golden:{zh:'黄金时刻',en:'Golden hour',fx:'日出后、日落前一小时：光又低又暖，从侧面照过来，皮肤颜色最好看，影子也长。',a:80,lt:'sun'},
+window:{zh:'窗边光',en:'Window',fx:'室内靠窗，光从侧前方来，又柔又亮。最好用的光。',a:70,lt:'window'}
+};
+const LO={shade:'linear-gradient(rgba(205,218,235,.14),rgba(205,218,235,.14))',golden:'linear-gradient(90deg,rgba(40,20,10,.24),rgba(255,170,90,.12) 50%,rgba(255,190,110,.34))',blue:'linear-gradient(rgba(50,80,170,.34),rgba(50,80,170,.2))',front:'linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08))',side:'linear-gradient(90deg,rgba(255,236,200,.22),rgba(0,0,0,0) 45%,rgba(10,10,30,.42))',back:'radial-gradient(circle at 50% 6%,rgba(255,232,170,.8),rgba(255,232,170,0) 46%),linear-gradient(rgba(30,15,25,.38),rgba(30,15,25,.38))',top:'linear-gradient(rgba(255,255,235,.35),rgba(255,255,235,0) 35%,rgba(0,0,0,.28))',window:'linear-gradient(90deg,rgba(255,246,232,.3),rgba(0,0,0,0) 50%,rgba(30,20,10,.3))'};
+const POSE={
+stand:{aL:[-10,-5],aR:[10,5],lL:[-4,-2],lR:[4,2]},
+contra:{lean:-4,aL:[-8,-2],aR:[45,-40],lL:[-3,0],lR:[16,-6]},
+pocket:{aL:[-25,30],aR:[25,-30],lL:[-5,-2],lR:[6,2]},
+walk:{lean:2,aL:[22,30],aR:[-22,-12],lL:[-20,-5],lR:[22,8]},
+hold:{lean:2,aL:[-18,-10],aR:[30,15],lL:[-18,-4],lR:[20,6]},
+lean:{lean:10,aL:[-6,6],aR:[40,20],lL:[-4,-2],lR:[8,4]},
+jump:{aL:[-150,-165],aR:[150,165],lL:[-18,40],lR:[26,-34],hy:-12},
+hair:{lean:-3,aL:[-10,-4],aR:[150,-120],lL:[-3,0],lR:[16,-6],hd:-.6},
+sit:{lean:-4,sit:1,aL:[10,40],aR:[30,70],lL:[80,6],lR:[74,-2]},
+look:{aL:[-10,-5],aR:[12,6],lL:[-6,-2],lR:[10,6],hd:1},
+turn:{back:1,turn:1,aL:[-12,-6],aR:[12,6],lL:[-4,-2],lR:[6,2]},
+mirror:{aL:[-8,-2],aR:[60,-150],lL:[-3,0],lR:[16,-6]}
+};
+const sh=(o,k,v)=>o&&o[k]!=null?o[k]:v;
+/* ---------- articulated figure ---------- */
+const MUTE={'#e5322d':'#a9473c','#f2c94c':'#c4a052','#3a7bd5':'#3f5d7d','#2f9e6a':'#5b7d63','#8e6bd8':'#76688c','#7a5c8f':'#56495f','#ff7a45':'#b96b43','#2d3a4f':'#2f3a48','#5b4a3a':'#5a4b3d'};
+const mu=c=>MUTE[c]||c;
+const shade=(c,k)=>{const n=parseInt(c.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*k);g=Math.round(g*k);b=Math.round(b*k);return '#'+((1<<24)+(Math.min(255,r)<<16)+(Math.min(255,g)<<8)+Math.min(255,b)).toString(16).slice(1)};
+function fig(f){
+ const P=POSE[f.p||'stand'],sil=f.sil,col=x=>sil?'#17110f':x;
+ const skin=col(f.sk||'#d4a184'),skinD=col('#b07f63'),hair=col(f.hc||'#2a211c'),sb=mu(f.sh||'#e5322d'),shirt=col(sb),shirtD=col(shade(sb,.72)),pb=mu(f.pa||'#2d3a4f'),pants=col(pb),pantsD=col(shade(pb,.75)),shoe=col('#1b1b1d');
+ const back=f.back||P.back,hd=sh(f,'hd',P.hd||0);
+ const ln=(P.lean||0)*RAD,hx=0,hy=P.sit?-26:-48+(P.hy||0),T=31;
+ const nx=hx+T*Math.sin(ln),ny=hy-T*Math.cos(ln),hcx=nx+9.6*Math.sin(ln),hcy=ny-9.6*Math.cos(ln);
+ const F=v=>v.toFixed(1);
+ const limb=(x,y,a,b,l1,l2,c,w)=>{const ex=x+l1*Math.sin(a*RAD),ey=y+l1*Math.cos(a*RAD),px=ex+l2*Math.sin(b*RAD),py=ey+l2*Math.cos(b*RAD);return{d:'<path d="M'+F(x)+' '+F(y)+'L'+F(ex)+' '+F(ey)+'L'+F(px)+' '+F(py)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>',x:px,y:py}};
+ const arm=(side,an,c)=>{const r=limb(nx+side*7.2,ny+2.6,an[0],an[1],13,12,c,4.6);return r.d+'<ellipse cx="'+F(r.x)+'" cy="'+F(r.y)+'" rx="1.9" ry="2.3" fill="'+skin+'"/>'};
+ const leg=(side,an,c)=>{const r=limb(hx+side*3.3,hy,an[0],an[1],24,24,c,6.2);return r.d+'<ellipse cx="'+F(r.x+1.6)+'" cy="'+F(r.y+1.2)+'" rx="3.8" ry="1.8" fill="'+shoe+'"/>'};
+ let s='<g transform="translate('+(f.x||0)+' '+sh(f,'fy',100)+') scale('+((f.flip?-1:1)*sh(f,'sc',1))+' '+sh(f,'sc',1)+')">';
+ if(f.lh&&!back)s+='<path d="M'+F(hcx-6.3)+' '+F(hcy-2)+'Q'+F(hcx-7.4)+' '+F(hcy+12)+' '+F(hcx-4)+' '+F(hcy+14)+'H'+F(hcx+4)+'Q'+F(hcx+7.4)+' '+F(hcy+12)+' '+F(hcx+6.3)+' '+F(hcy-2)+'z" fill="'+hair+'"/>';
+ s+=arm(-1,P.aL,shirtD);
+ s+='<path d="M'+F(hx-6.4)+' '+F(hy-2)+'H'+F(hx+6.4)+'L'+F(hx+4)+' '+F(hy+6)+'H'+F(hx-4)+'z" fill="'+pants+'"/>';
+ s+=leg(-1,P.lL,pantsD)+leg(1,P.lR,pants);
+ const sL=[nx-8,ny+1],sR=[nx+8,ny+1];
+ s+='<path d="M'+F(sL[0])+' '+F(sL[1])+'Q'+F(nx)+' '+F(ny-1.5)+' '+F(sR[0])+' '+F(sR[1])+'Q'+F(nx+8.6)+' '+F(ny+14)+' '+F(hx+5.4)+' '+F(hy-8)+'L'+F(hx+6.6)+' '+F(hy+1)+'H'+F(hx-6.6)+'L'+F(hx-5.4)+' '+F(hy-8)+'Q'+F(nx-8.6)+' '+F(ny+14)+' '+F(sL[0])+' '+F(sL[1])+'z" fill="'+shirt+'"/>';
+ s+='<path d="M'+F(nx+1)+' '+F(ny)+'L'+F(sR[0])+' '+F(sR[1])+'Q'+F(nx+8.6)+' '+F(ny+14)+' '+F(hx+5.4)+' '+F(hy-8)+'L'+F(hx+6.6)+' '+F(hy+1)+'H'+F(hx+1.5)+'z" fill="#000" opacity=".13"/>';
+ s+='<path d="M'+F(hx-6.4)+' '+F(hy-1.2)+'H'+F(hx+6.4)+'" stroke="'+shade(sb,.55)+'" stroke-width="1.2" opacity="'+(sil?0:.7)+'"/>';
+ s+='<path d="M'+F(nx)+' '+F(ny+1)+'L'+F(hcx)+' '+F(hcy+4)+'" stroke="'+skin+'" stroke-width="3.6" stroke-linecap="round"/>';
+ if(!back)s+='<path d="M'+F(nx-2.6)+' '+F(ny)+'L'+F(nx)+' '+F(ny+4.2)+'L'+F(nx+2.6)+' '+F(ny)+'z" fill="'+skin+'"/>';
+ if(back&&!P.turn)s+=arm(1,P.aR,shirt);
+ if(back&&!P.turn){s+='<ellipse cx="'+F(hcx)+'" cy="'+F(hcy)+'" rx="5.9" ry="6.8" fill="'+hair+'"/>';if(f.lh)s+='<path d="M'+F(hcx-6)+' '+F(hcy)+'Q'+F(hcx-6.8)+' '+F(hcy+13)+' '+F(hcx)+' '+F(hcy+15)+'Q'+F(hcx+6.8)+' '+F(hcy+13)+' '+F(hcx+6)+' '+F(hcy)+'z" fill="'+hair+'"/>'}
+ else{
+  const fx=hcx+hd*1.4;
+  s+='<ellipse cx="'+F(hcx)+'" cy="'+F(hcy)+'" rx="5.6" ry="6.7" fill="'+skin+'"/>';
+  s+='<path d="M'+F(hcx+1+hd)+' '+F(hcy-6.5)+'A5.6 6.7 0 0 1 '+F(hcx+1+hd)+' '+F(hcy+6.6)+'Q'+F(hcx+4)+' '+F(hcy)+' '+F(hcx+1+hd)+' '+F(hcy-6.5)+'z" fill="'+skinD+'" opacity=".45"/>';
+  if(P.turn)s+='<ellipse cx="'+F(hcx-1.2)+'" cy="'+F(hcy-.6)+'" rx="5.2" ry="6.6" fill="'+hair+'"/>';
+  else s+='<path d="M'+F(hcx-5.8)+' '+F(hcy+.5)+'Q'+F(hcx-6.8)+' '+F(hcy-8.4)+' '+F(hcx+.4)+' '+F(hcy-7.6)+'Q'+F(hcx+6.8)+' '+F(hcy-7.4)+' '+F(hcx+5.8)+' '+F(hcy+.5)+'Q'+F(hcx+4.6)+' '+F(hcy-4.2)+' '+F(fx+1.2)+' '+F(hcy-4.4)+'Q'+F(fx-2.8)+' '+F(hcy-3.4)+' '+F(hcx-5.8)+' '+F(hcy+.5)+'z" fill="'+hair+'"/>';
+ }
+ if(!back||P.turn)s+=arm(1,P.aR,shirt);
+ return s+'</g>';
+}
+/* ---------- seeded random ---------- */
+const rnd=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+/* ---------- result preview: people ---------- */
+function frame(svg,h,z){return '<div class="pv'+(h?' h':'')+'">'+svg+'<i class="g"></i><span class="zm">'+(z||'1x')+'</span></div>'}
+/* ---------- 3D camera engine: every preview is projected from the real geometry ---------- */
+const FOCAL=z=>26*z;
+const VFOV=z=>2*Math.atan(34.6/2/FOCAL(z));
+let GID=0;
+function mkCam(o,W,H){
+ W=W||300;H=H||400;const z=o.z||1,fl=FOCAL(z),LS=34.6,SS=25.95;let ve,ho;if(H>=W){if(W/H<=SS/LS){ve=LS;ho=LS*W/H}else{ho=SS;ve=SS*H/W}}else{if(H/W<=SS/LS){ho=LS;ve=LS*H/W}else{ve=SS;ho=SS*W/H}}const tv=ve/2/fl,th=ho/2/fl,phi=-(o.t||0)*RAD,c=Math.cos(phi),s=Math.sin(phi),h=o.h,cx=o.cx||0;
+ const C={W,H,tv,th,phi,h,z,
+  cv:p=>{const Y=p[1]-h,Zz=p[2];return [Zz*c+Y*s,-Zz*s+Y*c,p[0]-cx]},
+  pc:q=>[W/2+q[2]/q[0]/th*W/2,H/2-q[1]/q[0]/tv*H/2,(H/2)/tv/q[0],q[0]],
+  hz:H/2+Math.tan(phi)/tv*H/2};
+ C.p=pt=>{const q=C.cv(pt);return q[0]>.02?C.pc(q):null};
+ return C;
+}
+const F1=v=>v.toFixed(1);
+function clipN(qs,n){const out=[];for(let i=0;i<qs.length;i++){const a=qs[i],b=qs[(i+1)%qs.length],ia=a[0]>=n,ib=b[0]>=n;if(ia)out.push(a);if(ia!==ib){const t=(n-a[0])/(b[0]-a[0]);out.push([n,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t])}}return out}
+function P3(C,pts,fill,extra){let q=clipN(pts.map(C.cv),.05);if(q.length<3)return '';q=q.map(C.pc);return '<path d="M'+q.map(v=>F1(v[0])+' '+F1(v[1])).join('L')+'z" fill="'+fill+'"'+(extra||'')+'/>'}
+function L3(C,a,b,w,col,op){let qa=C.cv(a),qb=C.cv(b);if(qa[0]<.05&&qb[0]<.05)return '';if(qa[0]<.05){const t=(.05-qa[0])/(qb[0]-qa[0]);qa=qa.map((v,i)=>v+(qb[i]-v)*t)}if(qb[0]<.05){const t=(.05-qb[0])/(qa[0]-qb[0]);qb=qb.map((v,i)=>v+(qa[i]-v)*t)}const pa=C.pc(qa),pb=C.pc(qb),sw=w*(pa[2]+pb[2])/2;return '<path d="M'+F1(pa[0])+' '+F1(pa[1])+'L'+F1(pb[0])+' '+F1(pb[1])+'" stroke="'+col+'" stroke-width="'+F1(Math.max(.4,sw))+'" stroke-linecap="round"'+(op?' opacity="'+op+'"':'')+'/>'}
+function E3(C,x,y,z,rx,ry,fill,op){const p=C.p([x,y,z]);if(!p)return '';const W=rx*p[2],Hh=ry*p[2];if(p[0]+W<-40||p[0]-W>C.W+40||p[1]+Hh<-40||p[1]-Hh>C.H+40)return '';return '<ellipse cx="'+F1(p[0])+'" cy="'+F1(p[1])+'" rx="'+F1(W)+'" ry="'+F1(Hh)+'" fill="'+fill+'"'+(op?' opacity="'+op+'"':'')+'/>'}
+function G3(C,x,y,z,rx,rz,fill,op,rot){const pts=[];const a0=(rot||0)*RAD;for(let i=0;i<12;i++){const a=i/12*Math.PI*2,u=Math.cos(a)*rx,v=Math.sin(a)*rz;pts.push([x+u*Math.cos(a0)-v*Math.sin(a0),y,z+u*Math.sin(a0)+v*Math.cos(a0)])}return P3(C,pts,fill,op?' opacity="'+op+'"':'')}
+function Q3(C,x0,x1,y0,y1,z,fill,extra){return P3(C,[[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],fill,extra)}
+function hull(ps){ps=ps.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const p of ps){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of ps.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))}
+/* ---------- 3D poses (metres; x right, y up, z away from camera) ---------- */
+const PB={head:[0,1.535,0],neck:[0,1.42,0],shL:[-.17,1.385,0],shR:[.17,1.385,0],elL:[-.235,1.11,.01],elR:[.235,1.11,.01],haL:[-.265,.86,0],haR:[.265,.86,0],hip:[0,.93,0],hpL:[-.09,.9,0],hpR:[.09,.9,0],knL:[-.1,.49,-.01],knR:[.1,.49,-.01],ftL:[-.11,.04,-.04],ftR:[.11,.04,-.04]};
+const CONTRA={hpL:[-.07,.91,0],hpR:[.11,.89,0],knL:[-.08,.49,-.01],ftL:[-.07,.04,-.04],knR:[.05,.5,-.09],ftR:[.02,.04,-.1],shL:[-.17,1.395,0],shR:[.17,1.375,0]};
+const P3D={
+stand:{},
+contra:Object.assign({},CONTRA,{elR:[.33,1.12,.03],haR:[.2,.95,0]}),
+pocket:{elL:[-.3,1.1,.03],haL:[-.17,.9,-.05],elR:[.3,1.1,.03],haR:[.17,.9,-.05]},
+tight:{elL:[-.2,1.11,0],haL:[-.19,.86,-.02],elR:[.2,1.11,0],haR:[.19,.86,-.02]},
+walk:{knL:[-.1,.5,-.17],ftL:[-.1,.04,-.31],knR:[.1,.47,.07],ftR:[.11,.11,.27],elL:[-.23,1.1,.1],haL:[-.24,.86,.2],elR:[.23,1.1,-.1],haR:[.24,.87,-.2]},
+hold:{knL:[-.1,.5,-.17],ftL:[-.1,.04,-.31],knR:[.1,.47,.07],ftR:[.11,.11,.27],elL:[-.23,1.1,.1],haL:[-.24,.86,.2],elR:[.31,1.1,-.02],haR:[.39,.92,-.04]},
+hair:Object.assign({},CONTRA,{elR:[.33,1.47,.03],haR:[.13,1.61,.04]}),
+look:{hd:1},
+lean:{head:[0,1.53,-.07],neck:[0,1.42,-.035],elR:[.2,1.12,-.14],haR:[.14,1.0,-.3],elL:[-.2,1.12,-.1],haL:[-.15,1.0,-.26]},
+jump:{dy:.38,elL:[-.33,1.68,0],haL:[-.44,1.93,0],elR:[.33,1.68,0],haR:[.44,1.93,0],knL:[-.13,.52,-.1],ftL:[-.13,.22,.2],knR:[.13,.52,-.1],ftR:[.13,.22,.2]},
+sit:{head:[0,1.085,.03],neck:[0,.97,.03],shL:[-.17,.935,.03],shR:[.17,.935,.03],elL:[-.23,.69,-.06],haL:[-.16,.55,-.3],elR:[.23,.69,-.06],haR:[.16,.55,-.3],hip:[0,.48,0],hpL:[-.09,.47,0],hpR:[.09,.47,0],knL:[-.12,.5,-.44],knR:[.12,.5,-.44],ftL:[-.13,.04,-.5],ftR:[.13,.04,-.5]},
+mirror:Object.assign({},CONTRA,{elR:[.3,1.22,-.12],haR:[.09,1.47,-.22]})
+};
+function joints(pose){const o=P3D[pose]||{},J={};for(const k in PB)J[k]=(o[k]||PB[k]).slice();const dy=o.dy||0;if(dy)for(const k in J)J[k][1]+=dy;
+ const sh=(a,dx,dy2,dz)=>[a[0]+dx,a[1]+dy2,a[2]+dz];
+ J.tor=[sh(J.shL,-.04,.01,-.09),sh(J.shL,-.04,.01,.09),sh(J.shR,.04,.01,-.09),sh(J.shR,.04,.01,.09),sh(J.hpL,-.085,0,-.1),sh(J.hpL,-.085,0,.1),sh(J.hpR,.085,0,-.1),sh(J.hpR,.085,0,.1),[(J.shL[0]+J.hpL[0])/2-.035,(J.shL[1]+J.hpL[1])/2,-.09],[(J.shR[0]+J.hpR[0])/2+.035,(J.shR[1]+J.hpR[1])/2,-.09]];
+ return {J,hd:o.hd||0}}
+function person3(C,f,D){
+ const pj=joints(f.p||'stand'),J=pj.J,yaw=(f.yaw||0)*RAD,cy=Math.cos(yaw),sy=Math.sin(yaw),X=f.x||0,Z=D+(f.z||0),sc=f.sc||1;
+ const T=a0=>{const a=f.mx?[-a0[0],a0[1],a0[2]]:a0;return [X+(a[0]*cy-a[2]*sy)*sc,a[1]*sc,Z+(a[0]*sy+a[2]*cy)*sc]};
+ const LK=f.lk||'front',BK=LK==='back'&&!f.sil,sil=f.sil,col=x=>sil?'#17110f':(BK?shade(x,.66):x);
+ const SH={front:{s:1,op:.08},side:{s:-1,op:.34},window:{s:-1,op:.24},golden:{s:-1,op:.26},shade:{s:1,op:.05},back:{s:1,op:.06},top:{s:1,op:.1}}[LK]||{s:1,op:.1};
+ const skin=col(f.sk||'#d9a98a'),skinD=col('#b8846a'),hair=col(f.hc||'#2a211c'),hairL=col(shade(f.hc||'#2a211c',1.6)),sb=mu(f.sh||'#a9473c'),shirt=col(sb),shirtD=col(shade(sb,.74)),pb=mu(f.pa||'#2f3a48'),pants=col(pb),pantsD=col(shade(pb,.76)),shoe=col('#1b1b1d');
+ const W={};for(const k in J)if(k!=='tor')W[k]=T(J[k]);
+ const back=Math.cos(yaw)<-.25||f.back,dep=p=>C.cv(p)[0],F=F1,parts=[];
+ const dk=SH.s<0?'L':'R';
+ /* tapered segment */
+ const tseg=(a,b,wa,wb,c)=>{const pa=C.p(a),pb2=C.p(b);if(!pa||!pb2)return '';const ra=wa*pa[2]/2*sc,rb=wb*pb2[2]/2*sc;let dx=pb2[0]-pa[0],dy=pb2[1]-pa[1];const l=Math.hypot(dx,dy)||1;const nx=-dy/l,ny=dx/l;
+  return '<path d="M'+F(pa[0]+nx*ra)+' '+F(pa[1]+ny*ra)+'L'+F(pb2[0]+nx*rb)+' '+F(pb2[1]+ny*rb)+'L'+F(pb2[0]-nx*rb)+' '+F(pb2[1]-ny*rb)+'L'+F(pa[0]-nx*ra)+' '+F(pa[1]-ny*ra)+'z" fill="'+c+'"/><circle cx="'+F(pa[0])+'" cy="'+F(pa[1])+'" r="'+F(ra)+'" fill="'+c+'"/><circle cx="'+F(pb2[0])+'" cy="'+F(pb2[1])+'" r="'+F(rb)+'" fill="'+c+'"/>'};
+ /* legs */
+ for(const sd of['L','R']){const c=sd===dk?pantsD:pants,hp=W['hp'+sd],kn=W['kn'+sd],ft=W['ft'+sd];
+  parts.push({d:(dep(hp)+dep(kn)+dep(ft))/3,s:tseg(hp,kn,.155,.11,c)+tseg(kn,ft,.105,.07,c)});
+  const toe=[ft[0]+(ft[0]-X)*.08,ft[1]-.01,ft[2]-.08];parts.push({d:dep(ft)-.002,s:tseg([ft[0],ft[1],ft[2]+.03],toe,.085,.075,shoe)})}
+ /* torso silhouette from elliptical cross-sections */
+ const lv=(t)=>{const n=J.neck,h=J.hip;return [n[0]+(h[0]-n[0])*t,n[1]+(h[1]-n[1])*t,n[2]+(h[2]-n[2])*t]};
+ const LV=[[0.06,.19,.1],[.2,.185,.12],[.48,.15,.105],[.72,.15,.1],[1.02,.175,.11]];
+ const Lp=[],Rp=[],Mp=[];for(const v of LV){const c0=lv(v[0]);let mn=null,mx=null;for(let i=0;i<14;i++){const a=i/14*Math.PI*2,p=C.p(T([c0[0]+Math.cos(a)*v[1],c0[1],c0[2]+Math.sin(a)*v[2]]));if(!p)continue;if(!mn||p[0]<mn[0])mn=p;if(!mx||p[0]>mx[0])mx=p}const m=C.p(T(c0));if(mn&&mx&&m){Lp.push(mn);Rp.push(mx);Mp.push(m)}}
+ let torso='';
+ if(Lp.length===LV.length){const nk=C.p(T([J.neck[0],J.neck[1]+.03,J.neck[2]]));const sm=pts=>{let d='';for(let i=0;i<pts.length;i++){const p=pts[i];if(i===0)d+='L'+F(p[0])+' '+F(p[1]);else{const q=pts[i-1];d+='Q'+F(q[0])+' '+F(q[1])+' '+F((q[0]+p[0])/2)+' '+F((q[1]+p[1])/2)}}const l=pts[pts.length-1];return d+'L'+F(l[0])+' '+F(l[1])};
+  const path='M'+F(nk[0])+' '+F(nk[1])+sm(Lp)+sm(Rp.slice().reverse())+'z';
+  if(f.dress){const dp=[[-.19,.98,-.12],[.19,.98,-.12],[-.19,.98,.12],[.19,.98,.12],[-.33,.38,-.2],[.33,.38,-.2],[-.33,.38,.2],[.33,.38,.2]].map(a=>C.p(T(a))).filter(Boolean);if(dp.length>3){const hd2=hull(dp.map(v=>[v[0],v[1]]));torso+='<path d="M'+hd2.map(v=>F(v[0])+' '+F(v[1])).join('L')+'z" fill="'+col(mu(f.dress))+'"/>'}}
+  torso+='<path d="'+path+'" fill="'+shirt+'"/>';
+  if(!sil){const side=SH.s>0?Rp:Lp;torso+='<path d="M'+F(nk[0])+' '+F(nk[1])+sm(side)+sm(Mp.slice().reverse())+'z" fill="#000" opacity="'+SH.op+'"/>';
+   if(!back){const a=Lp[4],b=Rp[4];torso+='<path d="M'+F(a[0])+' '+F(a[1]-(b[0]-a[0])*.04)+'L'+F(b[0])+' '+F(b[1]-(b[0]-a[0])*.04)+'" stroke="'+shade(sb,.55)+'" stroke-width="'+F(Math.max(.6,(b[0]-a[0])*.03))+'" opacity=".7"/>';
+    const n0=C.p(T([J.neck[0]-.05,J.neck[1]+.01,J.neck[2]-.06])),n1=C.p(T([J.neck[0],J.neck[1]-.08,J.neck[2]-.1])),n2=C.p(T([J.neck[0]+.05,J.neck[1]+.01,J.neck[2]-.06]));if(n0&&n1&&n2)torso+='<path d="M'+F(n0[0])+' '+F(n0[1])+'L'+F(n1[0])+' '+F(n1[1])+'L'+F(n2[0])+' '+F(n2[1])+'z" fill="'+skin+'"/>'}}}
+ parts.push({d:dep(T(lv(.5))),s:torso});
+ /* arms */
+ const td=dep(T(lv(.45)));
+ for(const sd of['L','R']){const c=sd===dk?shirtD:shirt,sh=W['sh'+sd],el=W['el'+sd],ha=W['ha'+sd];let s=tseg(sh,el,.09,.072,c)+tseg(el,ha,.07,.055,c);const hp=C.p(ha);if(hp)s+='<ellipse cx="'+F(hp[0])+'" cy="'+F(hp[1]+hp[2]*.012)+'" rx="'+F(hp[2]*.036*sc)+'" ry="'+F(hp[2]*.048*sc)+'" fill="'+skin+'"/>';
+  const front=dep(el)<dep(T([J['el'+sd][0],J['el'+sd][1],0]))-.01;let d=Math.min((dep(sh)+dep(el)+dep(ha))/3,td+(front?-.01:.01));if(back)d=td-.01;parts.push({d,s})}
+ /* head */
+ const hp=C.p(W.head);let head='',hairBack='';
+ if(hp){const r=hp[2]*.1*sc,hx=hp[0],hy=hp[1],hd=f.hd!=null?f.hd:(pj.hd||sy);
+  head+=tseg(W.neck,[W.head[0],W.head[1]-.07,W.head[2]],.085,.075,skin);
+  const lh=f.lh&&f.lh!==0;
+  if(lh&&!back)hairBack='<path d="M'+F(hx-r*1.02)+' '+F(hy-r*.3)+'C'+F(hx-r*1.3)+' '+F(hy+r*1.3)+' '+F(hx-r*1.2)+' '+F(hy+r*2.7)+' '+F(hx-r*.9)+' '+F(hy+r*3.4)+'L'+F(hx+r*.9)+' '+F(hy+r*3.4)+'C'+F(hx+r*1.2)+' '+F(hy+r*2.7)+' '+F(hx+r*1.3)+' '+F(hy+r*1.3)+' '+F(hx+r*1.02)+' '+F(hy-r*.3)+'z" fill="'+hair+'"/>';
+  if(back){head+='<path d="M'+F(hx-r*.95)+' '+F(hy)+'C'+F(hx-r*.95)+' '+F(hy-r*1.3)+' '+F(hx+r*.95)+' '+F(hy-r*1.3)+' '+F(hx+r*.95)+' '+F(hy)+'C'+F(hx+r*.9)+' '+F(hy+r*.9)+' '+F(hx+r*.4)+' '+F(hy+r*1.2)+' '+F(hx)+' '+F(hy+r*1.2)+'C'+F(hx-r*.4)+' '+F(hy+r*1.2)+' '+F(hx-r*.9)+' '+F(hy+r*.9)+' '+F(hx-r*.95)+' '+F(hy)+'z" fill="'+hair+'"/>';if(lh)head+='<path d="M'+F(hx-r)+' '+F(hy)+'C'+F(hx-r*1.25)+' '+F(hy+r*1.6)+' '+F(hx-r*1.1)+' '+F(hy+r*2.8)+' '+F(hx-r*.8)+' '+F(hy+r*3.3)+'L'+F(hx+r*.8)+' '+F(hy+r*3.3)+'C'+F(hx+r*1.1)+' '+F(hy+r*2.8)+' '+F(hx+r*1.25)+' '+F(hy+r*1.6)+' '+F(hx+r)+' '+F(hy)+'z" fill="'+hair+'"/>';if(f.turn)head+='<ellipse cx="'+F(hx+r*.75)+'" cy="'+F(hy+r*.15)+'" rx="'+F(r*.32)+'" ry="'+F(r*.8)+'" fill="'+skin+'"/>'}
+  else{const jx=hx+hd*r*.18;
+   head+='<path d="M'+F(hx-r*.88)+' '+F(hy-r*.12)+'C'+F(hx-r*.9)+' '+F(hy-r*1.22)+' '+F(hx+r*.9)+' '+F(hy-r*1.22)+' '+F(hx+r*.88)+' '+F(hy-r*.12)+'C'+F(hx+r*.86)+' '+F(hy+r*.62)+' '+F(jx+r*.42)+' '+F(hy+r*1.1)+' '+F(jx)+' '+F(hy+r*1.16)+'C'+F(jx-r*.42)+' '+F(hy+r*1.1)+' '+F(hx-r*.86)+' '+F(hy+r*.62)+' '+F(hx-r*.88)+' '+F(hy-r*.12)+'z" fill="'+skin+'"'+(BK?' stroke="#ffe3a8" stroke-width="'+F(Math.max(.8,r*.12))+'"':'')+'/>';
+   if(Math.abs(hd)<.6)for(const d of[-1,1])head+='<ellipse cx="'+F(hx+d*r*.9)+'" cy="'+F(hy+r*.05)+'" rx="'+F(r*.14)+'" ry="'+F(r*.24)+'" fill="'+skinD+'"/>';
+   if(!sil){const ss=SH.s;head+='<path d="M'+F(hx+ss*r*.2)+' '+F(hy-r*1.05)+'C'+F(hx+ss*r*1.05)+' '+F(hy-r*.8)+' '+F(hx+ss*r*.95)+' '+F(hy+r*.7)+' '+F(jx+ss*r*.1)+' '+F(hy+r*1.14)+'C'+F(hx+ss*r*.6)+' '+F(hy+r*.4)+' '+F(hx+ss*r*.65)+' '+F(hy-r*.5)+' '+F(hx+ss*r*.2)+' '+F(hy-r*1.05)+'z" fill="'+skinD+'" opacity="'+(SH.op*2).toFixed(2)+'"/>';
+    const HJ=J.head,fp=(dx,dy,dz)=>{const w=T([HJ[0]+dx,HJ[1]+dy,HJ[2]+dz]);return [C.p(w),dep(w)]},hdp=dep(W.head),ns=fp(0,-.025,-.112);
+    if(r>3.5&&ns[0]&&ns[1]<hdp){const eL=fp(-.034,.006,-.088)[0],eR=fp(.034,.006,-.088)[0],mo=fp(0,-.064,-.09)[0],n=ns[0],ink='#2a1d17';
+     if(LK==='top')for(const e of[eL,eR])if(e)head+='<ellipse cx="'+F(e[0])+'" cy="'+F(e[1])+'" rx="'+F(e[2]*.026)+'" ry="'+F(e[2]*.018)+'" fill="#3a2418" opacity=".45"/>';
+     for(const e of[eL,eR])if(e)head+='<path d="M'+F(e[0]-e[2]*.014)+' '+F(e[1])+'Q'+F(e[0])+' '+F(e[1]-e[2]*.011)+' '+F(e[0]+e[2]*.014)+' '+F(e[1])+'Q'+F(e[0])+' '+F(e[1]+e[2]*.006)+' '+F(e[0]-e[2]*.014)+' '+F(e[1])+'z" fill="'+ink+'"/><path d="M'+F(e[0]-e[2]*.018)+' '+F(e[1]-e[2]*.02)+'Q'+F(e[0])+' '+F(e[1]-e[2]*.026)+' '+F(e[0]+e[2]*.018)+' '+F(e[1]-e[2]*.019)+'" stroke="'+hair+'" stroke-width="'+F(Math.max(.5,e[2]*.006))+'" fill="none" stroke-linecap="round"/>';
+     head+='<path d="M'+F(n[0]+SH.s*n[2]*.004)+' '+F(n[1]-n[2]*.032)+'Q'+F(n[0]+SH.s*n[2]*.014)+' '+F(n[1]-n[2]*.005)+' '+F(n[0]+SH.s*n[2]*.006)+' '+F(n[1]+n[2]*.004)+'" stroke="#a8765a" stroke-width="'+F(Math.max(.5,n[2]*.006))+'" fill="none" opacity=".75"/><path d="M'+F(n[0]-n[2]*.011)+' '+F(n[1]+n[2]*.006)+'Q'+F(n[0])+' '+F(n[1]+n[2]*.013)+' '+F(n[0]+n[2]*.011)+' '+F(n[1]+n[2]*.006)+'" stroke="#9c6b52" stroke-width="'+F(Math.max(.5,n[2]*.005))+'" fill="none" stroke-linecap="round"/>';
+     if(C.h<HJ[1]-.15&&C.phi>.06)head+='<ellipse cx="'+F(n[0]-n[2]*.008)+'" cy="'+F(n[1]+n[2]*.007)+'" rx="'+F(n[2]*.005)+'" ry="'+F(n[2]*.003)+'" fill="#5a3426"/><ellipse cx="'+F(n[0]+n[2]*.008)+'" cy="'+F(n[1]+n[2]*.007)+'" rx="'+F(n[2]*.005)+'" ry="'+F(n[2]*.003)+'" fill="#5a3426"/>';
+     if(mo)head+='<path d="M'+F(mo[0]-mo[2]*.018)+' '+F(mo[1])+'Q'+F(mo[0])+' '+F(mo[1]+mo[2]*.009)+' '+F(mo[0]+mo[2]*.018)+' '+F(mo[1])+'Q'+F(mo[0])+' '+F(mo[1]+mo[2]*.016)+' '+F(mo[0]-mo[2]*.018)+' '+F(mo[1])+'z" fill="#b0675a"/>';
+     if(C.h<HJ[1]-.2&&C.phi>.08&&r>6)head+='<ellipse cx="'+F(jx)+'" cy="'+F(hy+r*1.16)+'" rx="'+F(r*.55)+'" ry="'+F(r*.17)+'" fill="'+skinD+'" opacity=".6"/>'}}
+   if(f.turn)head+='<path d="M'+F(hx-r*.95)+' '+F(hy)+'C'+F(hx-r)+' '+F(hy-r*1.3)+' '+F(hx+r)+' '+F(hy-r*1.3)+' '+F(hx+r*.95)+' '+F(hy)+'z" fill="'+hair+'"/>';
+   else{const fx=hx+hd*r*.3;head+='<path d="M'+F(hx-r*.98)+' '+F(hy+(lh?r*.9:r*.1))+'C'+F(hx-r*1.18)+' '+F(hy-r*1.75)+' '+F(hx+r*1.18)+' '+F(hy-r*1.75)+' '+F(hx+r*.98)+' '+F(hy+(lh?r*.9:r*.1))+'C'+F(hx+r*.9)+' '+F(hy-r*.2)+' '+F(hx+r*.72)+' '+F(hy-r*.5)+' '+F(fx+r*.25)+' '+F(hy-r*.55)+'Q'+F(fx-r*.35)+' '+F(hy-r*.4)+' '+F(hx-r*.72)+' '+F(hy-r*.22)+'C'+F(hx-r*.9)+' '+F(hy-r*.1)+' '+F(hx-r*.95)+' '+F(hy+r*.3)+' '+F(hx-r*.98)+' '+F(hy+(lh?r*.9:r*.1))+'z" fill="'+hair+'"/>';
+    if(!sil)head+='<path d="M'+F(hx-r*.45)+' '+F(hy-r*1.0)+'Q'+F(hx+r*.05)+' '+F(hy-r*1.16)+' '+F(hx+r*.5)+' '+F(hy-r*.96)+'" stroke="'+hairL+'" stroke-width="'+F(Math.max(.5,r*.08))+'" fill="none" opacity=".5"/>';
+    if(f.lh==='front'){for(const d of[-1,1]){const HY=J.head[1],a=C.p(T([d*.075,HY-.03,J.head[2]-.05])),b=C.p(T([d*.15,HY-.2,J.head[2]-.1])),e=C.p(T([d*.12,HY-.36,J.head[2]-.13]));if(a&&b&&e)head+='<path d="M'+F(a[0])+' '+F(a[1])+'C'+F(a[0]+d*r*.2)+' '+F(a[1]+r*.8)+' '+F(b[0]+d*r*.15)+' '+F(b[1])+' '+F(e[0])+' '+F(e[1])+'" stroke="'+hair+'" stroke-width="'+F(r*.36)+'" fill="none" stroke-linecap="round"/>'}}}}
+ }
+ if(hairBack)parts.push({d:dep(W.head)+.25,s:hairBack});
+ parts.push({d:dep(W.head)-.02,s:head});
+ parts.sort((a,b)=>b.d-a.d);
+ return parts.map(p=>p.s).join('');
+}
+function dog3(C,x,z,lk){const c1='#c98a4b',c2='#f1e2cc',dk='#3a2a20';let s='';const BKd=lk==='back';const cc=v=>BKd?shade(v,.68):v;
+ s+=E3(C,x+.05,.06,z+.12,.08,.05,cc(c1))+E3(C,x+.17,.1,z+.15,.04,.09,cc(c1));
+ s+=E3(C,x,.24,z+.04,.16,.21,cc(c1))+E3(C,x,.2,z-.08,.1,.15,cc(c2));
+ s+=L3(C,[x-.07,.2,z-.08],[x-.07,.03,z-.11],.05,cc(c1))+L3(C,[x+.07,.2,z-.08],[x+.07,.03,z-.11],.05,cc(c1))+E3(C,x-.07,.02,z-.13,.035,.02,cc(c2))+E3(C,x+.07,.02,z-.13,.035,.02,cc(c2));
+ const hp=C.p([x,.47,z-.06]);if(hp){const r=hp[2]*.1,F=F1;s+='<path d="M'+F(hp[0]-r*.95)+' '+F(hp[1]-r*.3)+'L'+F(hp[0]-r*.75)+' '+F(hp[1]-r*1.9)+'L'+F(hp[0]-r*.15)+' '+F(hp[1]-r*.8)+'z" fill="'+cc(c1)+'"/><path d="M'+F(hp[0]+r*.95)+' '+F(hp[1]-r*.3)+'L'+F(hp[0]+r*.75)+' '+F(hp[1]-r*1.9)+'L'+F(hp[0]+r*.15)+' '+F(hp[1]-r*.8)+'z" fill="'+cc(c1)+'"/><ellipse cx="'+F(hp[0])+'" cy="'+F(hp[1])+'" rx="'+F(r)+'" ry="'+F(r*.88)+'" fill="'+cc(c1)+'"'+(BKd?' stroke="#ffe3a8" stroke-width="'+F(Math.max(.8,r*.1))+'"':'')+'/><ellipse cx="'+F(hp[0])+'" cy="'+F(hp[1]+r*.42)+'" rx="'+F(r*.5)+'" ry="'+F(r*.38)+'" fill="'+cc(c2)+'"/><path d="M'+F(hp[0])+' '+F(hp[1]-r*.85)+'L'+F(hp[0]-r*.12)+' '+F(hp[1]+r*.1)+'H'+F(hp[0]+r*.12)+'z" fill="'+cc(c2)+'"/>';
+  s+='<circle cx="'+F(hp[0]-r*.36)+'" cy="'+F(hp[1]-r*.08)+'" r="'+F(r*.11)+'" fill="'+dk+'"/><circle cx="'+F(hp[0]+r*.36)+'" cy="'+F(hp[1]-r*.08)+'" r="'+F(r*.11)+'" fill="'+dk+'"/><circle cx="'+F(hp[0]-r*.33)+'" cy="'+F(hp[1]-r*.12)+'" r="'+F(r*.035)+'" fill="#fff"/><circle cx="'+F(hp[0]+r*.39)+'" cy="'+F(hp[1]-r*.12)+'" r="'+F(r*.035)+'" fill="#fff"/><ellipse cx="'+F(hp[0])+'" cy="'+F(hp[1]+r*.3)+'" rx="'+F(r*.13)+'" ry="'+F(r*.09)+'" fill="'+dk+'"/>'}
+ return s}
+/* ---------- 3D backgrounds ---------- */
+function skyG(C,top,mid,low,gnd,gnd2){const id='g'+(GID++),hz=C.hz;let s='<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" y1="'+F1(hz-C.H*1.2)+'" x2="0" y2="'+F1(hz)+'"><stop offset="0" stop-color="'+top+'"/><stop offset=".65" stop-color="'+mid+'"/><stop offset="1" stop-color="'+low+'"/></linearGradient></defs><rect x="-10" y="-10" width="'+(C.W+20)+'" height="'+(C.H+20)+'" fill="url(#'+id+')"/>';
+ if(hz<C.H+10){s+='<rect x="-10" y="'+F1(Math.max(-10,hz))+'" width="'+(C.W+20)+'" height="'+F1(C.H+20-Math.max(-10,hz))+'" fill="'+gnd+'"/>';if(gnd2)s+=P3(C,[[-400,0,0.01],[400,0,.01],[400,0,8],[-400,0,8]],gnd2,' opacity=".55"')}return s}
+function tree(C,x,z,h,r,cols){const R2=rnd(Math.floor(x*13+z*7)+999);let s=Q3(C,x-.13,x+.13,0,h*.55,z,'#4a3b30');const n=4;for(let i=0;i<n;i++)s+=E3(C,x+(R2()-.5)*r*.9,h*.55+r*.55+(R2()-.2)*r*.6,z+(R2()-.5)*.6,r*(.6+R2()*.35),r*(.55+R2()*.3),cols[i%cols.length]);return s}
+function building(C,x0,w,h,z,col,win,R2){let s=Q3(C,x0,x0+w,0,h,z,col);const nx=Math.max(2,Math.floor(w/1.6)),ny=Math.floor((h-1.5)/3);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const wx=x0+.5+i*(w-1)/nx;s+=Q3(C,wx,wx+.7*(w-1)/nx,1.5+j*3,2.9+j*3,z-.01,win||'#8fa6b8',R2&&R2()<.25?' opacity=".6"':'')}return s}
+function walker(C,x,z,R2,dark){return person3(C,{x,z:0,p:['walk','stand','pocket'][Math.floor(R2()*3)],sh:['#6b5a52','#4f5f73','#6a6a58','#7d5a4f','#3d4a5c'][Math.floor(R2()*5)],pa:'#2c2f36',sk:'#c99a7e',yaw:R2()<.5?90:-90},z)}
+const BG={
+park(C,D,o){const R2=rnd(31);let s=skyG(C,'#7fa6c9','#b8cfe0','#dbe6ec','#86a866','#7a9d5c');s+=P3(C,[[-.9,0,.3],[.9,0,.3],[.5,0,D+70],[-.5,0,D+70]],'#c2b7a3');s+=Q3(C,-600,600,0,10,D+90,'#7a9473');const T=[];for(let i=0;i<16;i++)T.push([(R2()-.5)*36,D+7+R2()*24,4.5+R2()*2.5,1.6+R2()*1.1]);T.sort((a,b)=>b[1]-a[1]).forEach(t=>s+=tree(C,t[0],t[1],t[2],t[3],['#4e6b45','#5f7f52','#6f8f5e']));return s},
+parkmess(C,D,o){const R2=rnd(41);let s=BG.park(C,D,o);const b=o.bd||2.5;for(const x of[-2.4,1.6]){const z=D+b+.6;s+=Q3(C,x,x+1.6,.42,.47,z,'#5a4636')+Q3(C,x,x+1.6,.5,.85,z+.25,'#6b5341')+Q3(C,x+.05,x+.12,0,.42,z,'#3c312a')+Q3(C,x+1.48,x+1.55,0,.42,z,'#3c312a')}s+=Q3(C,.6,1.05,0,.9,D+b+.3,'#46574a')+Q3(C,-1.1,-1.02,0,4,D+b+1.4,'#2f3236')+E3(C,-1.06,4.05,D+b+1.4,.25,.1,'#2f3236');for(let i=0;i<4;i++)s+=walker(C,(R2()-.5)*7,D+b+1.5+R2()*6,R2);return s},
+street(C,D,o){const R2=rnd(51);let s=skyG(C,'#8fb0cc','#c3d4e2','#dfe6ec','#b4aea6');s+=P3(C,[[-60,0,D+3],[60,0,D+3],[60,0,D+16],[-60,0,D+16]],'#9a948c');s+=P3(C,[[-60,0,D+3],[60,0,D+3],[60,0,D+3.2],[-60,0,D+3.2]],'#7f7a73');const cs=['#d9cfc3','#c4b6a6','#e8e1d8','#b9a894','#cdbfae'];let x=-40;while(x<40){const w=6+R2()*4,h=10+R2()*14;s+=building(C,x,w,h,D+16,cs[Math.floor(R2()*5)],'#8fa6b8',R2);x+=w+.2}return s},
+messy(C,D,o){const R2=rnd(61),b=o.bd||2.5;let s=BG.street(C,D,o);for(let i=0;i<7;i++){const x=-8+i*2.6+R2();s+=Q3(C,x,x+.9+R2()*.8,2.6+R2()*2,3.4+R2()*2,D+15.9,['#a9473c','#5b7d63','#c4a052','#3f5d7d'][i%4])}const pl=[[-2.2,D+b],[2.8,D+b+.5]];pl.forEach(p=>s+=Q3(C,p[0]-.07,p[0]+.07,0,6,p[1],'#4b4f54'));s+=L3(C,[-2.2,5.6,D+b],[2.8,5.2,D+b+.5],.025,'#2a2a2a')+L3(C,[-2.2,5.2,D+b],[2.8,4.6,D+b+.5],.025,'#2a2a2a');s+=Q3(C,-2.9,-1.5,.2,1.3,D+b+2.6,'#d2d2d2')+Q3(C,-2.7,-1.7,1.3,1.75,D+b+2.6,'#bcc6cc');for(let i=0;i<5;i++)s+=walker(C,(R2()-.5)*8,D+b+.8+R2()*5,R2);s+=Q3(C,1.2,1.6,0,.95,D+b-.2,'#5a6b5c');return s},
+plain(C,D,o){const c=o.bgc||'#cfc6b9',bd=o.bd||1.6,R2=rnd(71);let s=skyG(C,c,c,c,shade(c,.8));s+=Q3(C,-40,40,0,5,D+bd,c);for(let i=0;i<10;i++)s+=E3(C,(R2()-.5)*8,R2()*4,D+bd-.01,.4+R2()*.8,.4+R2()*.8,'#000',.035);s+=Q3(C,-40,40,4.6,5,D+bd-.01,shade(c,.9));return s},
+wall(C,D,o){const R2=rnd(81);let s=BG.plain(C,D,Object.assign({},o,{bgc:'#d9a39b'}));const z=D+(o.bd||1.6)-.02;for(let i=0;i<70;i++){const x=(R2()-.5)*7,y=1.2+R2()*3.6;s+=E3(C,x,y,z,.16+R2()*.18,.14+R2()*.16,['#4f6b45','#5f7f52','#6f8f58'][i%3]);if(i%2)s+=E3(C,x+.06,y+.03,z-.01,.05,.05,'#f6e6ea')}return s},
+pole(C,D,o){let s=BG.plain(C,D,Object.assign({},o,{bgc:'#cdc6bb',bd:2.2}));const x=o.bxm||0,z=D+1.3;s+=Q3(C,x-.07,x+.07,0,5,z,'#4b4f54')+Q3(C,x-.28,x+.28,2.4,2.9,z-.02,'#3f5d7d')+E3(C,x,2.65,z-.03,.12,.12,'#e9eef2');return s},
+skyonly(C,D,o){let s=skyG(C,'#6f97bf','#a9c3db','#d4e0ea','#7f9a62');[[-90,40,700,30],[120,70,700,40],[10,110,700,26],[-200,95,700,34]].forEach(c=>{s+=E3(C,c[0],c[1],c[2],c[3],c[3]*.32,'#fff',.8)+E3(C,c[0]+c[3]*.4,c[1]+c[3]*.12,c[2],c[3]*.55,c[3]*.28,'#fff',.85)});s+=Q3(C,-2000,2000,0,30,1500,'#8aa07a');return s},
+canopy(C,D,o){const R2=rnd(91);let s=skyG(C,'#9fc0dc','#cfe0ec','#e2ebf0','#7f9a62');const T=[];for(let i=0;i<9;i++){const a=R2()*Math.PI*2,r=2.8+R2()*4;T.push([Math.cos(a)*r,D+Math.sin(a)*r*.8+1])}T.sort((a,b)=>b[1]-a[1]).forEach(t=>{s+=P3(C,[[t[0]-.2,0,t[1]],[t[0]+.2,0,t[1]],[t[0]+.08,15,t[1]],[t[0]-.08,15,t[1]]],'#3e3229')});for(let i=0;i<150;i++){const t=T[i%T.length],y=6+R2()*9;s+=E3(C,t[0]+(R2()-.5)*5,y,t[1]+(R2()-.5)*4,.9+R2()*1.2,.8+R2(),['#4f6b43','#5f7d4f','#6f8f58','#3f5a38','#86a466'][i%5],(.82+R2()*.18).toFixed(2))}return s},
+leaves(C,D,o){const R2=rnd(101);let s=skyG(C,'#9fb6c8','#c8d5de','#dde4e8','#7d5634');for(let i=0;i<420;i++){const x=(R2()-.5)*6,z=D-2.2+R2()*5;s+=G3(C,x,.001,z,.05+R2()*.04,.025+R2()*.02,['#b8642e','#d08a3a','#9c4a2a','#c9a24a','#7a3f24'][i%5],0,R2()*180)}return s},
+alley(C,D,o){let s=skyG(C,'#a9bfd1','#d6e0e8','#eef1f3','#9c907f');const z0=D-4,z1=D+60;s+=P3(C,[[-1.8,0,z0],[1.8,0,z0],[1.8,0,z1],[-1.8,0,z1]],'#a39684');for(let z=z0;z<z1;z+=1.2)s+=L3(C,[-1.8,0,z],[1.8,0,z],.01,'#8d806f');for(const sd of[-1,1]){const x=sd*1.8;s+=P3(C,[[x,0,z0],[x,0,z1],[x,9,z1],[x,9,z0]],sd<0?'#c4ad94':'#ad977f');for(let z=z0+1;z<z1;z+=3)for(const y of[3.2,6]){s+=P3(C,[[x-sd*.01,y,z],[x-sd*.01,y,z+1.1],[x-sd*.01,y+1.5,z+1.1],[x-sd*.01,y+1.5,z]],'#5e4f42')}s+=P3(C,[[x-sd*.01,0,D+3],[x-sd*.01,0,D+4.1],[x-sd*.01,2.3,D+4.1],[x-sd*.01,2.3,D+3]],'#6b4a33')}return s},
+arch(C,D,o){let s=BG.street(C,D+6,o);const z=D+.45,pts=[[-15,0],[15,0],[15,8],[-15,8]],hole=[[-1,0],[1,0]];for(let i=0;i<=16;i++){const a=i/16*Math.PI;hole.push([Math.cos(a),2.4+Math.sin(a)])}let q=pts.map(p=>C.p([p[0],p[1],z])),h=hole.map(p=>C.p([p[0],p[1],z]));if(q.every(Boolean)&&h.every(Boolean)){s+='<path fill-rule="evenodd" d="M'+q.map(v=>F1(v[0])+' '+F1(v[1])).join('L')+'zM'+h.map(v=>F1(v[0])+' '+F1(v[1])).join('L')+'z" fill="#a8957d"/>';for(let j=0;j<22;j++){const y=j*.36;for(let i=-8;i<8;i++){const x=i*.9+(j%2)*.45;if(Math.abs(x+.45)<1.4&&y<3.6)continue;s+=Q3(C,x,x+.88,y,y+.34,z-.01,['#b4a088','#9f8b74','#ab977f'][(i+j+16)%3])}}s+='<path d="M'+h.slice(1).map(v=>F1(v[0])+' '+F1(v[1])).join('L')+'L'+F1(h[0][0])+' '+F1(h[0][1])+'" fill="none" stroke="#6f604f" stroke-width="'+F1(.12*h[2][2])+'"/>'}return s},
+stairs(C,D,o){let s=skyG(C,'#b8c4cc','#cfd6da','#dde1e3','#a39888');for(let i=14;i>=0;i--){const z=D-.35+i*.3,y=i*.16;s+=P3(C,[[-6,y,z],[6,y,z],[6,y,z+.3],[-6,y,z+.3]],i%2?'#c9c0b2':'#bdb3a5');if(i>0)s+=Q3(C,-6,6,y-.16,y,z,'#a89e90')}s+=L3(C,[1.6,1,D-.3],[1.6,3.4,D+4],.04,'#3c3c3e');return s},
+shop(C,D,o){const R2=rnd(111);let s=skyG(C,'#12152a','#1a1e33','#22263a','#26262e');const z=D+2.2;s+=Q3(C,-30,30,0,7,z,'#2a2a33')+Q3(C,-1.9,1.9,.3,2.7,z-.01,'#e9b672')+Q3(C,-1.9,1.9,.3,2.7,z-.02,'#fff4d8',' opacity=".3"');for(let i=0;i<6;i++)s+=Q3(C,-1.6+i*.55,-1.3+i*.55,.6,1.2+(i%3)*.25,z-.03,'#8a5a3a',' opacity=".5"');s+=Q3(C,-1.5,1.5,2.9,3.35,z-.02,'#0f1118');for(let i=0;i<12;i++)s+=E3(C,-1.35+i*.245,3.12,z-.03,.035,.035,'#ffd98a');s+=P3(C,[[-2.4,.001,z-.02],[2.4,.001,z-.02],[1.6,.001,z-2.6],[-1.6,.001,z-2.6]],'#e9b672',' opacity=".16"');for(let i=0;i<18;i++){const x=R2()*C.W,y=R2()*C.H*.55;s+='<circle cx="'+F1(x)+'" cy="'+F1(y)+'" r="'+F1(6+R2()*14)+'" fill="#ffcf7a" opacity="'+(.1+R2()*.25).toFixed(2)+'"/>'}return s},
+cafe(C,D,o){const z=D+2.4;let s=skyG(C,'#e3d6c3','#e3d6c3','#e3d6c3','#9b7253');s+=P3(C,[[-4,3.2,0],[4,3.2,0],[4,3.2,z],[-4,3.2,z]],'#efe8dd');for(const x of[-4,4])s+=P3(C,[[x,0,0],[x,0,z],[x,3.2,z],[x,3.2,0]],x<0?'#d8cab5':'#cdbfa9');s+=Q3(C,-4,4,0,3.2,z,'#e7dac7')+Q3(C,-3.2,-.8,.9,2.7,z-.01,'#d4e7f3')+L3(C,[-2,.9,z-.02],[-2,2.7,z-.02],.06,'#7b6550')+L3(C,[-3.2,1.8,z-.02],[-.8,1.8,z-.02],.06,'#7b6550');s+=Q3(C,1.5,1.9,0,.5,z-.4,'#8a6a52');for(let i=0;i<6;i++)s+=E3(C,1.7+(i%3-1)*.2,.75+Math.floor(i/3)*.3,z-.42,.22,.18,'#5f7f52');for(let x=-4;x<4;x+=.5)s+=L3(C,[x,0,0.2],[x,0,z],.01,'#8c6548');if(o.bench)s+=Q3(C,-.4,.4,.44,.48,D+.12,'#6b4a33')+Q3(C,-.38,-.32,0,.44,D+.05,'#4f3626')+Q3(C,.32,.38,0,.44,D+.05,'#4f3626')+Q3(C,-.4,.4,.48,.95,D+.28,'#6b4a33');return s},
+dusk(C,D,o){let s=skyG(C,'#d88a76','#f3b183','#ffd6a0','#e3c995');const sp=C.p([12,6,900]);if(sp)s+='<circle cx="'+F1(sp[0])+'" cy="'+F1(sp[1])+'" r="'+F1(Math.max(6,25*sp[2]))+'" fill="#fff0c4"/>';s+=P3(C,[[-3000,0,D+6],[3000,0,D+6],[3000,0,8000],[-3000,0,8000]],'#6f8fb5');for(let i=0;i<14;i++){const z=D+8+i*i*3;s+=L3(C,[10-i,0,z],[14+i*.5,0,z],.06,'#ffe3b0',.7)}return s},
+sunset(C,D,o){let s=skyG(C,'#a14f6e','#e87c58','#ffb067','#2a1a1e');const sp=C.p([60,110,900]);if(sp)s+='<circle cx="'+F1(sp[0])+'" cy="'+F1(sp[1])+'" r="'+F1(Math.max(8,35*sp[2]))+'" fill="#ffe3a3"/>';return s},
+scenic(C,D,o){let s=skyG(C,'#7fa6c9','#b8cfe0','#dbe6ec','#86a866');const mt=[[-3500,-1500,700],[-1800,200,900],[-200,1600,800],[1200,3200,650]];mt.forEach(m=>{s+=P3(C,[[m[0],0,3500],[m[1],0,3500],[(m[0]+m[1])/2,m[2],3500]],'#8aa0bd');s+=P3(C,[[(m[0]+m[1])/2-120,m[2]-160,3499],[(m[0]+m[1])/2+120,m[2]-160,3499],[(m[0]+m[1])/2,m[2],3499]],'#eef2f6')});s+=P3(C,[[-3000,0,D+40],[3000,0,D+40],[3000,0,3000],[-3000,0,3000]],'#6f93b5');s+=Q3(C,30,40,0,22,300,'#b9a894')+P3(C,[[29,22,300],[41,22,300],[35,32,300]],'#7a4a3a');return s},
+meadow(C,D,o){const R2=rnd(131);let s=BG.scenic(C,D,o);s+=P3(C,[[-60,0,.2],[60,0,.2],[60,0,D+40],[-60,0,D+40]],'#8bb066');const F=[];for(let i=0;i<190;i++)F.push([(R2()-.5)*4,.25+R2()*5,.1+R2()*.22,R2()]);F.sort((a,b)=>b[1]-a[1]).forEach((f,i)=>{s+=L3(C,[f[0],0,f[1]],[f[0],f[2],f[1]],.006,'#4f7a3a')+E3(C,f[0],f[2],f[1],.022+f[3]*.015,.02+f[3]*.012,['#e86a8a','#f2c94c','#ffffff','#c86ad8'][i%4])});return s},
+landmark(C,D,o){const R2=rnd(141);let s=skyG(C,'#7fa6c9','#b8cfe0','#dbe6ec','#cfc6b6');for(let i=-6;i<=6;i++)s+=L3(C,[i*1.5,0,.3],[i*1.5,0,D+60],.02,'#bdb3a2');const z=D+28;s+=Q3(C,-7,7,0,30,z+4,'#d9cfc0')+Q3(C,-4,4,30,46,z+4,'#cfc3b1')+P3(C,[[-4.5,46,z+4],[4.5,46,z+4],[0,58,z+4]],'#5f6f7f')+E3(C,0,38,z+3.9,2.2,2.2,'#f4efe6')+E3(C,0,38,z+3.8,1.8,1.8,'#2f3a48');for(let j=0;j<4;j++)for(let i=0;i<4;i++)s+=Q3(C,-6+i*3.2,-4.6+i*3.2,3+j*6.5,7+j*6.5,z+3.9,'#8fa6b8');s+=Q3(C,-60,-8,0,14,z+10,'#e3dccf')+Q3(C,8,60,0,12,z+10,'#ddd4c6');if(o.crowd!==0)for(let i=0;i<(o.crowd||9);i++)s+=walker(C,(R2()-.5)*10,D+2+R2()*12,R2);return s},
+snow(C,D,o){const R2=rnd(151);let s=skyG(C,'#b9c7d3','#d8e0e7','#eef1f4','#f2f5f8','#e9eef3');s+=Q3(C,-600,600,0,10,D+90,'#c9d3dc');const T=[];for(let i=0;i<14;i++)T.push([(R2()-.5)*36,D+7+R2()*24,4.5+R2()*2.5,1.4+R2()*1]);T.sort((a,b)=>b[1]-a[1]).forEach(t=>s+=tree(C,t[0],t[1],t[2],t[3],['#e9eef2','#d5dde3','#f6f8fa']));for(let i=0;i<120;i++)s+='<circle cx="'+F1(R2()*C.W)+'" cy="'+F1(R2()*C.H)+'" r="'+F1(.8+R2()*1.8)+'" fill="#fff" opacity=".85"/>';return s},
+gallery(C,D,o){const bd=o.bd||2.2,z=D+bd,R2=rnd(181);let s=skyG(C,'#efece6','#efece6','#efece6','#a88a66');
+ s+=Q3(C,-30,30,0,4.2,z,'#ecebe6')+Q3(C,-30,30,4.2,6,z,'#f6f5f2')+P3(C,[[-30,4.2,0],[30,4.2,0],[30,4.2,z],[-30,4.2,z]],'#f4f3ef');
+ for(let x=-12;x<12;x+=.5)s+=L3(C,[x,.001,.3],[x,.001,z],.008,'#977656');
+ s+=Q3(C,-30,30,0,.12,z-.01,'#d9d6cf');
+ const PT=o.paint||[[-1.15,1.55,1.5,1.05,'land'],[1.35,1.7,.9,1.2,'abs'],[3.3,1.6,1.3,.9,'port'],[-3.6,1.6,1.1,.8,'abs2']];
+ for(const p of PT){const[x,y,w,h,k]=p;s+=E3(C,x,y+h*.85,z-.02,w*.7,h*.55,'#fff9e8',.55);s+=Q3(C,x-w/2-.07,x+w/2+.07,y-h/2-.07,y+h/2+.07,z-.03,'#6b5236')+Q3(C,x-w/2,x+w/2,y-h/2,y+h/2,z-.04,'#f2eee4');
+  if(k==='land'){s+=Q3(C,x-w/2,x+w/2,y,y+h/2,z-.05,'#8fb3cf')+Q3(C,x-w/2,x+w/2,y-h/2,y,z-.05,'#7c9a5c')+P3(C,[[x-w/2,y,z-.051],[x-w*.1,y+h*.3,z-.051],[x+w*.2,y,z-.051]],'#5e7a8a')+E3(C,x+w*.3,y+h*.32,z-.052,w*.06,w*.06,'#f2d27a')}
+  else if(k==='port'){s+=Q3(C,x-w/2,x+w/2,y-h/2,y+h/2,z-.05,'#3b3a35')+E3(C,x,y+h*.08,z-.052,w*.12,h*.2,'#d9b090')+P3(C,[[x-w*.25,y-h/2,z-.052],[x+w*.25,y-h/2,z-.052],[x+w*.15,y-h*.08,z-.052],[x-w*.15,y-h*.08,z-.052]],'#7a3b2e')}
+  else{const cs=k==='abs'?['#d8573f','#f0c24b','#2f5d8a','#ece6d8']:['#4f7a6b','#e5b94a','#c9614a','#2b2b2b'];s+=Q3(C,x-w/2,x+w/2,y-h/2,y+h/2,z-.05,cs[3]);for(let i=0;i<3;i++){const a=R2(),b=R2();s+=Q3(C,x-w/2+a*w*.5,x-w/2+a*w*.5+w*(.2+b*.3),y-h/2+b*h*.4,y-h/2+b*h*.4+h*(.25+a*.3),z-.051-i*.001,cs[i])}}}
+ if(o.bench!==0){const bx=o.benchx!=null?o.benchx:-1.15,bz=z-1.3;s+=P3(C,[[bx-.75,.45,bz-.2],[bx+.75,.45,bz-.2],[bx+.75,.45,bz+.2],[bx-.75,.45,bz+.2]],'#5a4632')+Q3(C,bx-.75,bx+.75,.36,.45,bz-.2,'#4a3828')+Q3(C,bx-.7,bx-.62,0,.36,bz-.18,'#3a2c20')+Q3(C,bx+.62,bx+.7,0,.36,bz-.18,'#3a2c20')}
+ if(o.statue){const sx=o.statue,sz=z-.8;s+=Q3(C,sx-.25,sx+.25,0,1.0,sz,'#e7e4dd')+Q3(C,sx-.25,sx+.25,0,1.0,sz-.001,'#000',' opacity=".05"')+E3(C,sx,1.45,sz,.17,.28,'#f2efe9')+E3(C,sx,1.85,sz,.1,.12,'#f2efe9')}
+ if(o.glass){const gx=o.glass,gz=z-1.2;s+=Q3(C,gx-.5,gx+.5,0,.9,gz,'#d8d3c8')+Q3(C,gx-.5,gx+.5,.9,1.45,gz,'#cfe3ee',' opacity=".45"')+E3(C,gx,1.08,gz+.1,.14,.1,'#b98a3e')+L3(C,[gx-.45,1.42,gz-.01],[gx-.1,.95,gz-.01],.02,'#fff',.6)}
+ return s},
+night(C,D,o){const R2=rnd(121);let s=skyG(C,'#0f1428','#171c35','#20253d','#1d2038');for(let i=0;i<28;i++)s+='<circle cx="'+F1(R2()*C.W)+'" cy="'+F1(R2()*C.H*.8)+'" r="'+F1(8+R2()*16)+'" fill="'+['#ffcf6b','#ff8a6b','#ffe9b0','#8fb8ff'][i%4]+'" opacity="'+(.18+R2()*.3).toFixed(2)+'"/>';return s}
+};
+/* result preview of people: o={bg,cam:{h,t,D,z},f:[figs],sil,blur,roll,...} */
+function scene3(o,W,H){
+ W=W||300;H=H||400;const C=mkCam(o.cam,W,H),D=o.cam.D;
+ let bg=(BG[o.bg]||BG.park)(C,D,o);
+ if(o.blur){const id='b'+(GID++),z=o.cam.z||1,bd=o.bd||8,amt=Math.min(5,.0022*Math.pow(FOCAL(z),2)*bd/(D*(D+bd))*(o.blur===true||o.blur===1?2.2:o.blur));if(amt>.25)bg='<defs><filter id="'+id+'" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="'+amt.toFixed(2)+'"/></filter></defs><g filter="url(#'+id+')">'+bg+'</g>'}
+ let fg='';
+ const figs=(o.f||[]).slice().sort((a,b)=>(b.z||0)-(a.z||0));
+ const lk=o.light||'front',SO={front:[0,.42,.3,.28,.16],side:[-.6,0,.7,.2,.2],window:[-.45,0,.55,.2,.14],golden:[-.9,0,1.1,.2,.18],back:[0,-.5,.28,.55,.2],top:[0,0,.25,.18,.26],shade:[0,0,.32,.22,.08]}[lk]||[0,0,.32,.2,.16];
+ if(o.pet){fg+=G3(C,(o.petx||0)+SO[0]*.4,.002,D+(o.petz||0)+SO[1]*.4,.22,.18,'#000',''+SO[4]);fg+=dog3(C,o.petx||0,D+(o.petz||0),lk)}
+ for(const f of figs){const pj=P3D[f.p||'stand']||{},k=f.sc||1;if(!pj.dy&&!o.sil&&f.p!=='sit')fg+=G3(C,(f.x||0)+SO[0]*k,.002,D+(f.z||0)+SO[1]*k,SO[2]*k,SO[3]*k,'#000',''+SO[4]);fg+=person3(C,Object.assign({sil:o.sil,lk},f),D)}
+ if(o.stripes){let st='';for(let i=-4;i<12;i++)st+='<path d="M'+(i*W/6)+' -10L'+(i*W/6+W*.5)+' '+(H+10)+'" stroke="#000" stroke-width="'+(W/20)+'" opacity=".22"/>';fg+='<g style="mix-blend-mode:multiply">'+st+'</g>'}
+ if(o.fgleaf){const R3=rnd(171),id='fb'+(GID++);let lv='<defs><filter id="'+id+'"><feGaussianBlur stdDeviation="'+(W/40)+'"/></filter></defs><g filter="url(#'+id+')">';for(let i=0;i<14;i++){const cx=(i%2?W*(.05+R3()*.2):W*(.75+R3()*.25)),cy=R3()*H;lv+='<ellipse cx="'+F1(cx)+'" cy="'+F1(cy)+'" rx="'+F1(W*.12)+'" ry="'+F1(W*.06)+'" fill="'+['#5f7f52','#6f8f58','#86a466'][i%3]+'" transform="rotate('+Math.floor(R3()*180)+' '+F1(cx)+' '+F1(cy)+')"/>'}fg+=lv+'</g>'}
+ let g=bg+fg;if(o.roll)g='<g transform="rotate('+o.roll+' '+W/2+' '+H/2+')">'+g+'</g>';
+ return {svg:'<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice">'+g+'</svg>',C};
+}
+function zl(z){return (Math.round(z*10)/10)+'x'}
+function pp(o){return frame(scene3(o).svg,0,o.z||zl(o.cam.z||1))}
+/* ---------- body measurements for the coach ---------- */
+function measure(o){const C=mkCam(o.cam),D=o.cam.D,f=(o.f||[])[0]||{},J0=joints(f.p||'stand').J,sc=f.sc||1,J={},X=f.x||0;for(const k in J0)if(k!=='tor')J[k]=J0[k].map((v,i)=>i===1?v*sc:v);const P=(y,z)=>{const p=C.p([X,y,D+(f.z||0)+(z||0)]);return p?p[1]:null};
+ const top=P(J.head[1]+.118*sc),foot=P(0),hip=P(J.hip[1]),knee=P(J.knL[1]),neck=P(J.neck[1]),chin=P(J.neck[1]+.04),hx=C.p([X,J.head[1],D+(f.z||0)]);
+ return {C,top,foot,hip,knee,neck,chin,hx,sit:f.p==='sit',J}}
+function coach(o){const m=measure(o),H=m.C.H,W=m.C.W,c=o.cam,out=[],f0=(o.f||[])[0]||{};
+ if(m.top==null||m.foot==null)return{fr:'看不到人',msg:[['b','人在镜头后面或者离得太近了，往后退一点。']]};
+ const inV=y=>y>=0&&y<=H;let fr;
+ if(m.hx&&(m.hx[0]<-20||m.hx[0]>W+20)||m.foot<0||m.top>H)return{fr:'人不在画面里',msg:[['b','镜头没有对准人：'+(m.top>H?'倾斜太往上了，往下倾一点。':'倾斜太往下了，往上倾一点。')]]};
+ if(m.top<0&&m.chin!=null&&m.chin<0)out.push(['b','头被切掉了：往下倾一点，或者往后退。']);
+ else if(m.top<-2)out.push(['b','头顶被切到了：往下倾一点，或者往后退一点。']);
+ else if(m.top<H*.03)out.push(['w','头顶太贴边了，留一点点空间。']);
+ if(m.foot<=H&&m.top>=-2)fr='全身';else if(m.knee!=null&&m.knee<=H)fr='七分身';else if(m.hip!=null&&m.hip<=H+H*.02)fr='半身';else if(m.neck!=null&&m.neck<=H)fr='特写';else fr='大特写';
+ if(fr==='全身'&&m.top>H*.34&&!m.sit&&o.bg!=='landmark')out.push(['w','头顶上空太多了：靠近一点，或者往下倾。']);
+ if((fr==='半身'||fr==='七分身')&&m.top>H*.27)out.push(['w','头顶空太多了，往上倾一点或者走近一点。']);
+ if(fr!=='全身'){const C=m.C,yb=(()=>{let lo=-0.5,hi=2.2;for(let i=0;i<30;i++){const mid=(lo+hi)/2,p=C.p([0,mid,c.D]);if(!p)return null;if(p[1]>H)lo=mid;else hi=mid}return(lo+hi)/2})();
+  if(yb!=null&&!m.sit){const J=m.J,near=(a,b)=>Math.abs(a-b)<.05;if(near(yb,J.knL[1]))out.push(['w','画面下边切在膝盖上了：往上一点切在大腿中间，或往下拍到小腿。']);else if(yb<.14&&yb>.02)out.push(['w','切在脚踝了：要么把脚完整拍进来，要么切到小腿中间。']);else if(near(yb,J.hip[1]))out.push(['w','切在腰上了，人会显短：往下一点切到大腿。']);else if(near(yb,1.11))out.push(['w','切在手肘的高度了，往下一点。'])}}
+ if(!m.sit&&m.foot<=H&&m.top>=0){const legs=(m.foot-m.hip)/(m.hip-m.top),nat=.93/.72,r=legs/nat;if(r>1.16)out.push(['g','腿明显被拉长，人显高很多。']);else if(r>1.05)out.push(['g','腿稍微被拉长，显高。']);else if(r<.86)out.push(['b','腿明显被压短，人显矮。']);else if(r<.95)out.push(['w','腿稍微被压短了一点。'])}
+ const eyeH=1.55;if((fr==='特写'||fr==='大特写'||fr==='半身')){if(c.t<-6&&c.h<eyeH-.1)out.push(['b','从下往上拍脸：下巴和鼻孔会被放大。']);else if(c.t>5&&c.h>eyeH-.05)out.push(['g','轻微俯拍：脸显小、下巴更尖。'])}
+ if(c.t>18&&fr==='全身')out.push(['b','往下拍全身：头大腿短。']);
+ const hz=m.C.hz;if(m.chin!=null&&hz>m.top+2&&hz<m.chin+4&&(o.bg==='dusk'||o.bg==='scenic'||o.bg==='skyonly'||o.bg==='sunset'))out.push(['w','地平线穿过了头或脖子：手机放高一点或低一点。']);
+ if(c.z<=.5){if(fr==='全身'&&m.foot>H*.86)out.push(['g','0.5x + 脚贴着下边：画面边缘的拉伸把腿拉长了。脸要留在画面中间。']);else if(fr!=='全身'&&c.D<1.3)out.push(['b','0.5x 离脸太近：脸会被拉宽、鼻子变大。'])}
+ if(c.z>=1&&c.D<.75&&(fr==='特写'||fr==='大特写'))out.push(['b','离脸太近了：鼻子会显大、脸显宽。退到 1 米外，用 2x。']);
+ {const y=Math.abs(f0.yaw||0);if((o.f||[]).length===1&&y>=25&&y<=55)out.push(['g','身体侧了 '+Math.round(y)+'°，比正对镜头显瘦。']);else if(y>75&&y<105)out.push(['w','完全侧身：适合拍轮廓和剪影，脸会看不清。'])}
+ if(o.blur&&c.z>=2)out.push(['g','人像模式：背景虚化了，人更突出。注意头发边缘有没有被抹掉。']);
+ if(c.z>=2&&c.D<.9)out.push(['w','太近了，手机可能对不上焦：退后一点。']);
+ if(!out.some(x=>x[0]!=='g'))out.push(['g','构图没问题，可以按快门了。']);
+ return{fr,msg:out.slice(0,5)}}
+/* ---------- realistic side view ---------- */
+function side3(o,lab){const c=o.cam,D=c.D,z=c.z||1,v=VFOV(z)/2,phi=-(c.t||0)*RAD,f=(o.f||[])[0]||{},J=joints(f.p||'stand').J;
+ const bgz=o.bgd!=null?o.bgd:null,zmax=Math.max(D+1.4,3.2,bgz?Math.min(D+bgz+.6,14):0),ymax=Math.max(2.4,c.h+.5);const W=320,H=210,gx=26,gy=186,k=Math.min((W-gx-12)/zmax,(gy-14)/ymax);
+ const X=zz=>gx+zz*k,Y=y=>gy-y*k;let s='<svg class="dg3" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="侧面机位示意图">';
+ s+='<line x1="0" y1="'+gy+'" x2="'+W+'" y2="'+gy+'" stroke="var(--gnd)" stroke-width="2"/>';
+ for(let m=1;m<=Math.floor(zmax);m++)s+='<line x1="'+F1(X(m))+'" y1="'+gy+'" x2="'+F1(X(m))+'" y2="'+(gy+5)+'" stroke="var(--gnd)"/>'+(m<=Math.floor(zmax)&&(zmax<6||m%2===0)?'<text x="'+F1(X(m))+'" y="'+(gy+17)+'" text-anchor="middle" font-size="10" fill="var(--mut)">'+m+' m</text>':'');
+ if(o.side==='food'){s+='<rect x="'+F1(X(D-.45))+'" y="'+F1(Y(.75))+'" width="'+F1(.9*k)+'" height="'+F1(.04*k)+'" fill="var(--gnd)"/><rect x="'+F1(X(D-.4))+'" y="'+F1(Y(.75))+'" width="'+F1(.04*k)+'" height="'+F1(.75*k)+'" fill="var(--gnd)"/><rect x="'+F1(X(D+.36))+'" y="'+F1(Y(.75))+'" width="'+F1(.04*k)+'" height="'+F1(.75*k)+'" fill="var(--gnd)"/><path d="M'+F1(X(D-.09))+' '+F1(Y(.87))+'L'+F1(X(D+.09))+' '+F1(Y(.87))+'L'+F1(X(D+.05))+' '+F1(Y(.79))+'L'+F1(X(D-.05))+' '+F1(Y(.79))+'z" fill="#e5322d"/>'}
+ else if(o.side==='bld'){s+='<rect x="'+F1(X(D))+'" y="'+F1(Y(Math.min(30,ymax*3)))+'" width="'+F1(Math.min(8,(zmax-D)*1)*k)+'" height="'+F1(Math.min(30,ymax*3)*k)+'" fill="var(--sub)" opacity=".85"/>'}
+ else if(o.side==='land'){s+='<path d="M'+F1(X(zmax*.55))+' '+gy+'L'+F1(X(zmax*.75))+' '+F1(Y(1.6))+'L'+F1(X(zmax*.92))+' '+gy+'z" fill="var(--sub)" opacity=".55"/><text x="'+F1(X(zmax*.75))+'" y="'+F1(Y(1.6)-6)+'" text-anchor="middle" font-size="10" fill="var(--mut)">远处的风景</text>'}
+ else if(o.side==='pet'){const ex=X(D),bo=Y(.24);s+='<ellipse cx="'+F1(ex)+'" cy="'+F1(bo)+'" rx="'+F1(.12*k)+'" ry="'+F1(.2*k)+'" fill="var(--sub)"/><circle cx="'+F1(ex-.04*k)+'" cy="'+F1(Y(.47))+'" r="'+F1(.1*k)+'" fill="var(--sub)"/><line x1="'+F1(ex-.05*k)+'" y1="'+F1(Y(.2))+'" x2="'+F1(ex-.08*k)+'" y2="'+gy+'" stroke="var(--sub)" stroke-width="'+F1(.05*k)+'"/>'}
+ else{const SC=f.sc||1,sideJ=(a)=>[X(D+(a[2]||0)*SC+(f.z||0)),Y(a[1]*SC)];const seg=(a,b,w,c2)=>{const p=sideJ(a),q=sideJ(b);return '<line x1="'+F1(p[0])+'" y1="'+F1(p[1])+'" x2="'+F1(q[0])+'" y2="'+F1(q[1])+'" stroke="'+(c2||'var(--sub)')+'" stroke-width="'+F1(w*k)+'" stroke-linecap="round"/>'};
+  s+=seg(J.hpR,J.knR,.13)+seg(J.knR,J.ftR,.12)+seg(J.hpL,J.knL,.13)+seg(J.knL,J.ftL,.12)+seg([0,J.neck[1]-.08,(J.neck[2]||0)],[0,J.hip[1]+.05,J.hip[2]],.24)+seg(J.shR,J.elR,.08)+seg(J.elR,J.haR,.075);const hp=sideJ(J.head);s+='<ellipse cx="'+F1(hp[0])+'" cy="'+F1(hp[1])+'" rx="'+F1(.1*k*SC)+'" ry="'+F1(.118*k*SC)+'" fill="var(--sub)"/>';if(o.bench){s+='<rect x="'+F1(X(D-.05))+'" y="'+F1(Y(.47))+'" width="'+F1(.4*k)+'" height="'+F1(.04*k)+'" fill="var(--gnd)"/>'}}
+ if(bgz!=null&&bgz<14){s+='<rect x="'+F1(X(D+bgz))+'" y="'+F1(Y(Math.min(ymax,4)))+'" width="5" height="'+F1(Math.min(ymax,4)*k)+'" fill="var(--gnd)" opacity=".7"/><text x="'+F1(X(D+bgz)-4)+'" y="'+F1(Y(Math.min(ymax,4))-4)+'" text-anchor="end" font-size="10" fill="var(--mut)">背景</text>'}
+ const px=X(0),py=Y(c.h),L=(zmax+2)*k*1.6;const ray=a=>[px+Math.cos(a)*L,py-Math.sin(a)*L];const a1=phi+v,a2=phi-v,r1=ray(a1),r2=ray(a2),rc=ray(phi);
+ s+='<polygon points="'+F1(px)+','+F1(py)+' '+F1(r1[0])+','+F1(r1[1])+' '+F1(r2[0])+','+F1(r2[1])+'" fill="#e5322d" opacity=".14"/><line x1="'+F1(px)+'" y1="'+F1(py)+'" x2="'+F1(r1[0])+'" y2="'+F1(r1[1])+'" stroke="#e5322d" stroke-width="1" opacity=".55"/><line x1="'+F1(px)+'" y1="'+F1(py)+'" x2="'+F1(r2[0])+'" y2="'+F1(r2[1])+'" stroke="#e5322d" stroke-width="1" opacity=".55"/><line x1="'+F1(px)+'" y1="'+F1(py)+'" x2="'+F1(rc[0])+'" y2="'+F1(rc[1])+'" stroke="#e5322d" stroke-width="1.6" stroke-dasharray="4 4"/>';
+ s+='<line x1="'+F1(px)+'" y1="'+F1(py+12)+'" x2="'+F1(px)+'" y2="'+gy+'" stroke="var(--ink)" stroke-dasharray="2 3" opacity=".5"/><text x="'+F1(px+6)+'" y="'+F1((py+gy)/2+4)+'" font-size="10" fill="var(--mut)">'+c.h.toFixed(2)+' m</text>';
+ s+='<text x="'+F1(px+(c.t>45?-8:12))+'" y="'+F1(py-18)+'" font-size="11" font-weight="700" fill="#e5322d" text-anchor="'+(c.t>45?'end':'start')+'">'+(Math.abs(c.t||0)<1?'0° 垂直':Math.abs(c.t)+'° '+(c.t<0?'后倾':'前倾'))+' · '+zl(c.z||1)+'</text>';s+='<g transform="rotate('+(c.t||0)+' '+F1(px)+' '+F1(py)+')"><rect x="'+F1(px-5)+'" y="'+F1(py-13)+'" width="10" height="26" rx="2.5" fill="var(--ink)"/><circle cx="'+F1(px+5)+'" cy="'+F1(py-8)+'" r="2.6" fill="#e5322d"/></g>';
+ if(lab!==false&&(!o.side||o.side==='pet'))s+='<text x="'+F1(X(D))+'" y="'+F1(Y(2.0))+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">'+D.toFixed(1)+' m</text>';
+ return s+'</svg>'}
+/* ---------- food & building in 3D ---------- */
+function food3(cam,W,H,item){W=W||300;H=H||400;item=item||'bowl';const C=mkCam(cam,W,H),D=cam.D,ty=.75;let s=skyG(C,'#e7dac7','#e7dac7','#e7dac7','#8c6a50');s+=Q3(C,-6,6,0,3,D+1.3,'#e7dac7')+Q3(C,-6,6,0,.9,D+1.29,'#d9c9b1')+Q3(C,1.2,2.6,1.1,2.5,D+1.28,'#f4f8fb')+L3(C,[1.9,1.1,D+1.27],[1.9,2.5,D+1.27],.04,'#b9a58e');
+ s+=P3(C,[[-.7,ty,D-.45],[.7,ty,D-.45],[.7,ty,D+.45],[-.7,ty,D+.45]],'#b8875c');for(let i=-6;i<=6;i++)s+=L3(C,[i*.11,ty+.001,D-.45],[i*.11,ty+.001,D+.45],.004,'#a5774f');s+=P3(C,[[-.7,ty,D-.45],[.7,ty,D-.45],[.7,ty-.04,D-.45],[-.7,ty-.04,D-.45]],'#8f6644');
+ const circ=(r,y,n,cx,cz)=>{const a=[];n=n||28;for(let i=0;i<n;i++){const t=i/n*Math.PI*2;a.push([(cx||0)+Math.cos(t)*r,y,D+(cz||0)+Math.sin(t)*r])}return a};
+ const solid=(pts,fill)=>{const q=pts.map(p=>C.p(p)).filter(Boolean);return q.length>3?'<path d="M'+hull(q.map(v=>[v[0],v[1]])).map(v=>F1(v[0])+' '+F1(v[1])).join('L')+'z" fill="'+fill+'"/>':''};
+ const cyl=(r,y0,y1,side,top,cx,cz,r1)=>solid(circ(r,y0,20,cx,cz).concat(circ(r1||r,y1,20,cx,cz)),side)+P3(C,circ(r1||r,y1,24,cx,cz),top);
+ if(item==='bowl'||item==='hotpot'){const k=item==='hotpot'?1.7:1;s+=P3(C,circ(.15*k,ty+.004),'#f4f1ea');s+=solid(circ(.06*k,ty+.01).concat(circ(.095*k,ty+.075*k)),item==='hotpot'?'#8c8c8f':'#ece8e0');s+=P3(C,circ(.095*k,ty+.075*k),item==='hotpot'?'#a9a9ad':'#f7f5f0')+P3(C,circ(.085*k,ty+.07*k),item==='hotpot'?'#b63a26':'#d9903f');
+  if(item==='hotpot'){s+=P3(C,circ(.085*k,ty+.071*k).filter(p=>p[0]>=-.001).concat([[0,ty+.071*k,D-.145],[0,ty+.071*k,D+.145]]),'#efe4cf');for(let i=0;i<5;i++)s+=G3(C,-.25+i*.12,ty+.003,D-.26,.05,.03,'#efece6')+G3(C,-.25+i*.12,ty+.006,D-.26,.035,.02,['#d77a7a','#7a9b5a','#d9b07a','#c96a6a','#8fb06a'][i])}
+  else{s+=G3(C,.03,ty+.072,D-.02,.028,.028,'#d98b6a')+G3(C,-.035,ty+.072,D+.02,.022,.016,'#fff')+G3(C,-.035,ty+.073,D+.02,.009,.009,'#f2a51f');for(let i=0;i<6;i++)s+=L3(C,[-.05+i*.015,ty+.071,D-.05],[-.04+i*.015,ty+.071,D+.05],.004,'#f3d27a')}}
+ if(item==='pizza'){s+=P3(C,circ(.17,ty+.004),'#f4f1ea')+P3(C,circ(.145,ty+.012),'#d99a4f')+P3(C,circ(.128,ty+.014),'#e9663b')+P3(C,circ(.118,ty+.016),'#f3cf6a');const R2=rnd(5);for(let i=0;i<9;i++){const a=R2()*6.28,r=R2()*.09;s+=G3(C,Math.cos(a)*r,ty+.018,D+Math.sin(a)*r,.016,.016,'#b8402e')}for(let i=0;i<5;i++)s+=G3(C,(R2()-.5)*.16,ty+.019,D+(R2()-.5)*.16,.012,.006,'#4f8a3a',0,R2()*180);for(let i=0;i<4;i++){const a=i/4*Math.PI;s+=L3(C,[Math.cos(a)*.145,ty+.02,D+Math.sin(a)*.145],[-Math.cos(a)*.145,ty+.02,D-Math.sin(a)*.145],.003,'#a86a33',.6)}}
+ if(item==='burger'){s+=P3(C,circ(.12,ty+.004),'#f4f1ea')+cyl(.055,ty+.006,ty+.03,'#c98a45','#d9954a')+cyl(.058,ty+.03,ty+.05,'#5a2f18','#6b3a1f')+cyl(.061,ty+.05,ty+.055,'#f2b933','#f6c343')+cyl(.06,ty+.055,ty+.064,'#6faa44','#7cbf4a')+cyl(.054,ty+.064,ty+.072,'#d6402f','#e5322d')+solid(circ(.056,ty+.072,20).concat(circ(.045,ty+.105,20),circ(.02,ty+.118,12)),'#d9954a');s+=E3(C,-.015,ty+.1,D-.04,.005,.003,'#fff3d6')+E3(C,.02,ty+.095,D-.045,.005,.003,'#fff3d6')+E3(C,0,ty+.11,D-.02,.005,.003,'#fff3d6')}
+ if(item==='glass'){s+=G3(C,0,ty+.001,D,.07,.07,'#e39a4e','.3')+solid(circ(.04,ty+.002,20).concat(circ(.046,ty+.16,20)),'#eda04c')+P3(C,circ(.046,ty+.16,24),'#f6c27a')+L3(C,[-.02,ty+.02,D-.045],[-.024,ty+.15,D-.047],.008,'#ffffff',.35);for(let i=0;i<4;i++)s+=E3(C,-.02+i*.013,ty+.12-i*.02,D-.046,.011,.011,'#fff','.4');s+=L3(C,[.015,ty+.15,D],[.05,ty+.24,D-.01],.008,'#2f3a48')+E3(C,.04,ty+.16,D-.04,.022,.022,'#f5e27a')}
+ if(item==='cake'){s+=P3(C,circ(.1,ty+.004),'#f4f1ea')+cyl(.06,ty+.006,ty+.03,'#e2c48e','#f3efe6')+cyl(.06,ty+.03,ty+.036,'#f7f3ec','#fbf8f2')+cyl(.06,ty+.036,ty+.062,'#e2c48e','#f7f3ec');for(let i=0;i<6;i++){const a=i/6*Math.PI*2;s+=E3(C,Math.cos(a)*.04,ty+.07,D+Math.sin(a)*.04,.012,.012,'#d8374a')}s+=E3(C,0,ty+.075,D,.016,.014,'#d8374a')+E3(C,.006,ty+.088,D,.01,.006,'#4f8a3a')}
+ if(item==='latte'){s+=P3(C,circ(.08,ty+.003),'#f1eee8')+cyl(.035,ty+.006,ty+.06,'#fbfbf9','#ffffff',0,0,.045)+P3(C,circ(.04,ty+.061),'#9b6a43');for(let i=0;i<4;i++)s+=G3(C,0,ty+.062,D-.022+i*.012,.018-i*.003,.006,'#f3e4cc');s+=G3(C,0,ty+.062,D+.026,.009,.008,'#f3e4cc')+L3(C,[.045,ty+.04,D],[.065,ty+.035,D],.012,'#f4f4f2')}
+ s+=L3(C,[.2,ty+.01,D-.2],[.25,ty+.01,D+.18],.012,'#5a3a22')+L3(C,[.23,ty+.01,D-.2],[.28,ty+.01,D+.18],.012,'#5a3a22');
+ return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice">'+s+'</svg>'}
+function bld3(cam,W,H){W=W||300;H=H||400;const C=mkCam(cam,W,H),D=cam.D;let s=skyG(C,'#6f97bf','#a9c3db','#d4e0ea','#b4aea6');s+=P3(C,[[-40,0,D-3],[40,0,D-3],[40,0,D],[-40,0,D]],'#c2bcb2');s+=Q3(C,-8,8,0,32,D,'#ece4d8')+Q3(C,-3,3,32,38,D,'#e2d8c8')+P3(C,[[-3,38,D],[3,38,D],[0,42,D]],'#8a5a4a');for(let j=0;j<9;j++)for(let i=0;i<6;i++){const x=-7+i*2.4;s+=Q3(C,x,x+1.1,2+j*3.3,4.2+j*3.3,D-.01,'#7fa6c9')}s+=Q3(C,-1.2,1.2,0,3,D-.02,'#6b4a33');s+=tree(C,-9,D-1.5,4,1.8,['#4e6b45','#5f7f52'])+tree(C,9.5,D-1,4.5,2,['#4e6b45','#5f7f52']);return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice">'+s+'</svg>'}
+
+/* ---------- interactive stage: viewfinder + real side view + controls + coach ---------- */
+/* ---------- interactive stage ---------- */
+const HLAB=h=>h<.25?'脚踝':h<.62?'膝盖':h<1.05?'腰':h<1.38?'胸口':h<1.72?'眼睛':'举过头顶';
+const ZS=[.5,1,2,3];
+const WHO=[['long','长发'],['short','短发'],['dress','长裙'],['kid','小朋友']];
+const WHOF={long:{lh:'front',dress:null,sc:1},short:{lh:0,dress:null,sc:1,sh:'#3f5d7d'},dress:{lh:'front',dress:'#7a6a8f',sc:1},kid:{lh:0,dress:null,sc:.62,sh:'#5b7d63'}};
+let ST=null;
+function stageHTML(cfg){
+ const sj=cfg.subjects?'<div class="seg sj" id="sSubj">'+cfg.subjects.map(s=>'<button type="button" data-s="'+s[0]+'">'+s[1]+'</button>').join('')+'</div>':'';
+ const lo=cfg.lo?'<div class="srow"><span class="sl">光线</span><div class="seg sm" id="sLight">'+cfg.lo.map(k=>{const r=cfg.g.includes(k)?['推荐','g']:cfg.b.includes(k)?['避免','b']:['可以','o'];return '<button type="button" data-k="'+k+'">'+LT[k].zh+'<span class="bd '+r[1]+'">'+r[0]+'</span></button>'}).join('')+'</div></div>':'';
+ const keep=cfg.keep?'<label class="kp"><input type="checkbox" id="sKeep" checked> 走远或走近时，自动变焦让人一样大</label>':'';
+ return '<section class="stg">'+sj+'<div class="stg-in"><div class="vfw"><div class="phn" id="sPhn"><div class="pv sv" id="sVF"></div><div class="zp" id="sZ">'+ZS.map(z=>'<button type="button" data-z="'+z+'">'+(z===.5?'.5':z)+'</button>').join('')+'</div><button type="button" class="sht" id="sShot" aria-label="按快门"></button></div><div class="rd" id="sRd"></div><div class="tg"><button type="button" class="tgb" id="sOri">横拍 / 竖拍</button><button type="button" class="tgb" id="sPor" aria-pressed="false">人像模式</button></div></div>'+
+ '<div class="stc"><div class="svs"><div class="svw"><div class="svh">侧面：高度、倾斜和拍到的范围 <span>按真实比例</span></div><div id="sSide"></div></div><div class="svw tvw2" id="sTopW"><div class="svh">俯视：站位、朝向和光</div><div id="sTop"></div></div></div>'+
+ '<div class="ctl3"><div class="srow"><label class="sl" for="sH">高度</label><input type="range" id="sH" step=".05"><output id="oH"></output></div><div class="srow"><label class="sl" for="sT">倾斜</label><input type="range" id="sT" step="1"><output id="oT"></output></div><div class="srow"><label class="sl" for="sD">距离</label><input type="range" id="sD" step=".05"><output id="oD"></output></div><div class="srow" id="rY"><label class="sl" for="sY">朝向</label><input type="range" id="sY" min="-90" max="90" step="5"><output id="oY"></output></div>'+keep+
+ '<div class="srow" id="rW"><span class="sl">被拍的人</span><div class="seg sm" id="sWho">'+WHO.map(w=>'<button type="button" data-w="'+w[0]+'">'+w[1]+'</button>').join('')+'</div></div>'+lo+'</div>'+
+ '<div class="coach" id="sCo"></div><button type="button" class="btn rs" id="sReset">回到推荐机位</button></div></div></section>'}
+function landCoach(o,W,H){const C=mkCam(o.cam,W,H),f=C.hz/H,c=o.cam,out=[];
+ if(f<.08||f>.92)out.push(['b','地平线快出画了：'+(f<.08?'画面几乎全是地面，往上倾一点。':'画面几乎全是天空，往下倾一点。')]);
+ else if(Math.abs(f-.667)<.06)out.push(['g','地平线在下面那条三分线上：天空为主，很稳。']);
+ else if(Math.abs(f-.333)<.06)out.push(['g','地平线在上面那条三分线上：地面和前景为主。']);
+ else if(Math.abs(f-.5)<.05)out.push(['w','地平线在正中间，画面会很平。除了拍倒影，最好放到三分线上。']);
+ else out.push(['w','地平线再往三分线上靠一点会更好。']);
+ if(c.z<=.5&&Math.abs(c.t)>5)out.push(['b','0.5x 时手机倾斜，画面边缘会严重变形：尽量保持 0°。']);
+ if(o.bg==='meadow'&&c.h<.45)out.push(['g','低机位 + 前景的花：画面有远近层次。']);else if(o.bg==='meadow')out.push(['w','把手机放低到花的高度，前景会更明显。']);
+ if(H>W)out.push(['w','风景通常横拍更开阔：点“横拍 / 竖拍”试试。']);
+ return out}
+function petCoach(o){const C=mkCam(o.cam),p=C.p([o.petx||0,.47,o.cam.D+(o.petz||0)]),c=o.cam,out=[];
+ if(!p||p[0]<0||p[0]>C.W||p[1]<0||p[1]>C.H)return[['b','宠物不在画面里：调一下倾斜，对准它。']];
+ if(c.h<.75)out.push(['g','和它的视线差不多高：照片有代入感，像在它的世界里。']);else if(c.h>1.2)out.push(['b','站着往下拍：宠物显得又小又矮，背景全是地面。蹲下来。']);else out.push(['w','再低一点，到它眼睛的高度会更好。']);
+ if(c.D>2.5&&c.z<2)out.push(['w','有点远：靠近一点，或者用 2x。']);
+ return out}
+function stageInit(cfg){
+ const $=id=>document.getElementById(id);
+ const sc=JSON.parse(JSON.stringify(cfg.scene||{f:[]}));if(!sc.f)sc.f=[];
+ const st={subj:cfg.subj||'person',cam:Object.assign({z:1},cfg.cam),light:cfg.lo?(cfg.g[0]||cfg.lo[0]):null,orient:cfg.orient||'p',por:false,who:null};ST=st;
+ const R={person:{h:[.05,2.3],t:[-45,60],D:[.4,8]},pet:{h:[.1,1.9],t:[-30,70],D:[.4,5]},food:{h:[.8,2.1],t:[0,90],D:[.02,1.6]},bld:{h:[.2,2.2],t:[-50,15],D:[4,45]},land:{h:[.1,2],t:[-30,30],D:[2,40]}};
+ const DEF={food:{h:1.25,t:45,D:.5,z:1},bld:{h:1.5,t:-30,D:12,z:.5}};
+ const initCam=Object.assign({},st.cam),initYaw=(sc.f[0]&&sc.f[0].yaw)||0;
+ const sH=$('sH'),sT=$('sT'),sD=$('sD'),sY=$('sY');
+ const setR=()=>{const r=R[st.subj];sH.min=r.h[0];sH.max=r.h[1];sT.min=r.t[0];sT.max=r.t[1];sD.min=r.D[0];sD.max=r.D[1];sH.value=st.cam.h;sT.value=st.cam.t;sD.value=st.cam.D;
+  const pers=st.subj==='person';$('rY').hidden=!pers||!sc.f.length;$('rW').hidden=!pers||!cfg.who;$('sPor').hidden=!pers;$('sTopW').hidden=!(pers||st.subj==='pet');$('sTopW').closest('.svs').classList.toggle('one',$('sTopW').hidden);sD.closest('.srow').hidden=st.subj==='land';if(pers&&sc.f[0])sY.value=sc.f[0].yaw||0};
+ const base={D:st.cam.D,z:st.cam.z};
+ const draw=()=>{const c=st.cam,L=st.orient==='l',W=L?400:300,H=L?300:400;let svg,co,fr;
+  $('sPhn').classList.toggle('land',L);$('sVF').classList.toggle('h',L);
+  $('oH').textContent=c.h.toFixed(2)+' m · '+(st.subj==='food'?'离桌面 '+Math.round((c.h-.75)*100)+' cm':HLAB(c.h));$('oT').textContent=(c.t===0?'0° 垂直':Math.abs(c.t)+'° '+(c.t<0?'后倾':'前倾'));$('oD').textContent=(c.D<1?Math.round(c.D*100)+' cm':c.D.toFixed(1)+' m');
+  for(const b of $('sZ').children)b.setAttribute('aria-pressed',Math.abs(+b.dataset.z-c.z)<.01);
+  $('sPor').setAttribute('aria-pressed',st.por);
+  if(st.subj==='person'){const o=Object.assign({},sc,{cam:c,light:st.light,blur:st.por?1:sc.blur,bd:st.por?(cfg.bgd||8):sc.bd});svg=scene3(o,W,H).svg;const r=coach(o);fr=r.fr;co=r.msg;if(sc.f[0]&&sc.f[0].sc<.8&&c.h>1.15)co.unshift(['b','站着拍小朋友：他会显得又小又矮。蹲到他眼睛的高度。']);const y=(sc.f[0]&&sc.f[0].yaw)||0;$('oY').textContent=Math.abs(y)<3?'正对镜头':(Math.abs(y)>=85?'完全侧身':'侧 '+Math.abs(y)+'°');$('sSide').innerHTML=side3(Object.assign({bgd:cfg.bgd},o));$('sTop').innerHTML=topLive(c,y,st.light,false)}
+  else if(st.subj==='pet'){const o=Object.assign({},sc,{cam:c,light:st.light,pet:1});svg=scene3(o,W,H).svg;co=petCoach(o);fr='宠物';$('sSide').innerHTML=side3({cam:c,side:'pet'});$('sTop').innerHTML=topLive(c,0,st.light,true)}
+  else if(st.subj==='food'){svg=food3(c,W,H,cfg.item);const C=mkCam(c,W,H),p=C.p([0,.8,c.D]),el=Math.atan2(c.h-.8,Math.max(.001,c.D))/RAD;const v=simFood(el);co=[['g',v[0]+'：'+v[1]]];if(!p||p[1]<0||p[1]>C.H||p[0]<0||p[0]>C.W)co=[['b','食物不在画面里：调整倾斜，让镜头对准它。']];else if(Math.abs(c.t-el)>14)co.push(['w','镜头没对准食物：倾斜角度最好和你看它的角度差不多（现在约 '+Math.round(el)+'°）。']);if(c.D<.12&&c.t>80)co.push(['g','手机在正上方：记得打开水平仪，十字重合再拍。']);fr='食物 '+Math.round(el)+'°';$('sSide').innerHTML=side3({cam:c,side:'food'})}
+  else if(st.subj==='land'){const o=Object.assign({},sc,{cam:c});svg=scene3(o,W,H).svg;co=landCoach(o,W,H);fr=L?'横拍':'竖拍';$('sSide').innerHTML=side3({cam:c,side:'land'})}
+  else{svg=bld3(c,W,H);const C=mkCam(c,W,H),tp=C.p([0,46,c.D]),v=simBld(c.t);co=[[c.t<-20||Math.abs(c.t)<3?'g':'w',v[0]+'：'+v[1]]];if(!tp||tp[1]<0)co.push(['w','楼顶被切掉了：退后一点，或者换 0.5x。']);fr='建筑';$('sSide').innerHTML=side3({cam:c,side:'bld'})}
+  $('sVF').innerHTML=svg+'<i class="g"></i><span class="zm">'+zl(c.z)+'</span><i class="lo"></i>';
+  if(st.light){const lo=$('sVF').querySelector('.lo');lo.style.background=(cfg.food&&st.light==='back')?'radial-gradient(circle at 50% 35%,rgba(255,244,214,.45),rgba(255,244,214,0) 60%)':LO[st.light];for(const b of $('sLight').children)b.setAttribute('aria-pressed',b.dataset.k===st.light)}
+  for(const b of $('sWho').children)b.setAttribute('aria-pressed',b.dataset.w===st.who);
+  $('sRd').innerHTML='<b>'+fr+'</b> · '+zl(c.z)+' · '+(c.D<1?Math.round(c.D*100)+' cm':c.D.toFixed(1)+' m');
+  $('sCo').innerHTML='<div class="coh">现在这张照片</div>'+co.map(m=>'<p class="'+m[0]+'"><i></i><span>'+m[1]+'</span></p>').join('')+(st.light?'<p class="lt"><i></i><span><b>'+LT[st.light].zh+'：</b>'+LT[st.light].fx+(cfg.n?' '+cfg.n:'')+'</span></p>':'');
+ };
+ const inp=()=>{const nd=+sD.value;if(cfg.keep&&$('sKeep')&&$('sKeep').checked){st.cam.z=Math.max(.5,Math.min(6,base.z*nd/base.D))}st.cam.h=+sH.value;st.cam.t=+sT.value;st.cam.D=nd;if(sc.f[0]&&st.subj==='person')sc.f[0].yaw=+sY.value;draw()};
+ for(const e of[sH,sT,sD,sY])e.addEventListener('input',inp);
+ $('sZ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cam.z=+b.dataset.z;base.z=st.cam.z;base.D=st.cam.D;draw()});
+ if(cfg.keep)$('sKeep').addEventListener('change',()=>{base.z=st.cam.z;base.D=st.cam.D});
+ if(cfg.lo)$('sLight').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.light=b.dataset.k;draw()}});
+ $('sWho').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!sc.f[0])return;st.who=b.dataset.w;Object.assign(sc.f[0],WHOF[st.who]);draw()});
+ $('sOri').addEventListener('click',()=>{st.orient=st.orient==='l'?'p':'l';draw()});
+ $('sPor').addEventListener('click',()=>{st.por=!st.por;draw()});
+ $('sShot').addEventListener('click',()=>{const v=$('sVF');v.classList.remove('flash');void v.offsetWidth;v.classList.add('flash')});
+ $('sReset').addEventListener('click',()=>{st.cam=Object.assign({},st.subj===(cfg.subj||'person')?initCam:DEF[st.subj]);if(sc.f[0])sc.f[0].yaw=initYaw;base.D=st.cam.D;base.z=st.cam.z||1;setR();draw()});
+ if(cfg.subjects){$('sSubj').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.subj=b.dataset.s;st.cam=Object.assign({},b.dataset.s===(cfg.subj||'person')?initCam:DEF[st.subj]);for(const x of $('sSubj').children)x.setAttribute('aria-pressed',x.dataset.s===st.subj);setR();draw()});for(const x of $('sSubj').children)x.setAttribute('aria-pressed',x.dataset.s===st.subj)}
+ setR();draw();
+}
+function topLive(c,yaw,lk,pet){const d=Math.min(18+c.D*12,64);let o={k:'person',cam:0,d:d,rot:yaw,pet:pet};if(!lk)return topv(Object.assign(o,{lt:'none'}));const t=LT[lk];if(t.lt==='top')return topv(Object.assign(o,{lt:'none'})).replace('</svg>','<circle cx="80" cy="58" r="16" fill="#f2a51f" opacity=".35"/><text x="80" y="30" text-anchor="middle" font-size="8" fill="var(--ink)">太阳在头顶</text></svg>');if(t.lt==='none')return topv(Object.assign(o,{lt:'none'})).replace('</svg>','<text x="80" y="20" text-anchor="middle" font-size="8" fill="var(--mut)">四周都是柔和的散射光</text></svg>');return topv(Object.assign(o,{lt:t.lt,la:t.a}))}
+
+/* ---------- result preview: custom drawings ---------- */
+const face=(x,y,r,o)=>{o=o||{};const hc=o.hair||'#2a211c',sk='#d4a184',F=v=>(+v).toFixed(1);let s='';
+ if(o.lh)s+='<path d="M'+F(x-r*1.02)+' '+F(y-r*.2)+'Q'+F(x-r*1.25)+' '+F(y+r*1.5)+' '+F(x-r*.7)+' '+F(y+r*1.75)+'H'+F(x+r*.7)+'Q'+F(x+r*1.25)+' '+F(y+r*1.5)+' '+F(x+r*1.02)+' '+F(y-r*.2)+'z" fill="'+hc+'"/>';
+ s+='<rect x="'+F(x-r*.32)+'" y="'+F(y+r*.6)+'" width="'+F(r*.64)+'" height="'+F(r*.8)+'" fill="#b98a6d"/>';
+ s+='<path d="M'+F(x-r*.86)+' '+F(y-r*.15)+'Q'+F(x-r*.9)+' '+F(y+r*.62)+' '+F(x-r*.42)+' '+F(y+r*.95)+'Q'+F(x)+' '+F(y+r*1.14)+' '+F(x+r*.42)+' '+F(y+r*.95)+'Q'+F(x+r*.9)+' '+F(y+r*.62)+' '+F(x+r*.86)+' '+F(y-r*.15)+'Q'+F(x+r*.86)+' '+F(y-r*1.02)+' '+F(x)+' '+F(y-r*1.02)+'Q'+F(x-r*.86)+' '+F(y-r*1.02)+' '+F(x-r*.86)+' '+F(y-r*.15)+'z" fill="'+sk+'"/>';
+ s+='<path d="M'+F(x+r*.3)+' '+F(y-r*1)+'Q'+F(x+r*.95)+' '+F(y-r*.6)+' '+F(x+r*.84)+' '+F(y+r*.3)+'Q'+F(x+r*.7)+' '+F(y+r*.85)+' '+F(x+r*.3)+' '+F(y+r*1.02)+'Q'+F(x+r*.6)+' '+F(y+r*.2)+' '+F(x+r*.3)+' '+F(y-r*1)+'z" fill="#a8765a" opacity=".35"/>';
+ const ey=y+r*.02,ex=r*.36;
+ for(const d of[-1,1]){const cx=x+d*ex;s+='<path d="M'+F(cx-r*.15)+' '+F(ey)+'Q'+F(cx)+' '+F(ey-r*.1)+' '+F(cx+r*.15)+' '+F(ey)+'Q'+F(cx)+' '+F(ey+r*.06)+' '+F(cx-r*.15)+' '+F(ey)+'z" fill="#2a1d17"/><path d="M'+F(cx-r*.18)+' '+F(ey-r*.2)+'Q'+F(cx)+' '+F(ey-r*.27)+' '+F(cx+r*.18)+' '+F(ey-r*.19)+'" stroke="'+hc+'" stroke-width="'+F(r*.06)+'" fill="none" stroke-linecap="round"/>'}
+ s+='<path d="M'+F(x+r*.03)+' '+F(y+r*.1)+'L'+F(x-r*.05)+' '+F(y+r*.42)+'L'+F(x+r*.07)+' '+F(y+r*.45)+'" stroke="#9c6b52" stroke-width="'+F(r*.045)+'" fill="none" stroke-linecap="round"/>';
+ s+='<path d="M'+F(x-r*.2)+' '+F(y+r*.66)+'Q'+F(x)+' '+F(y+r*.6)+' '+F(x+r*.2)+' '+F(y+r*.66)+'Q'+F(x)+' '+F(y+r*.76)+' '+F(x-r*.2)+' '+F(y+r*.66)+'z" fill="#9e5a4e"/>';
+ s+='<path d="M'+F(x-r*.92)+' '+F(y+r*.05)+'Q'+F(x-r*1.05)+' '+F(y-r*1.22)+' '+F(x+r*.05)+' '+F(y-r*1.14)+'Q'+F(x+r*1.05)+' '+F(y-r*1.1)+' '+F(x+r*.92)+' '+F(y+r*.05)+'Q'+F(x+r*.75)+' '+F(y-r*.62)+' '+F(x+r*.1)+' '+F(y-r*.66)+'Q'+F(x-r*.5)+' '+F(y-r*.5)+' '+F(x-r*.92)+' '+F(y+r*.05)+'z" fill="'+hc+'"/>';
+ return s};
+const sky=(w,h,a,b)=>'<rect width="'+w+'" height="'+h+'" fill="'+a+'"/><rect y="'+(h*.45)+'" width="'+w+'" height="'+(h*.55)+'" fill="'+b+'"/>';
+const R={
+shigh(){const r=rnd(3);let s='<rect width="120" height="160" fill="#7d9e5f"/>';for(let i=0;i<40;i++)s+='<circle cx="'+(r()*120)+'" cy="'+(r()*160)+'" r="'+(1+r()*2)+'" fill="'+(i%3?'#fff3a0':'#ffd1e0')+'"/>';s+='<ellipse cx="60" cy="158" rx="40" ry="26" fill="#e5322d"/><rect x="54" y="104" width="12" height="30" fill="#d9a07c"/>'+face(58,82,25,{lh:1})+'<path d="M126 170L104 128" stroke="#e8b28c" stroke-width="14" stroke-linecap="round"/>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',0,'前置')},
+smirror(){let s='<rect width="120" height="160" fill="#e6e1da"/><rect x="10" y="6" width="100" height="150" rx="8" fill="#dbe6ec" stroke="#9a8f84" stroke-width="4"/><rect x="12" y="118" width="96" height="36" fill="#c8b9a5"/><rect x="74" y="40" width="26" height="54" rx="3" fill="#c9d6de"/><g transform="translate(58 150) scale(1.3)">'+fig({p:'mirror',sh:'#2f9e6a',pa:'#2d3a4f',lh:1})+'<rect x="7" y="-92" width="10" height="17" rx="2" fill="#1d1d1f"/><circle cx="10" cy="-89" r="1.4" fill="#555"/></g>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',0,'后置 1x')},
+sscen(){let s=sky(120,160,'#7fb4ef','#bcdaf7')+'<path d="M-5 92L30 48 52 70 78 30 125 88V100H-5z" fill="#6d86a8"/><path d="M48 52l8 10M78 30l9 14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M-5 100L40 70 70 92 100 66 125 96V160H-5z" fill="#4f7b52"/><rect y="104" width="120" height="56" fill="#5d8f5c"/><ellipse cx="44" cy="166" rx="34" ry="22" fill="#3a7bd5"/>'+face(40,126,18,{})+'<path d="M126 168L100 140" stroke="#e8b28c" stroke-width="12" stroke-linecap="round"/>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',0,'前置 0.5x')},
+cself(){let s=sky(120,160,'#f39c7a','#ffc98f')+'<circle cx="92" cy="58" r="10" fill="#fff0c4"/><rect y="66" width="120" height="16" fill="#5f86b8"/><rect y="82" width="120" height="80" fill="#e9cf9c"/><ellipse cx="38" cy="160" rx="32" ry="24" fill="#3a7bd5"/><ellipse cx="82" cy="164" rx="32" ry="24" fill="#f2c94c"/>'+face(40,98,21,{})+face(80,108,20,{lh:1,hair:'#4a2b1d'})+'<path d="M-6 168L18 136" stroke="#e8b28c" stroke-width="12" stroke-linecap="round"/>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',0,'前置')},
+gtop(){const r=rnd(5);let s='<rect width="120" height="160" fill="#7d9e5f"/>';for(let i=0;i<30;i++)s+='<circle cx="'+(r()*120)+'" cy="'+(r()*160)+'" r="1.4" fill="#fff3a0"/>';const cs=['#a9473c','#3f5d7d','#5b7d63','#76688c','#c4a052','#b96b43'];for(let i=0;i<6;i++){const a=i/6*Math.PI*2-Math.PI/2,x=60+Math.cos(a)*30,y=80+Math.sin(a)*34,ox=60+Math.cos(a)*58,oy=80+Math.sin(a)*62;s+='<ellipse cx="'+ox+'" cy="'+oy+'" rx="22" ry="16" fill="'+cs[i]+'" transform="rotate('+(a/RAD+90)+' '+ox+' '+oy+')"/>'+face(x,y,13,{lh:i%2,hair:i%3?'#2b1d16':'#5a3826'})+'<circle cx="'+(60+Math.cos(a+.4)*14)+'" cy="'+(80+Math.sin(a+.4)*14)+'" r="4" fill="#e8b28c"/>'}return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',0,'0.5x')},
+ftop(){const r=rnd(11);let s='<rect width="120" height="160" fill="#c8996a"/>';for(let i=1;i<6;i++)s+='<path d="M'+(i*24-4)+' 0V160" stroke="#b5875a" stroke-width="1.5"/>';s+='<rect x="-6" y="118" width="34" height="34" fill="#f1ede6" transform="rotate(-14 10 135)"/><circle cx="50" cy="66" r="36" fill="#f4f1ea"/><circle cx="50" cy="66" r="29" fill="#e09a48"/>';for(let i=0;i<9;i++){const y=48+i*4.5;s+='<path d="M'+(28+r()*4)+' '+y+'q6 -4 12 0t12 0t12 0" fill="none" stroke="#f6d47e" stroke-width="2.3"/>'}s+='<circle cx="62" cy="54" r="10" fill="#d98b6a"/><circle cx="62" cy="54" r="6" fill="#f0bfa2"/><ellipse cx="38" cy="78" rx="8" ry="6" fill="#fff"/><circle cx="38" cy="78" r="3.6" fill="#f2a51f"/><ellipse cx="50" cy="84" rx="8" ry="6" fill="#fff"/><circle cx="50" cy="84" r="3.6" fill="#f2a51f"/><rect x="62" y="70" width="12" height="16" fill="#1f2a24" transform="rotate(12 68 78)"/>';for(let i=0;i<14;i++)s+='<circle cx="'+(34+r()*30)+'" cy="'+(52+r()*30)+'" r="1.6" fill="#5fa043"/>';s+='<path d="M98 150L112 70M104 152L118 72" stroke="#5a3a22" stroke-width="2.6" stroke-linecap="round"/><circle cx="92" cy="128" r="13" fill="#fff"/><circle cx="92" cy="128" r="10" fill="#8a5a3c"/>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>')},
+f45(){let s='<rect width="120" height="160" fill="#3b2a22"/>';[[18,20,9],[46,14,6],[92,24,10],[108,10,5]].forEach(c=>s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="#ffcf7a" opacity=".35"/>');s+='<path d="M0 54H120V160H0z" fill="#c8996a"/><path d="M0 70H120M0 92H120M0 122H120" stroke="#b5875a" stroke-width="1.2"/><path d="M16 104q44 60 88 0z" fill="#f4f1ea"/><ellipse cx="60" cy="104" rx="45" ry="22" fill="#f4f1ea"/><ellipse cx="60" cy="105" rx="38" ry="17" fill="#e09a48"/><ellipse cx="78" cy="100" rx="9" ry="5" fill="#d98b6a"/><ellipse cx="78" cy="100" rx="5" ry="3" fill="#f0bfa2"/><ellipse cx="42" cy="110" rx="7" ry="4" fill="#fff"/><ellipse cx="42" cy="110" rx="3" ry="2" fill="#f2a51f"/>';for(let i=0;i<6;i++)s+='<path d="M'+(56+i*2.2)+' 58q-3 12 0 22t-1 24" fill="none" stroke="#f6d47e" stroke-width="2"/>';s+='<path d="M96 6L58 60M104 10L66 62" stroke="#5a3a22" stroke-width="2.6" stroke-linecap="round"/><path d="M34 70q-6 -10 0 -20t0 -20M28 76q-5 -8 0 -16" fill="none" stroke="#fff" stroke-width="2" opacity=".45" stroke-linecap="round"/>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>')},
+fside(){let s='<rect width="120" height="160" fill="#e9d9c6"/><rect x="92" y="54" width="24" height="66" rx="3" fill="#f2b84b" opacity=".55"/><rect y="120" width="120" height="40" fill="#a8744c"/><ellipse cx="58" cy="122" rx="48" ry="6" fill="#fff"/><path d="M26 116q32 12 64 0v-8H26z" fill="#d9954a"/><rect x="22" y="94" width="72" height="14" rx="5" fill="#6b3a1f"/><path d="M22 92H94L90 100 84 94 76 102 68 94 58 100 48 94 38 101 30 94z" fill="#f6c343"/><path d="M20 90q6 -6 12 0t12 0t12 0t12 0t12 0t12 0v4H20z" fill="#7cbf4a"/><rect x="24" y="80" width="68" height="7" rx="3" fill="#e5322d"/><path d="M22 80q2 -34 36 -34t36 34z" fill="#d9954a"/>';[[40,60],[52,54],[64,56],[74,64],[46,70],[60,66],[30,70]].forEach(p=>s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="2" ry="1.1" fill="#fff3d6"/>');return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',0,'2x')},
+fdet(){const r=rnd(4);let s='<rect width="120" height="160" fill="#2a1d17"/>';for(let i=0;i<8;i++)s+='<circle cx="'+(r()*120)+'" cy="'+(r()*60)+'" r="'+(5+r()*10)+'" fill="#ffb867" opacity=".2"/>';s+='<path d="M-10 160L60 118 130 160z" fill="#e8a840"/><path d="M-10 160L60 124 130 160z" fill="#f6cd5a"/><path d="M66 30L120 72 112 82 58 42z" fill="#e8a840"/><path d="M58 42L112 82 104 92 50 54z" fill="#f6cd5a"/>';for(let i=0;i<6;i++){const x=40+i*9;s+='<path d="M'+(x+18)+' '+(60+i*5)+'Q'+(x+8)+' 96 '+(x-2)+' 128" fill="none" stroke="#ffe08a" stroke-width="'+(2+i%2)+'" stroke-linecap="round"/>'}[[30,146],[74,140],[96,150],[86,64],[70,52]].forEach(p=>s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#c0392b"/>');return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',0,'2x')},
+fhand(){let s='<rect width="120" height="160" fill="#d9c3a5"/><path d="M0 40H120M0 82H120M0 130H120" stroke="#c9b190" stroke-width="1.5"/><ellipse cx="56" cy="104" rx="44" ry="22" fill="#fff"/><path d="M30 90v8q26 24 52 0v-8z" fill="#f4f4f4"/><ellipse cx="56" cy="90" rx="26" ry="13" fill="#fff"/><ellipse cx="56" cy="91" rx="22" ry="10.5" fill="#b07a4f"/><path d="M56 97c-10-6-10-12-4-12 2 0 4 2 4 4 0-2 2-4 4-4 6 0 6 6-4 12z" fill="#f5e6d0"/><path d="M82 92q14 0 12 10-2 8-12 6" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="104" cy="104" rx="15" ry="11" fill="#e8b28c"/><path d="M92 96q-6 2-4 8M94 104q-6 2-4 7" stroke="#d39b78" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M112 96L134 86V124L114 114z" fill="#4b6a8f"/><rect x="10" y="20" width="26" height="30" rx="4" fill="#c86f4b" opacity=".8"/>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>')},
+fven(){let s='<rect width="120" height="160" fill="#3b2f2a"/><rect x="8" y="22" width="66" height="70" fill="#9cc6e8"/><rect x="8" y="60" width="66" height="32" fill="#b8a693"/><rect x="14" y="40" width="16" height="22" fill="#d6c3ad"/><rect x="34" y="32" width="20" height="30" fill="#c4b09a"/><rect x="56" y="44" width="16" height="18" fill="#e0d2c0"/><path d="M8 22h66v70H8zM41 22v70" fill="none" stroke="#1d1714" stroke-width="3"/>';[[88,30],[106,44]].forEach(p=>s+='<path d="M'+p[0]+' 0V'+p[1]+'" stroke="#1d1714" stroke-width="1.5"/><circle cx="'+p[0]+'" cy="'+(p[1]+6)+'" r="16" fill="#ffcf7a" opacity=".25"/><path d="M'+(p[0]-9)+' '+(p[1]+6)+'a9 8 0 0 1 18 0z" fill="#f2b84b"/>');s+='<path d="M-10 160L14 104H106L130 160z" fill="#8a5a3a"/><ellipse cx="38" cy="124" rx="16" ry="6" fill="#fff"/><ellipse cx="38" cy="123" rx="11" ry="4" fill="#e09a48"/><ellipse cx="80" cy="120" rx="15" ry="5.5" fill="#fff"/><ellipse cx="80" cy="119" rx="10" ry="3.6" fill="#7cbf4a"/><ellipse cx="60" cy="144" rx="22" ry="8" fill="#fff"/><ellipse cx="60" cy="143" rx="16" ry="5.5" fill="#e5322d"/><rect x="96" y="108" width="9" height="18" rx="2" fill="#cfe6f7" opacity=".8"/>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',0,'0.5x')},
+dside(){let s='<rect width="120" height="160" fill="#e7e2da"/><rect x="58" y="0" width="62" height="110" fill="#fbf6ea"/><path d="M58 0V110M90 0V110M58 54H120" stroke="#d6cfc2" stroke-width="2"/><circle cx="60" cy="74" r="38" fill="#fff3da" opacity=".7"/><rect y="112" width="120" height="48" fill="#b38b66"/><path d="M0 124H120M0 140H120" stroke="#a37c58" stroke-width="1"/><ellipse cx="60" cy="130" rx="30" ry="6" fill="#e39a4e" opacity=".35"/><path d="M36 40H84L80 116Q60 120 40 116z" fill="#eda04c" opacity=".88"/><path d="M36 40H84L83 56H37z" fill="#f6c27a" opacity=".7"/><path d="M40 44L44 112" stroke="#fff" stroke-width="4" opacity=".35"/>';[[48,62,12],[64,58,13],[56,80,11],[70,84,10]].forEach(c=>s+='<rect x="'+c[0]+'" y="'+c[1]+'" width="'+c[2]+'" height="'+c[2]+'" rx="2.5" fill="#fff" opacity=".42" transform="rotate(12 '+c[0]+' '+c[1]+')"/>');for(let i=0;i<12;i++)s+='<circle cx="'+(44+i*3.2)+'" cy="'+(96+(i%4)*4)+'" r=".9" fill="#fff" opacity=".7"/>';s+='<circle cx="80" cy="42" r="11" fill="#f5e27a"/><circle cx="80" cy="42" r="8.5" fill="#f8ee9e"/><path d="M80 34V50M72 42H88M74 36L86 48M86 36L74 48" stroke="#e8d560" stroke-width=".8"/><path d="M66 40L76 6" stroke="#2f3a48" stroke-width="3" stroke-linecap="round"/><path d="M36 40H84" stroke="#fff" stroke-width="1.4" opacity=".8"/>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',0,'2x')},
+dlatte(){const r=rnd(13);let s='<rect width="120" height="160" fill="#a3764f"/>';for(let i=0;i<16;i++)s+='<path d="M0 '+(i*10+r()*4)+'Q60 '+(i*10+r()*8-4)+' 120 '+(i*10+r()*4)+'" stroke="#93694a" stroke-width=".9" fill="none"/>';s+='<rect x="-6" y="118" width="40" height="46" fill="#ece8df" transform="rotate(-10 14 140)"/><circle cx="58" cy="72" r="42" fill="#f1eee8"/><circle cx="58" cy="72" r="40" fill="none" stroke="#dcd8d0" stroke-width="1"/><path d="M92 92q14 8 22 4" stroke="#bfb9ae" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="58" cy="72" r="30" fill="#fff"/><circle cx="58" cy="72" r="26" fill="#9b6a43"/><circle cx="58" cy="72" r="26" fill="none" stroke="#7e5233" stroke-width="2"/>';for(let i=0;i<5;i++){const y=54+i*7,w=16-i*2.2;s+='<path d="M'+(58-w)+' '+y+'Q58 '+(y+9)+' '+(58+w)+' '+y+'" stroke="#f3e4cc" stroke-width="3.2" fill="none" stroke-linecap="round"/>'}s+='<path d="M58 50V96" stroke="#f3e4cc" stroke-width="1.6"/><path d="M50 44c0-6 8-6 8 0 0-6 8-6 8 0 0 6-8 10-8 10s-8-4-8-10z" fill="#f3e4cc"/><path d="M84 76h16" stroke="#e8e4dc" stroke-width="8" stroke-linecap="round"/><path d="M76 132q20-22 42-4q-10 18-42 4z" fill="#d39a52"/><path d="M84 128q10-10 22-4M90 136q8-8 18-4" stroke="#a96d30" stroke-width="1.4" fill="none"/>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>')},
+dtake(){let s='<defs><filter id="bl2"><feGaussianBlur stdDeviation="3.2"/></filter></defs><g filter="url(#bl2)"><rect width="120" height="160" fill="#c9d3da"/><rect x="-6" y="40" width="50" height="90" fill="#b5634a"/><rect x="44" y="30" width="40" height="100" fill="#e2d4bf"/><rect x="84" y="46" width="44" height="84" fill="#5e7d8c"/><rect x="4" y="54" width="30" height="10" fill="#f3e2b8"/><rect x="50" y="70" width="28" height="40" fill="#f6e7c6"/><rect y="128" width="120" height="40" fill="#8f8a84"/></g><path d="M40 52H82L78 132H44z" fill="#f2ece4" opacity=".55"/><path d="M42 62H80L77 130H45z" fill="#c8915c"/><path d="M42 62H80L79 76H43z" fill="#ead6b8"/>';for(let i=0;i<14;i++)s+='<circle cx="'+(48+(i%5)*6.5)+'" cy="'+(116+Math.floor(i/5)*5)+'" r="2.6" fill="#3a2418"/>';s+='<path d="M38 52Q61 36 84 52z" fill="#f4f1ec" opacity=".9"/><path d="M38 52H84" stroke="#dcd6cc" stroke-width="2"/><path d="M64 44L72 4" stroke="#2f3a48" stroke-width="5" stroke-linecap="round"/><path d="M40 96Q30 98 30 112Q34 128 52 126L84 120Q92 110 84 96z" fill="#d4a184"/><path d="M80 100q8 2 8 8M80 108q8 2 8 8" stroke="#b07f63" stroke-width="2" fill="none"/><path d="M30 112L10 168H52L50 126z" fill="#5b7d63"/>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',0,'2x')},
+hotpot(){let s='<rect width="120" height="160" fill="#2a2421"/><rect y="30" width="120" height="130" fill="#5a4537"/><path d="M0 30H120" stroke="#3a2f29" stroke-width="2"/><ellipse cx="60" cy="78" rx="44" ry="24" fill="#8c8c8f"/><ellipse cx="60" cy="76" rx="40" ry="21" fill="#a9a9ad"/><path d="M60 55A40 21 0 0 0 60 97A20 10 0 0 0 60 76A20 10 0 0 1 60 55z" fill="#b63a26"/><path d="M60 55A40 21 0 0 1 60 97A20 10 0 0 1 60 76A20 10 0 0 0 60 55z" fill="#efe4cf"/>';[[36,74],[42,82],[48,68],[30,80]].forEach(p=>s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" fill="#e8742c"/>');[[74,70],[82,80],[70,84]].forEach(p=>s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="4" ry="2.4" fill="#d9c7a6"/>');s+='<path d="M30 50q-6-10 0-20t0-20M52 46q-5-9 0-18t0-18M74 48q-6-10 0-20t0-20M92 52q-5-8 0-16" stroke="#fff" stroke-width="2.4" fill="none" opacity=".35" stroke-linecap="round"/>';[[16,122,'#d77a7a'],[52,134,'#7a9b5a'],[92,124,'#d9b07a'],[100,96,'#c96a6a'],[14,98,'#8fb06a']].forEach(p=>{s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="16" ry="7" fill="#efece6"/><ellipse cx="'+p[0]+'" cy="'+(p[1]-1)+'" rx="11" ry="4.5" fill="'+p[2]+'"/>';if(p[2]==='#d77a7a'||p[2]==='#c96a6a')s+='<path d="M'+(p[0]-8)+' '+(p[1]-1)+'h16M'+(p[0]-7)+' '+(p[1]+1)+'h14" stroke="#f3d4cc" stroke-width=".8"/>'});s+='<path d="M120 112L78 74M124 118L82 78" stroke="#4a3426" stroke-width="2.2" stroke-linecap="round"/><path d="M116 108q10 4 10 14" stroke="#d4a184" stroke-width="10" stroke-linecap="round" fill="none"/>';return frame('<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',0,'1x')},
+lthirds(){let s=sky(160,120,'#9cbad6','#dbe5ee')+'<circle cx="118" cy="44" r="8" fill="#ffd36b"/><path d="M0 80L30 52 52 66 82 38 112 62 136 48 160 66V80z" fill="#8aa7c7"/><path d="M0 80L24 66 50 76 80 60 110 74 160 64V80z" fill="#5d7f62"/><rect y="80" width="160" height="40" fill="#6a9c4c"/><path d="M0 96Q80 86 160 100V120H0z" fill="#5d8f43"/>';return frame('<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',1)},
+lfg(){const r=rnd(9);let s=sky(160,120,'#9cbad6','#dbe5ee')+'<path d="M40 80L70 60 92 72 118 56 160 78V82H40z" fill="#8aa7c7"/><rect y="80" width="160" height="40" fill="#86b55c"/>';for(let i=0;i<9;i++){const x=6+i*9+r()*6,y=84+r()*22,rr=6+r()*7;s+='<path d="M'+x+' 130Q'+(x+3)+' '+(y+10)+' '+x+' '+y+'" stroke="#3f7a3a" stroke-width="2.4" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="'+(i%2?'#ff6f8f':'#ffd34d')+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(rr*.35)+'" fill="#fff6d6"/>'}return frame('<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',1,'0.5x')},
+lup(){let s='<rect width="160" height="120" fill="#79b0ec"/><rect y="70" width="160" height="50" fill="#a9cdf3"/>';const B=[[28,130],[132,130],[96,-6],[64,-6]];s+='<path d="M28 130L64 -6H96L132 130z" fill="#ece4d8"/><path d="M80 -6V130" stroke="#d8cdbd" stroke-width="2"/>';const lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];for(let i=0;i<9;i++)for(let j=0;j<4;j++){const v0=1-(i+.25)/9,v1=1-(i+.7)/9,u0=(j+.25)/4,u1=(j+.7)/4;const q=(u,v)=>{const L=lp(B[0],B[3],1-v),Rr=lp(B[1],B[2],1-v);return lp(L,Rr,u)};const p=[q(u0,v0),q(u1,v0),q(u1,v1),q(u0,v1)];s+='<path d="M'+p.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L')+'z" fill="#7fa6c9"/>'}s+='<circle cx="6" cy="116" r="22" fill="#3f7a3a"/><circle cx="154" cy="118" r="20" fill="#3f7a3a"/>';return frame('<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',1,'0.5x')},
+lrefl(){const m='M0 60L26 30 46 44 76 16 104 40 128 26 160 52V60z';let s='<rect width="160" height="60" fill="#ffd2a1"/><rect width="160" height="28" fill="#f7a986"/><path d="'+m+'" fill="#6d5a7a"/><path d="M0 60L30 48 60 56 96 44 130 54 160 50V60z" fill="#3f5a4a"/><rect y="60" width="160" height="60" fill="#8fa9c9"/><g transform="translate(0 120) scale(1 -1)" opacity=".55"><path d="'+m+'" fill="#6d5a7a"/><path d="M0 60L30 48 60 56 96 44 130 54 160 50V60z" fill="#3f5a4a"/></g><path d="M20 72h30M90 80h40M40 96h26M110 104h30" stroke="#fff" stroke-width="1.2" opacity=".6"/>';return frame('<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',1)},
+lwide(){let s=sky(160,120,'#9cbad6','#dbe5ee')+'<path d="M0 66Q40 46 80 62T160 58V120H0z" fill="#7fae5a"/><path d="M0 76Q50 60 100 72T160 70V120H0z" fill="#6a9c4c"/><path d="M56 120Q74 90 78 70H82Q88 90 104 120z" fill="#b8ab96"/><path d="M80 120V74" stroke="#fff" stroke-width="1" stroke-dasharray="3 3"/>';for(let i=0;i<7;i++)s+='<circle cx="'+(10+i*24)+'" cy="'+(68+(i%3)*4)+'" r="6" fill="#3f7a3a"/>';s+='<g transform="translate(80 84) scale(.17)">'+fig({p:'walk',sh:'#e5322d'})+'</g>';return frame('<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',1,'0.5x')},
+lnight(){const r=rnd(21);let s='<rect width="160" height="120" fill="#0d1530"/><rect y="40" width="160" height="40" fill="#1b2650"/><circle cx="128" cy="22" r="7" fill="#f4f1d6"/>';for(let i=0;i<24;i++)s+='<circle cx="'+(r()*160)+'" cy="'+(r()*40)+'" r=".7" fill="#fff"/>';let x=0;while(x<160){const w=10+r()*16,h=16+r()*34;s+='<rect x="'+x+'" y="'+(80-h)+'" width="'+w+'" height="'+h+'" fill="#0a0f1f"/>';for(let k=0;k<6;k++)if(r()>.35)s+='<rect x="'+(x+2+r()*(w-5))+'" y="'+(80-h+3+r()*(h-6))+'" width="2" height="2.5" fill="#ffd36b"/>';x+=w+1}s+='<rect y="80" width="160" height="40" fill="#0f1834"/>';for(let i=0;i<14;i++){const xx=r()*160;s+='<path d="M'+xx+' 84V'+(96+r()*20)+'" stroke="#ffd36b" stroke-width="1.6" stroke-dasharray="2 3" opacity=".55"/>'}return frame('<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice">'+s+'</svg>',1,'夜间')}
+};
+function res(o){return o.r==='pp'?pp(o):R[o.r]()}
+function person(x,y,rot,c,lh){return '<g transform="translate('+x+' '+y+') rotate('+rot+')"><ellipse rx="13" ry="7" fill="'+mu(c||'var(--sub)')+'"/><circle r="6.4" fill="#3a2a22"/>'+(lh?'<path d="M-5 -1a5 5 0 0 0 10 0l1 -4h-12z" fill="#3a2a22"/>':'')+'<path d="M-2 4.5L0 8 2 4.5z" fill="#e8b28c"/></g>'}
+function topv(o){
+ const cx=80,cy=58;let s='<svg class="tv" viewBox="0 0 160 120" role="img" aria-label="俯视站位图">';
+ const light=(px,py)=>{if(!o.lt||o.lt==='none')return '';const a=(o.la||0)*RAD;let lx=px+Math.sin(a)*64,ly=py+Math.cos(a)*48;lx=Math.max(12,Math.min(148,lx));ly=Math.max(10,Math.min(110,ly));let t='';for(let i=-1;i<=1;i++){const ox=Math.cos(a)*i*7,oy=-Math.sin(a)*i*7;t+='<line x1="'+(lx+ox).toFixed(1)+'" y1="'+(ly+oy).toFixed(1)+'" x2="'+(px+ox+(lx-px)*.32).toFixed(1)+'" y2="'+(py+oy+(ly-py)*.32).toFixed(1)+'" stroke="#f2a51f" stroke-width="1.6" stroke-dasharray="3 3"/>'}
+  if(o.lt==='window')t+='<rect x="'+(lx-16)+'" y="'+(ly-3.5)+'" width="32" height="7" fill="#8fc3ff" stroke="#3a7bd5" stroke-width="1" transform="rotate('+(-(o.la||0))+' '+lx+' '+ly+')"/><text x="'+lx+'" y="'+(ly<20?ly+16:ly-8)+'" text-anchor="middle" font-size="8" fill="var(--ink)">窗 光</text>';
+  else{t+='<circle cx="'+lx+'" cy="'+ly+'" r="6" fill="#f2a51f"/>';for(let i=0;i<8;i++){const b=i*Math.PI/4;t+='<line x1="'+(lx+Math.cos(b)*8)+'" y1="'+(ly+Math.sin(b)*8)+'" x2="'+(lx+Math.cos(b)*11)+'" y2="'+(ly+Math.sin(b)*11)+'" stroke="#f2a51f" stroke-width="1.5"/>'}t+='<text x="'+lx+'" y="'+(ly<22?ly+21:ly-14)+'" text-anchor="middle" font-size="8" fill="var(--ink)">太阳</text>'}return t};
+ const ph=(px,py,tx,ty,lab)=>{const a=Math.atan2(ty-py,tx-px),L=Math.hypot(tx-px,ty-py)+16;const c1=[px+Math.cos(a-.36)*L,py+Math.sin(a-.36)*L],c2=[px+Math.cos(a+.36)*L,py+Math.sin(a+.36)*L];const lx=px-Math.cos(a)*14,ly=py-Math.sin(a)*14;return '<polygon points="'+px.toFixed(1)+','+py.toFixed(1)+' '+c1.map(v=>v.toFixed(1))+' '+c2.map(v=>v.toFixed(1))+'" fill="#e5322d" opacity=".14"/><g transform="translate('+px.toFixed(1)+' '+py.toFixed(1)+') rotate('+(a/RAD+90).toFixed(1)+')"><rect x="-6" y="-2" width="12" height="4" rx="1" fill="var(--ink)"/><circle cx="3" cy="-2.5" r="1.4" fill="#e5322d"/></g><text x="'+Math.max(12,Math.min(148,lx)).toFixed(1)+'" y="'+Math.max(9,Math.min(116,ly+3)).toFixed(1)+'" text-anchor="middle" font-size="8" font-weight="700" fill="#e5322d">'+(lab||'你')+'</text>'};
+ if(o.k==='land'){
+  s+='<rect width="160" height="34" fill="#9cc8f2" opacity=".35"/>';
+  if(o.night)s+='<rect width="160" height="34" fill="#1b2650" opacity=".7"/><rect x="20" y="18" width="10" height="14" fill="#0a0f1f"/><rect x="34" y="12" width="12" height="20" fill="#0a0f1f"/><rect x="104" y="16" width="14" height="16" fill="#0a0f1f"/>';
+  else if(o.bld)s+='<rect x="62" y="10" width="36" height="24" fill="var(--sub)"/>';
+  else s+='<path d="M10 32L30 12 46 26 70 8 96 28 120 14 150 32z" fill="var(--sub)" opacity=".75"/>';
+  if(o.water)s+='<rect x="10" y="36" width="140" height="30" rx="8" fill="#4f8fd6" opacity=".5"/>';
+  if(o.self)s+=person(80,98,180,'#3a7bd5');
+  s+=light(80,64)+ph(80,o.self?92:100,80,24);
+ }else if(o.k==='food'){
+  s+='<rect x="44" y="36" width="72" height="44" rx="4" fill="#c8996a"/><circle cx="'+cx+'" cy="'+cy+'" r="11" fill="#fff"/><circle cx="'+cx+'" cy="'+cy+'" r="7" fill="#e09a48"/>'+light(cx,cy);
+  if(o.d===0)s+='<g transform="translate('+cx+' '+cy+')"><rect x="-9" y="-15" width="18" height="30" rx="3" fill="var(--ink)" opacity=".85"/><circle cx="4" cy="-10" r="2" fill="#e5322d"/></g><text x="'+cx+'" y="112" text-anchor="middle" font-size="8" font-weight="700" fill="#e5322d">手机在正上方</text>';
+  else{const a=(o.cam||0)*RAD;s+=ph(cx+Math.sin(a)*o.d*1.2,cy+Math.cos(a)*o.d,cx,cy)}
+ }else if(o.k==='mirror'){
+  s+='<rect x="50" y="8" width="60" height="6" fill="#8fc3ff" stroke="#3a7bd5"/><text x="80" y="24" text-anchor="middle" font-size="8" fill="var(--ink)">镜子</text>'+light(80,70)+person(80,78,180,'#2f9e6a')+ph(80,68,80,14,'手机');
+ }else if(o.k==='circle'){
+  s+=light(cx,cy);const cs=['#a9473c','#3f5d7d','#5b7d63','#76688c','#c4a052','#b96b43'];for(let i=0;i<6;i++){const a=i/6*Math.PI*2;s+=person(cx+Math.cos(a)*22,cy+Math.sin(a)*22,a/RAD-90,cs[i])}s+='<g transform="translate('+cx+' '+cy+')"><rect x="-6" y="-10" width="12" height="20" rx="2" fill="var(--ink)"/><circle cx="3" cy="-6" r="1.6" fill="#e5322d"/></g><text x="'+cx+'" y="112" text-anchor="middle" font-size="8" font-weight="700" fill="#e5322d">你在正上方</text>';
+ }else{
+  s+=light(cx,cy);
+  if(o.k==='person')s+=o.pet?'<g transform="translate('+cx+' '+cy+')"><ellipse rx="7" ry="9" fill="#c98a4b"/><circle cy="8" r="5" fill="#c98a4b"/><path d="M-4 10l-2 4M4 10l2 4" stroke="#c98a4b" stroke-width="2"/></g>':person(cx,cy,-(o.rot||0),'#e5322d');
+  if(o.k==='couple')s+=o.face?person(cx-9,cy,-90,'#e5322d')+person(cx+9,cy,90,'#f2c94c',1):person(cx-10,cy,o.cam===180?180:0,'#e5322d')+person(cx+10,cy,o.cam===180?180:0,'#f2c94c',1);
+  if(o.k==='group'){[[-24,-8],[0,-8],[24,-8],[-12,6],[12,6]].forEach((p,i)=>s+=person(cx+p[0],cy+p[1],0,['#3a7bd5','#2f9e6a','#8e6bd8','#f2c94c','#e5322d'][i]))}
+  const a=(o.cam||0)*RAD,px=cx+Math.sin(a)*o.d*1.2,py=cy+Math.cos(a)*o.d;s+=ph(px,Math.min(py,108),cx,cy);
+  if(o.tri)s+='<text x="'+px+'" y="'+(py-8)+'" text-anchor="middle" font-size="7" fill="var(--mut)">三脚架</text>';
+ }
+ return s+'</svg>';
+}
+function simFood(t){if(t<15)return['平视 Eye level','适合汉堡、蛋糕、饮料这些有高度的食物。'];if(t<65)return['45° 食客视角','适合拉面、盖饭、甜品，最像“正要吃”的样子。'];return['90° 俯拍 Flat lay','适合披萨、碗面、一整桌菜。记得把手机放平。']}
+function simBld(t){if(t>2)return['往下拍','楼会变成上宽下窄，看起来很奇怪，不推荐。'];if(t>-5)return['垂直 0°','竖线笔直，最真实。拍不全就退后，或者用 0.5x。'];if(t>-20)return['小角度后倾','楼看起来像要倒了，这是最难看的角度。要么回到 0°，要么更大胆。'];return['大角度仰拍','线条往上汇聚，高耸、有气势。']}
+
+/* ---------- side view ---------- */
+function subject(k){
+ const g='<line x1="0" y1="150" x2="260" y2="150" stroke="var(--gnd)" stroke-width="2"/>';
+ const per=(x,h,c)=>{h=h||1;const t=150-96*h;return '<rect x="'+(x-8)+'" y="'+(150-46*h)+'" width="7" height="'+(46*h)+'" rx="3" fill="'+(c||'var(--sub)')+'"/><rect x="'+(x+1)+'" y="'+(150-46*h)+'" width="7" height="'+(46*h)+'" rx="3" fill="'+(c||'var(--sub)')+'"/><rect x="'+(x-11)+'" y="'+(t+18*h)+'" width="22" height="'+(38*h)+'" rx="8" fill="'+(c||'var(--sub)')+'"/><circle cx="'+x+'" cy="'+(t+8*h)+'" r="'+(9*h)+'" fill="'+(c||'var(--sub)')+'"/>'};
+ if(k==='person')return g+per(200);
+ if(k==='selfie')return g+per(200);
+ if(k==='couple')return g+per(196)+per(222,.92);
+ if(k==='group')return g+per(176,.96)+per(198)+per(220,.94)+per(240,1.02);
+ if(k==='mirror')return g+'<rect x="38" y="40" width="7" height="110" fill="#8fc3ff"/>'+per(200);
+ if(k==='sit')return g+'<rect x="186" y="118" width="40" height="5" fill="var(--gnd)"/><rect x="220" y="123" width="4" height="27" fill="var(--gnd)"/><path d="M206 118V86" stroke="var(--sub)" stroke-width="20" stroke-linecap="round"/><circle cx="206" cy="72" r="9" fill="var(--sub)"/><path d="M204 118H182V150" stroke="var(--sub)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+ const tb='<rect x="118" y="118" width="134" height="6" rx="2" fill="var(--gnd)"/><rect x="128" y="124" width="5" height="26" fill="var(--gnd)"/><rect x="238" y="124" width="5" height="26" fill="var(--gnd)"/>';
+ if(k==='food')return g+tb+'<ellipse cx="185" cy="116" rx="32" ry="4" fill="var(--sub)"/><path d="M162 114q23-16 46 0z" fill="#e5322d"/>';
+ if(k==='glass')return g+tb+'<path d="M176 82H198L196 116H178z" fill="#e39a4e" opacity=".75" stroke="var(--sub)" stroke-width="1"/><path d="M192 82L200 66" stroke="var(--sub)" stroke-width="1.5"/>';
+ if(k==='hand')return g+'<rect x="192" y="104" width="7" height="46" rx="3" fill="var(--sub)"/><rect x="201" y="104" width="7" height="46" rx="3" fill="var(--sub)"/><rect x="189" y="72" width="22" height="38" rx="8" fill="var(--sub)"/><circle cx="200" cy="61" r="9" fill="var(--sub)"/><path d="M196 80L178 86" stroke="var(--sub)" stroke-width="5" stroke-linecap="round"/><path d="M170 74H182L180 94H172z" fill="#c9925f" stroke="var(--sub)"/>';
+ if(k==='tall')return g+tb+'<ellipse cx="185" cy="116" rx="26" ry="3.5" fill="var(--sub)"/><rect x="168" y="104" width="34" height="10" rx="4" fill="#c8843c"/><rect x="166" y="99" width="38" height="5" rx="2" fill="#6aa84f"/><rect x="168" y="92" width="34" height="7" rx="3" fill="#8a3b1f"/><path d="M168 92q17-16 34 0z" fill="#d9954a"/>';
+ if(k==='building')return g+'<rect x="186" y="16" width="44" height="134" fill="var(--sub)"/><rect x="200" y="4" width="16" height="14" fill="var(--sub)"/>';
+ if(k==='water')return '<path d="M120 128l40-42 30 26 26-36 44 52z" fill="var(--sub)" opacity=".8"/><rect x="0" y="128" width="260" height="22" fill="#4f8fd6" opacity=".55"/>';
+ return g+'<path d="M110 150l50-70 28 34 28-52 44 88z" fill="var(--sub)" opacity=".85"/><circle cx="226" cy="38" r="10" fill="#f2a51f"/>';
+}
+function phone(x,y,t,tri,k){
+ const a=t*RAD,dx=Math.cos(a),dy=Math.sin(a),lx=x+4.5*dx+7*dy,ly=y+4.5*dy-7*dx;
+ const r=230,c1=[lx+Math.cos(a-22*RAD)*r,ly+Math.sin(a-22*RAD)*r],c2=[lx+Math.cos(a+22*RAD)*r,ly+Math.sin(a+22*RAD)*r];
+ let s='<polygon points="'+lx.toFixed(1)+','+ly.toFixed(1)+' '+c1.map(v=>v.toFixed(1))+' '+c2.map(v=>v.toFixed(1))+'" fill="#e5322d" opacity=".13"/><line x1="'+lx.toFixed(1)+'" y1="'+ly.toFixed(1)+'" x2="'+(lx+dx*80).toFixed(1)+'" y2="'+(ly+dy*80).toFixed(1)+'" stroke="#e5322d" stroke-width="2" stroke-dasharray="4 4"/>';
+ if(k==='selfie')s+='<path d="M200 78L'+x+' '+y+'" stroke="var(--sub)" stroke-width="5" stroke-linecap="round"/>';
+ if(k==='mirror')s+='<path d="M200 80L'+(x+2)+' '+y+'" stroke="var(--sub)" stroke-width="5" stroke-linecap="round"/>';
+ if(tri)s+='<path d="M'+x+' '+(y+12)+'L'+(x-12)+' 150M'+x+' '+(y+12)+'L'+(x+12)+' 150M'+x+' '+(y+12)+'V150" stroke="var(--ink)" stroke-width="1.5"/>';
+ else if(k!=='selfie'&&k!=='mirror')s+='<line x1="'+x+'" y1="'+(y+14)+'" x2="'+x+'" y2="150" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 3" opacity=".5"/>';
+ return s+'<g transform="rotate('+t+' '+x+' '+y+')"><rect x="'+(x-4.5)+'" y="'+(y-12)+'" width="9" height="24" rx="2" fill="var(--ink)"/><circle cx="'+(x+4.5)+'" cy="'+(y-7)+'" r="2.4" fill="#e5322d"/></g>';
+}
+const sidev=(k,x,y,t,tri)=>'<svg class="dg" viewBox="0 0 260 152" role="img" aria-label="侧面机位示意图">'+subject(k)+phone(x,y,t,tri,k)+'</svg>';
+/* ---------- categories ---------- */
+const CAT=[
+{k:'s',zh:'拍什么？',e:'📸',o:[['one','🧍','一个人'],['self','🤳','自拍'],['two','💑','情侣'],['bff','👯','闺蜜·好朋友'],['grp','🎉','合照·聚会'],['family','👪','全家福'],['kid','🧒','小朋友'],['pet','🐶','宠物'],['ootd','👗','穿搭全身'],['street','🚶','街拍·路人'],['food','🍜','美食'],['dessert','🍰','甜品'],['drink','🧋','饮品·咖啡'],['product','🎁','小物件·商品'],['flower','🌷','花·植物'],['land','🏞️','风景'],['water','🌊','海·湖·瀑布'],['sky','🌅','天空·日落·云'],['bld','🏛️','建筑'],['city','🌃','城市夜景']]},
+{k:'p',zh:'在哪里？',e:'📍',o:[['st','🏙️','街头'],['oldtown','🏘️','老城·小巷'],['park','🌳','公园'],['forest','🌲','森林·树林'],['field','🌻','花海·草地'],['sea','🏖️','海边·沙滩'],['lake','🛶','湖边·河边'],['mountain','⛰️','山上·观景台'],['spot','🗼','景点·地标'],['museum','🖼️','博物馆·美术馆'],['cafe','☕','咖啡馆'],['rest','🍽️','餐厅'],['home','🏠','家里·室内'],['mall','🛍️','商场·橱窗'],['market','🎄','圣诞市集·夜市'],['station','🚉','车站·地铁'],['snowp','❄️','雪地']]},
+{k:'l',zh:'现在的光？',e:'☀️',o:[['sun','🌞','正午大太阳'],['morning','🌄','早上'],['gold','🌇','日落前·黄金时刻'],['blue','🌆','日落后·蓝调'],['soft','☁️','阴天'],['shade','🌳','树荫·阴影里'],['back','🌅','逆光'],['side','🌗','侧光'],['win','🪟','窗边'],['warm','💡','室内黄灯'],['neon','🏮','霓虹·招牌灯'],['night','🌙','晚上很暗'],['rain','🌧️','下雨·起雾'],['snow','🌨️','下雪']]},
+{k:'e',zh:'想要什么效果？',e:'✨',o:[['tall','📏','显高'],['legs','🦵','显腿长'],['face','💆','显脸小'],['slim','🧘','显瘦'],['candid','🎞️','自然抓拍'],['clean','🧼','背景干净'],['blur','🌫️','背景虚化'],['mood','🕯️','氛围感'],['story','📖','有故事感'],['cute','🧸','可爱'],['cool','😎','酷·高级感'],['film','📼','复古胶片感'],['fresh','🌿','明亮清新'],['dark','🌑','暗调·电影感'],['wide','🖼️','拍得全·拍得大'],['scale','🏔️','显得景很大'],['detail','🔍','拍细节'],['together','🤝','互动感']]},
+{k:'g',zh:'手上有什么？',e:'🎒',o:[['phone','📱','只有手机'],['uw','🔭','有 0.5x 超广角'],['tele','🔍','有 3x 以上长焦'],['stick','🤳','自拍杆'],['tri','📐','三脚架·能放手机的地方'],['watch','⌚','手表·蓝牙遥控'],['white','📄','白纸·白墙'],['lamp','🔦','补光灯·另一台手机'],['helper','🙋','有人帮忙拍'],['props','🎈','小道具（花、气球、书）']]}
+];
+const PERSON=['one','self','two','bff','grp','family','kid','ootd','street'];
+const P=(bg,cam,f,x)=>Object.assign({k:'p',bg,cam,f},x||{});
+const W1=(o)=>Object.assign({p:'contra',lh:'front',yaw:25},o||{});
+const RC=[];
+function mk(id,t,s,p,l,e,g,c,d,x,pv,q){RC.push({id,t,s:s.split(' '),p:p.split(' '),l:l.split(' '),e:e.split(' '),g:(g||'phone').split(' '),c,d,x,pv,q})}
+/* ---------- people ---------- */
+mk('longleg','全身显腿长','one two bff ootd','st park sea spot oldtown field museum mall station mountain lake','soft shade gold back','tall legs slim','phone helper',['膝盖','后倾 10°','1.5–2.5 m','1x'],['蹲下，手机倒过来拿，放到对方膝盖高度','往后倾一点，把脚尖放在画面最下面的边上','头顶留一点空，对方侧身 30°、重心放一条腿'],'站着从胸口往下拍：头大腿短。',P('park',{h:.45,t:-12,D:1.6,z:1},[W1()],{light:'shade'}),'low-angle-full-body-portrait');
+mk('wideleg','0.5x 超长腿','one ootd','st spot park oldtown','sun soft shade gold','legs tall wide','uw helper',['小腿','后倾 5–10°','1–1.5 m','0.5x'],['切到 0.5x，手机放到对方小腿的高度','脚尖贴着画面下边，越靠边拉得越长','脸放在画面中间偏上，别贴边'],'脸放在画面边上：会被拉宽变形。',P('street',{h:.3,t:-8,D:1.25,z:.5},[W1({yaw:15})]),'wide-angle-low-angle-portrait');
+mk('face','半身显脸小','one two bff self','st park cafe spot home sea oldtown museum mall market station rest','soft shade gold win','face','phone helper',['眼睛稍上','前倾 10°','2 m','2x'],['退到 2 米，切到 2x','手机举到对方眼睛稍上，往前倾一点','让对方下巴往前伸，再微微往下收'],'手机在下巴下面往上拍：双下巴、鼻孔都出来。',P('street',{h:1.62,t:10,D:2,z:2},[W1({p:'pocket',yaw:20})],{light:'shade'}),'portrait-from-above');
+mk('half','自然半身照','one two bff','st park cafe spot home oldtown museum mall market station rest forest lake','soft shade sun gold win side','slim clean','phone helper',['胸口','0°','2 m','2x'],['胸口高度，手机保持垂直','对方侧身 30–45°，手臂离开身体','画面下边切在大腿中间，别切在腰和膝盖'],'用 1x 贴近拍：脸被拉宽。',P('street',{h:1.3,t:0,D:2,z:2},[W1({p:'pocket',yaw:35})],{light:'side'}),'half-body-portrait-street');
+mk('close','头像特写','one self','cafe home st museum mall rest station','win soft shade','face clean detail','phone',['略高于眼睛','前倾 5–10°','1.2 m 以上','2x'],['让对方站在窗边，光从侧前方来','切到 2x，镜头比眼睛高一点','点眼睛对焦，背景用人像模式虚化'],'离脸 1 米以内用 1x：鼻子显大。',P('cafe',{h:1.62,t:8,D:1.2,z:2},[W1({p:'stand',yaw:15})],{light:'window'}),'headshot-window-light');
+mk('window','窗边氛围人像','one','home cafe museum rest mall station','win','mood face story','phone white',['胸口到眼睛','0–5°','1.5 m','2x'],['人侧对窗户 45°，脸朝向光','你站在靠房间里面的一侧拍','关掉室内的灯，只用窗光；暗的一边放白纸补光'],'背对窗户站：脸是黑的。',P('cafe',{h:1.5,t:3,D:1.4,z:2},[W1({p:'hair',yaw:25})],{light:'window'}),'window-light-portrait');
+mk('seated','坐着拍','one','cafe home park st museum rest station oldtown','win soft shade','slim story','phone',['对方胸口','0°','2 m','2x'],['你也蹲下，和对方胸口一样高','让对方的腿往镜头方向伸','背挺直，手放膝盖或拿一杯咖啡'],'站着往下拍坐着的人：人被压扁。',P('cafe',{h:.75,t:0,D:2.2,z:2},[{p:'sit',lh:'front'}],{light:'window',bench:1}),'cafe-sitting-portrait');
+mk('stairs','台阶坐姿','one bff ootd','oldtown st spot museum','soft shade side','legs story','phone',['对方胸口','0°','2.5 m','2x'],['坐在台阶上，一条腿往下伸','你蹲低，和对方胸口一样高','手撑在后面一点，身体微微往后靠'],'站在台阶下面往上拍：腿被台阶挡住。',P('stairs',{h:.75,t:0,D:2.4,z:2},[{p:'sit',z:.5,lh:'front'}]),'sitting-on-stairs-portrait');
+mk('walk','走路抓拍','one ootd','st park sea spot oldtown','gold back soft shade','candid tall','phone helper',['腰','0°','4–5 m','2x'],['让对方从远处朝你慢慢走过来','打开连拍，或者拍视频截图','挑一只脚刚抬起来的那张'],'让对方边走边盯着镜头：很僵。',P('street',{h:1,t:0,D:4.5,z:2},[{p:'walk',lh:'front'}],{light:'golden'}),'walking-street-portrait');
+mk('flip','甩头发·转圈','one bff kid','park field sea st','gold back shade','candid cute mood','phone helper',['胸口','0°','2.5 m','2x'],['让对方甩一下头发，或者原地转一圈','一直连拍，挑头发散开的那一张','逆光时头发会发光'],'只拍一张：动作的最好瞬间一定错过。',P('park',{h:1.3,t:0,D:2.5,z:2},[W1({p:'hair'})],{light:'back'}),'hair-flip-portrait');
+mk('sil','逆光剪影','one two sky','sea park spot mountain lake','gold back','mood story','phone',['很低','后倾 15°','4 m','1x'],['人站在太阳或亮天空的前面','点天空最亮的地方','把小太阳（曝光）往下拉，直到人变黑'],'点人脸对焦：天空一片白，剪影没了。',P('sunset',{h:.3,t:-15,D:4,z:1},[{p:'jump'}],{sil:1}),'silhouette-sunset');
+mk('flare','逆光光晕','one two bff','field park sea','gold back','mood fresh','phone',['胸口','0°','2.5 m','1x'],['太阳放在人头发边上或者画面角落','点脸对焦，曝光往上拉一点','画面发灰就用手在镜头上方挡一下'],'太阳正对镜头中间：一片白，什么都看不清。',P('dusk',{h:1.3,t:0,D:2.5,z:1},[W1({p:'hair'})],{light:'back'}),'golden-hour-backlight-portrait');
+mk('canopy','仰拍树叶和天空','one two kid','park forest','soft shade sun','clean mood fresh','phone',['腰以下','后倾 25–35°','1.6 m','1x'],['地上乱、头顶只有树叶时用','蹲低往后倾，让树叶和天空填满背景','对方低头看你，或者抬头看树'],'用 0.5x：人会变形。',P('canopy',{h:.7,t:-30,D:1.6,z:1},[{p:'look',lh:'front'}]),'portrait-under-trees-low-angle');
+mk('ground','俯拍用地面当背景','one kid pet','park st sea forest','soft shade','clean face cute','phone',['站高一点','前倾 35–45°','1.2 m','1x'],['四周乱、脚下好看（落叶、草地、地砖）时用','你站高一点，对方抬头看你','往前倾，背景只剩地面'],'自己的影子落在对方身上：换个方向站。',P('leaves',{h:2.1,t:42,D:1.25,z:1},[{p:'pocket',lh:'front'}]),'portrait-from-above-autumn-leaves');
+mk('cute','可爱俯拍半身','one self kid','park cafe home field','soft shade win','cute face','phone props',['举过头','前倾 25–30°','1 m','1x'],['手机举高一点往下拍','对方抬眼看镜头，歪一点点头','手里拿花、气球、饮料都很可爱'],'角度太大：头大身子小，像大头娃娃。',P('park',{h:1.95,t:28,D:1.1,z:1},[W1({p:'hair',yaw:10})],{light:'shade'}),'cute-portrait-from-above');
+mk('cool','酷·高级感','one ootd','st oldtown mall museum','side shade','cool tall','phone',['腰','后倾 5°','2.5 m','2x'],['选简单的深色或水泥墙','对方侧身、不笑，看向远处','侧光：脸一半亮一半暗'],'背景又花又亮：一点也不“高级”。',P('plain',{h:.8,t:-6,D:2.6,z:2},[{p:'pocket',yaw:35,lh:0,sh:'#2f3a48'}],{bgc:'#3a3d42',light:'side'}),'minimal-fashion-portrait');
+mk('fresh','明亮清新','one bff','park field cafe','shade soft win morning','fresh','phone white',['胸口','0°','2 m','2x'],['在树荫或阴天拍，避开硬光','曝光往上拉一点点，照片更透','穿白色、浅色衣服，背景选绿色或浅色'],'正午直射：脸上黑影，一点都不清新。',P('park',{h:1.3,t:0,D:2,z:2},[W1({p:'hair',sh:'#e8e2d6'})],{light:'shade',flt:'brightness(1.1) saturate(.9)'}),'bright-airy-portrait');
+mk('dark','暗调电影感','one','home cafe st oldtown','win side night neon','dark mood story','phone',['胸口','0°','1.5 m','2x'],['只留一束光：窗户、路灯或台灯','点亮的脸对焦，曝光往下拉，让四周变暗','对方看向光，不看镜头'],'整个房间开满灯：没有明暗，也没有情绪。',P('cafe',{h:1.45,t:2,D:1.5,z:2},[W1({p:'stand',yaw:40})],{light:'side',flt:'brightness(.72) contrast(1.25)'}),'moody-window-light-portrait');
+mk('film','复古胶片感','one bff two','oldtown st cafe','gold warm sun','film story','phone',['胸口','0°','2 m','1x'],['找有年代感的地方：老店、老街、旧墙','穿纯色、复古的衣服','后期：对比往下、色温往暖、加一点颗粒'],'现代感很强的玻璃大楼当背景：不像胶片。',P('arch',{h:1.2,t:0,D:3.4,z:1},[W1({p:'contra'})],{light:'golden',flt:'sepia(.35) contrast(.9) saturate(.85)'}),'film-photography-portrait');
+mk('through','隔着前景拍','one two','park forest field cafe museum mall','soft shade back','mood story blur','phone',['胸口','0°','2–3 m','2x'],['手机贴近树叶、花、玻璃，从缝隙里拍人','点人对焦，前景会变成模糊的色块','前景只占画面边上一小部分'],'前景挡住了脸。',P('park',{h:1.3,t:0,D:2.4,z:2},[W1({p:'pocket'})],{fgleaf:1,light:'shade'}),'portrait-through-leaves');
+mk('shadow','光影：树影·百叶窗','one','home st cafe','sun side win','mood cool story','phone',['胸口','0°','1.5 m','2x'],['找太阳照在墙上的树影、百叶窗影子','让影子落在脸上或身上','曝光往下拉，保留亮部'],'影子正好挡住眼睛：表情看不见。',P('plain',{h:1.45,t:2,D:1.6,z:2},[W1({p:'stand',yaw:20})],{bgc:'#d9cbb8',light:'side',stripes:1}),'shadow-play-portrait');
+mk('blur','2x 虚化乱背景','one two bff','st spot cafe market mall museum station rest oldtown','sun soft gold night neon','clean blur','phone tele',['胸口','0°','2.5 m','2x 或 3x'],['让对方往前走，离背后的东西 3 米以上','你退后，切 2x 或 3x','打开人像模式，检查头发边缘'],'人贴着背景站：背景再怎么虚化也清楚。',P('messy',{h:1.3,t:0,D:2.6,z:2},[W1({p:'pocket'})],{bd:4,blur:1}),'bokeh-portrait-street');
+mk('step','头顶长东西？走一步','one two','st park spot','sun soft gold','clean','phone',['胸口','0°','2 m','2x'],['看一眼对方头顶后面','电线杆、树、路牌从头上“长出来”时，你往旁边走一两步','直到头后面是干净的墙或天空'],'没看背景就按快门。',P('pole',{h:1.3,t:0,D:2,z:2},[{p:'pocket'}],{bxm:1.05}),'clean-background-portrait');
+mk('arch','找个框：拱门门洞','one two ootd','spot oldtown museum','soft shade sun','clean mood story','phone',['胸口','0°','3 m','1x'],['让对方站进拱门、门洞或窗框','你站正前方，手机保持垂直','框的边留在画面里'],'框只拍进一半：看起来像没拍好。',P('arch',{h:1.2,t:0,D:3.4,z:1},[W1({p:'contra'})]),'archway-portrait');
+mk('alley','小巷纵深','one two ootd','oldtown st station','soft shade blue','story mood legs','phone',['腰到胸口','0°','3–4 m','1x'],['人站在小巷正中间，你也站正中间','两边的墙线会把视线带到人身上','让对方往你这边走，连拍'],'站在巷子一边斜着拍：线条歪了。',P('alley',{h:1.1,t:0,D:3.5,z:1},[{p:'walk',lh:'front'}]),'alley-portrait');
+mk('station','车站·地铁','one two street','station','warm neon soft','story candid mood','phone',['胸口','0°','3 m','1x'],['等车进站或人走过的瞬间连拍','站在站台中间，让线条往远处延伸','注意安全，别站在黄线外；很多车站禁止三脚架'],'在拥挤的出入口停下来拍：挡路也不安全。',P('alley',{h:1.3,t:0,D:3,z:1},[W1({p:'pocket',yaw:0})],{light:'front'}),'train-station-portrait');
+mk('museum','看画的背影','one two','museum','soft warm win shade','story mood','phone',['胸口','0°','3–4 m','1x'],['对方背对镜头，站在一幅大画前看','你退远一点，把画和展厅一起拍进来','人放在左边或右边的三分线上，别挡住画的中间'],'站得太近：只拍到后脑勺，画也看不全。',P('gallery',{h:1.3,t:0,D:3.4,z:1},[{p:'stand',yaw:180,x:-.4,lh:1}]),'person-looking-at-painting-museum');
+mk('mus_side','站在画旁边：人和画都是主角','one two bff','museum','soft warm win shade','story clean','phone',['胸口','0°','3 m','1x'],['人站在画的一侧，身体微微转向画','画要完整进画面，人和画各占一半','对方看着画，或者回头看你'],'人站在画的正前方：画被挡住了。',P('gallery',{h:1.3,t:0,D:3,z:1,cx:-.2},[W1({p:'stand',x:.55,yaw:-35})]),'museum-painting-portrait');
+mk('mus_mimic','模仿画或雕塑的姿势','one two bff kid','museum','soft warm shade','cute story candid','phone',['胸口','0°','3 m','1x'],['找一座雕塑或一幅人物画','对方站在旁边，模仿同一个姿势、同一个表情','人和作品在同一高度，并排进画面'],'离作品太近、碰到展品：会被工作人员制止。',P('gallery',{h:1.35,t:0,D:3,z:1,cx:2.5},[W1({p:'hair',x:1.9,yaw:-15})],{statue:3.1}),'museum-pose-like-statue');
+mk('mus_glass','拍展柜里的展品：避开反光','product one two','museum mall','warm soft','detail clean','phone tele',['展品的高度','斜 30°','贴近玻璃','2x'],['镜头贴近玻璃，或者斜着 30° 拍','穿深色衣服，玻璃里你的倒影会变少','用 2x，长按屏幕锁定对焦在展品上'],'正对玻璃站远了拍：全是灯和你自己的倒影。',P('gallery',{h:1.15,t:10,D:1.7,z:2,cx:-.9},[],{glass:-.9,bench:0}),'museum-artifact-display-case');
+mk('mus_hall','展厅全景：对称','one two','museum','soft warm','clean wide story','uw',['胸口','0°','4–6 m','0.5x'],['人站在展厅或长廊正中间','你也站在正中间，手机保持 0°','用 0.5x 把两边的画和天花板都拍进来'],'站偏了：两边不对称，看起来歪。',P('gallery',{h:1.3,t:0,D:4.5,z:.5},[W1({p:'stand',yaw:0})],{bench:0}),'museum-hallway-symmetry');
+mk('mus_sky','天窗下的柔光','one','museum','soft win shade','face fresh','phone',['眼睛稍上','前倾 5°','2 m','2x'],['找展厅里有天窗或大窗的地方','光从上面柔和地照下来，脸很干净','对方微微抬头，眼睛里会有亮点'],'站在射灯正下方：眼睛下面一片黑。',P('gallery',{h:1.6,t:6,D:2,z:2},[W1({p:'pocket',x:.1})],{light:'shade'}),'museum-skylight-portrait');
+mk('mallw','橱窗前','one ootd','mall st market','night neon warm','mood clean','phone',['胸口','0°','1.8 m','1x'],['站在亮着的橱窗前，脸朝橱窗的光','用 1x 和夜间模式','橱窗里的东西和衣服颜色呼应更好看'],'背对橱窗：脸黑、背景亮成一片。',P('shop',{h:1.35,t:0,D:1.8,z:1},[W1({p:'pocket',yaw:15})]),'shop-window-portrait-night');
+mk('nightp','夜景人像','one two bff','st spot market oldtown','night neon blue','mood','phone lamp',['胸口','0°','1.8 m','1x'],['让对方站在路灯、橱窗、招牌旁边，脸朝光','用 1x 和夜间模式，两个人都保持 2 秒不动','曝光往下拉一点，保留灯光颜色'],'背对灯站：脸黑一片。开闪光：脸发白、背景全黑。',P('shop',{h:1.35,t:0,D:1.8,z:1},[W1({p:'pocket'})]),'night-portrait-city-lights');
+mk('neon','霓虹灯人像','one bff','st market mall','neon night','mood cool','phone',['胸口','0°','1.5 m','1x'],['站在霓虹招牌旁边，让彩色的光照到脸上','曝光往下拉，颜色更浓','侧脸、看远处更有感觉'],'站得离灯太远：颜色照不到脸上。',P('night',{h:1.4,t:0,D:1.5,z:1},[W1({p:'stand',yaw:30})],{light:'side'}),'neon-portrait');
+mk('market','圣诞市集·夜市','one two bff','market st','night neon warm','mood together blur','phone',['胸口','0°','1.8 m','2x'],['人离背后的灯串、摊位远一点','2x + 人像模式，灯变成一颗颗光斑','手里拿热红酒、小吃，更有气氛'],'用闪光灯：氛围全没了。',P('night',{h:1.35,t:0,D:1.8,z:2},[{p:'hold',x:-.3},{p:'hold',x:.3,mx:1,lh:'front',sh:'#f2c94c',pa:'#7a5c8f'}]),'christmas-market-portrait');
+mk('rain','雨天和雾','one two','st oldtown park','rain','mood story','phone props',['胸口','0°','2–3 m','1x'],['彩色的雨伞是最好的道具','手机贴近水坑，拍倒影','雾天远处变淡，拍剪影和层次；曝光往上拉一点'],'躲在室内等雨停：错过最有氛围的时候。',P('street',{h:1.2,t:0,D:2.6,z:1},[W1({p:'pocket'})],{light:'shade',flt:'saturate(.7) brightness(.92) contrast(.9)'}),'rain-umbrella-portrait');
+mk('snow','雪地人像','one two kid','snowp mountain park','snow soft','fresh mood','phone',['胸口','0°','2.5 m','2x'],['手机会把雪拍成灰色：曝光往上拉','穿红色、黄色的衣服，在白色里特别跳','下雪时用 2x，前景的雪花会变成模糊白点'],'穿白色衣服站在雪地里：人和雪融在一起。',P('snow',{h:1.3,t:0,D:2.5,z:2},[W1({p:'pocket',sh:'#a9473c'})],{light:'shade'}),'snow-portrait');
+mk('landmark','人和地标合照','one two grp','spot mountain','sun soft gold morning','wide tall scale','phone uw',['腰以下','后倾 10°','3–5 m','0.5x 或 1x'],['先让地标完整进画面，顶上留天空','人站在画面下半部分，靠左或靠右','手机放低，人显高、地标也更高大'],'人站在地标正前方：地标被挡住一半。',P('landmark',{h:.6,t:-12,D:3,z:.5},[W1({x:.75})],{crowd:0}),'travel-landmark-portrait');
+mk('crowd','景点人太多','one two land bld','spot','sun soft gold','clean blur','phone tele',['胸口或更低','0° 或往上','2.5 m','2x'],['人往前走，你退后用 2x + 人像模式','或者蹲低往上拍：只剩人、建筑和天空','早上去，或者等游客走开的几秒空档连拍'],'站在原地等所有人走光：等不到的。',P('landmark',{h:1.35,t:0,D:2.4,z:2},[W1()],{crowd:14,blur:1,bd:10}),'travel-photo-without-crowds');
+mk('mountain','山顶看风景','one two','mountain spot lake','gold morning soft','scale story wide','phone uw',['腰','0°','5–6 m','1x'],['人站在画面三分线上，背对或侧对镜头看风景','人越小，风景显得越大','横拍，留出大片风景'],'人站正中间又占半个画面：风景都挡住了。',{k:'land',bg:'scenic',cam:{h:1.2,t:-2,D:6,z:1},f:[{p:'stand',yaw:180,x:.9}]},'mountain-viewpoint-person');
+mk('fieldp','花海人像','one two kid','field park','gold soft shade','fresh mood legs','phone',['腰','0°','3 m','2x'],['蹲低，让前面的花挡住一点点画面下边','2x 让花海更密','对方走进花丛，手轻轻摸花'],'站着往下拍：只看到一片花和人的头顶。',P('meadow',{h:.5,t:-3,D:3,z:2},[W1({p:'hair'})],{light:'golden'}),'flower-field-portrait');
+mk('street','街拍路人','street one','st oldtown market station','sun soft gold','candid story','phone tele',['胸口','0°','5 m 以上','2x 或 3x'],['站在路边，用 3x 远远地拍，不打扰别人','拍背影、剪影、远处的人更自然','拍清楚正脸、要发到网上前，先征得对方同意'],'贴着陌生人拍：不礼貌，在欧洲还可能违法。',P('street',{h:1.2,t:0,D:6,z:3},[{p:'walk',sh:'#3f5d7d',lh:0}]),'street-photography');
+mk('ootd','穿搭全身','ootd one','st oldtown mall spot','soft shade','tall legs slim clean','phone helper',['膝盖','后倾 5–10°','2 m','1x'],['找一面干净的墙或橱窗，人离墙 1 米','手机放到膝盖，脚贴下边','走一步、侧身、一只手拿包；鞋子和包要拍清楚'],'背景比衣服还花：衣服看不清。',P('plain',{h:.45,t:-10,D:1.8,z:1},[W1({dress:'#7a6a8f'})],{bgc:'#d8cfc4'}),'outfit-of-the-day-photo');
+mk('ootdmirror','镜子全身自拍','self ootd','home mall','win soft','tall slim','phone',['胸口','0°','离镜子 1–2 m','后置 1x'],['先擦镜子、收拾镜子里的背景','用后置摄像头，手机放胸口前，保持垂直','身体侧一点，一条腿往前'],'举高往下拍镜子：腿变短。',{k:'R',r:'smirror'},'mirror-selfie-outfit');
+/* ---------- selfie ---------- */
+mk('shigh','举高自拍','self','st park cafe spot home sea oldtown','soft shade win gold','face cute','phone',['比头高一点','前倾 20–30°','一臂','前置'],['手臂伸直，手机举过头顶一点','脸朝着光，眼睛看镜头不看屏幕','用音量键拍，不容易抖'],'手机在下巴下面：脸变大、双下巴。',{k:'R',r:'shigh'},'selfie-from-above');
+mk('stick','自拍杆自拍','self two bff grp','spot sea mountain park','sun soft gold','wide face','stick',['比头高','前倾 10–20°','自拍杆拉满','前置 0.5x 或后置'],['自拍杆拉长，脸离镜头远，不会被拉宽','举高一点，往下倾','用遥控按钮拍，别伸手去按屏幕'],'自拍杆太短又用广角：脸会变宽。',{k:'R',r:'cself'},'selfie-stick-travel');
+mk('sscen','带风景自拍','self','spot sea park mountain lake','sun gold soft','wide','phone uw',['眼睛','0–10°','手臂伸直','前置广角'],['切到前置的广角','脸放在下面一个角，风景放另一边','侧对太阳，不要背对'],'脸占满画面：风景全挡住了。',{k:'R',r:'sscen'},'travel-selfie-landscape');
+mk('timer','后置定时自拍','self grp two family','spot park st sea home mountain','sun soft gold win shade','wide tall','tri watch',['胸口','0°','2–4 m','后置 1x'],['手机靠在包、杯子、台阶上，或用小三脚架','开定时 3 秒或 10 秒，也可以用手表遥控','先构好图，留出自己的位置'],'用前置拍重要的照片：画质差很多。',P('park',{h:1.2,t:0,D:2.6,z:1},[W1()]),'self-timer-photo');
+/* ---------- two people ---------- */
+mk('hands','牵手走路','two bff','st park sea oldtown','gold back soft shade','candid mood together','phone helper',['胸口','0°','5 m','2x'],['两个人牵手从远处走过来','互相看、聊天、笑，不看镜头','连拍，挑步子一样的'],'两人站很开、手臂拉直：很生疏。',P('street',{h:1.2,t:0,D:5,z:2},[{p:'hold',x:-.39},{p:'hold',x:.39,mx:1,lh:'front',sh:'#f2c94c',pa:'#7a5c8f'}],{light:'golden'}),'couple-walking-hand-in-hand');
+mk('facing','面对面说悄悄话','two','park sea st lake','back gold soft','mood candid together story','phone helper',['胸口','0°','2.5 m','2x'],['两个人面对面，额头快碰到','你站在侧面，拍两张侧脸','让一个人说个秘密，笑出来的时候连拍'],'两人都正面看镜头站一排：像证件照。',P('park',{h:1.4,t:0,D:2.8,z:2},[{p:'lean',x:-.3,yaw:90},{p:'lean',x:.3,yaw:-90,lh:1,sh:'#f2c94c',pa:'#7a5c8f'}],{light:'back'}),'couple-portrait-golden-hour');
+mk('backv','背影看远方','two one bff','sea spot park mountain lake','gold back','mood wide story','phone',['腰','0–5°','4 m','1x'],['两个人背对镜头看海、山或日落','地平线放在三分线上，别穿过头和脖子','可以让一个人回头'],'人在正中间又特别小：像路人。',P('dusk',{h:.9,t:-4,D:4,z:1},[{p:'stand',x:-.26,yaw:180},{p:'stand',x:.26,yaw:180,lh:1,sh:'#f2c94c',pa:'#7a5c8f'}]),'couple-back-view-sunset');
+mk('height','身高差太大','two bff','st park sea spot','soft shade gold','tall together','phone',['腰到胸口','0°','2.5 m','2x'],['高的人分开腿站，降低一点','两个人一前一后站，矮的人在前面','或者一起坐在台阶、长椅上'],'两个人并排笔直站：一个头高出一大截。',P('park',{h:1.1,t:0,D:2.8,z:2},[{p:'contra',x:-.28,sc:1.06},{p:'hair',x:.22,z:-.2,sc:.93,lh:'front',sh:'#f2c94c',pa:'#7a5c8f'}],{light:'shade'}),'couple-height-difference-pose');
+mk('bff','闺蜜互动','bff two','st park cafe oldtown field','soft shade gold','together candid cute','phone helper',['胸口','0°','2.5 m','2x'],['挽着手一起往前走，互相看着笑','一个人靠在另一个人肩上','穿同色系的衣服，照片更统一'],'两个人各自对着镜头摆姿势：没有关系感。',P('park',{h:1.3,t:0,D:2.8,z:2},[{p:'hold',x:-.3,lh:'front',sh:'#e8e2d6'},{p:'hold',x:.3,mx:1,lh:'front',sh:'#c4a052'}],{light:'shade'}),'best-friends-photo');
+mk('cself','情侣自拍','two self bff','st park sea cafe spot home','soft sun gold win','face together','phone',['比头高','前倾 15–25°','手臂伸直','前置'],['手臂长的人拿手机','两个人头靠在一起，高度错开一点','数 3、2、1 再拍'],'两张脸并排在正中间：很呆。',{k:'R',r:'cself'},'couple-selfie');
+/* ---------- groups ---------- */
+mk('rows','站排合照','grp family','st park spot sea home mountain','soft shade sun','wide','phone helper tri',['胸口','0°','3–4 m','1x'],['高的站后排，后排站在前排的空隙后面','你站在队伍正中间的正前方','人多站成弧形；一组拍 10 张挑都睁眼的'],'站成一长排：两边的人又远又小。',P('park',{h:1.3,t:0,D:3.4,z:1},[{p:'stand',x:-.72,z:.5,sc:1.06,sh:'#3a7bd5'},{p:'pocket',x:0,z:.5,sc:1.08,sh:'#2f9e6a'},{p:'stand',x:.72,z:.5,sc:1.05,sh:'#8e6bd8',lh:1},{p:'contra',x:-.38,sc:.96,lh:'front',sh:'#f2c94c',pa:'#5b4a3a'},{p:'pocket',x:.38,sc:.97}],{light:'shade'}),'group-photo-outdoors');
+mk('family','全家福','family grp kid','home park spot','soft shade win','together wide','tri watch helper',['胸口','0°','3 m','1x'],['大人站后面，小朋友站前面或被抱着','你蹲低一点，和小朋友胸口一样高','连拍 10 张挑最好的；最后再拍一张大家闹着玩的'],'所有人一字排开站得笔直：很僵。',P('park',{h:1.1,t:0,D:3,z:1},[{p:'stand',x:-.42,z:.3,sh:'#3f5d7d'},{p:'pocket',x:.42,z:.3,lh:'front',sh:'#c4a052'},{p:'walk',x:0,z:-.2,sc:.6,sh:'#5b7d63',lh:0}],{light:'shade'}),'family-portrait-outdoor');
+mk('gtop','围圈俯拍','grp bff','park home field','soft shade win','mood cute together','phone uw',['举高','前倾 90°','1–1.5 m','0.5x'],['大家围成一圈，头往中间靠','所有人抬头看镜头','你站到椅子或台阶上（注意安全）从正上方拍'],'有人低头：只拍到头顶。',{k:'R',r:'gtop'},'group-photo-from-above');
+mk('jump','一起跳起来','grp bff two family','sea park field mountain','sun gold back','candid cute together','phone',['很低','后倾 10°','3 m','1x'],['手机放低往上拍，人会跳得更高','数“1、2、3 跳”，在“跳”之前就开始连拍','逆光拍成剪影也很好看'],'站着平拍：看起来像没跳起来。',P('sunset',{h:.35,t:-10,D:3.5,z:1},[{p:'jump',x:-.45},{p:'jump',x:.45,mx:1}],{sil:1}),'group-jump-photo');
+/* ---------- pets & kids ---------- */
+mk('pet','宠物：蹲到它的高度','pet','park home st field','soft shade win sun','candid cute','phone props',['它的眼睛','0°','1 m','1x 或 2x'],['蹲下或趴下，手机和它眼睛一样高','点它的眼睛对焦','零食举在手机上方，它就会看镜头'],'站着往下拍：只看到头顶和后背。不要开闪光。',{k:'pet',bg:'park',cam:{h:.45,t:0,D:1.2,z:1}},'dog-portrait-eye-level');
+mk('petrun','宠物跑起来','pet','park sea field snowp','sun soft','candid','phone tele',['它的眼睛','0°','2–3 m','2x'],['在亮的地方拍，越亮越不容易糊','让它朝你跑过来，一直连拍','它前面留出空间'],'在暗的室内拍动作：全是糊的。',{k:'pet',bg:'park',cam:{h:.35,t:-3,D:1.8,z:2}},'dog-running-photo');
+mk('petdetail','宠物特写：鼻子·爪子','pet','home park','win soft shade','detail cute','phone tele',['它的高度','0°','50 cm','2x'],['用 2x 拍鼻子、爪子、耳朵','点眼睛或鼻子对焦','黑毛曝光往下拉一点，白毛也往下拉一点保留细节'],'离太近用 1x：鼻子变形，还会吓到它。',{k:'pet',bg:'park',cam:{h:.47,t:0,D:.7,z:2}},'dog-close-up');
+mk('kid','小朋友','kid family','park home st sea','soft shade win','candid cute','phone props',['孩子眼睛','0°','2 m','2x'],['蹲到孩子眼睛的高度','给他一件事做：吹泡泡、跑过来、找东西','连拍，别打断他'],'大人站着往下拍：孩子又矮又小。',P('park',{h:.72,t:0,D:2.4,z:1},[{p:'walk',sc:.62,sh:'#5b7d63',lh:0}],{light:'shade'}),'kids-playing-photo');
+/* ---------- food & drink ---------- */
+mk('flat','平的食物：90° 俯拍','food dessert product','cafe rest home','win soft','clean wide','phone',['正上方','前倾 90°','30–50 cm','1x'],['披萨、盖饭、沙拉、一整桌用这招','站起来，等水平仪两个十字重合','主菜放三分点，饮料餐具放角落'],'手机没放平：盘子变成歪的椭圆。',{k:'food',item:'pizza',cam:{h:1.25,t:90,D:.02,z:1}},'flat-lay-food');
+mk('bowl','碗面：45° 食客视角','food','rest cafe home market','win back soft warm','mood','phone',['坐着的眼睛','前倾 45°','50 cm','1x'],['拉面、汤、盖饭用这招','用筷子把面挑起来，马上有动感','背景暗一点，热气更明显'],'站起来斜着拍：像监控视角。',{k:'food',item:'bowl',cam:{h:1.2,t:42,D:.45,z:1}},'ramen-bowl-photo');
+mk('burger','高的食物：平拍','food','rest cafe home','win soft side','detail','phone',['桌面高度','0–10°','40 cm','2x'],['汉堡、三明治、千层面用这招','手机放低到几乎贴桌面','切面或最好看的一面朝镜头'],'从上往下拍汉堡：只看到面包顶。',{k:'food',item:'burger',cam:{h:.86,t:2,D:.42,z:2}},'burger-side-view');
+mk('cake','蛋糕甜品：30° 近拍','dessert food','cafe home rest','win soft side','detail fresh cute','phone white',['略高于桌面','前倾 25–35°','30 cm','2x'],['靠窗，光从侧后方来，奶油会有光泽','2x 靠近，背景虚化','切开的一面朝镜头，叉子放旁边'],'头顶黄灯下拍奶油：发黄发灰。',{k:'food',item:'cake',cam:{h:.98,t:30,D:.4,z:2}},'cake-dessert-photo');
+mk('detail','拉丝、热气特写','food','rest cafe market','back win','mood detail','phone',['比桌面高一点','前倾 25°','20 cm','2x'],['靠近，切到 2x，长按锁定对焦','让朋友拉芝士、倒酱汁','连拍抓动作；逆光热气最明显'],'太近对不上焦：退后用 2x。',{k:'R',r:'fdet'},'cheese-pull');
+mk('hotpot','火锅烧烤一桌','food grp','rest home market','warm night win','wide mood together','phone uw',['站起来','前倾 45°','1 m','1x 或 0.5x'],['等锅冒热气','站在桌子一头往下拍','让朋友伸筷子进来，连拍'],'坐着平拍：只拍到锅边和对面的脸。',{k:'food',item:'hotpot',cam:{h:1.6,t:45,D:.85,z:1}},'hot-pot-table');
+mk('yellow','餐厅黄灯救急','food drink dessert','rest cafe market','warm night','clean fresh','phone white',['照常','照常','照常','1x'],['能换就坐窗边','拍完在编辑里把“色温”往蓝调、“亮度”往上提','关掉闪光灯，站起来别让手机影子挡住'],'开闪光灯：食物发亮发假。',{k:'R',r:'ftop',flt:'sepia(.5) saturate(1.2) brightness(.85)'},'restaurant-food-photo');
+mk('drinkback','冷饮：平拍 + 逆光','drink','cafe home st rest','back win sun','mood fresh','phone',['杯子中间','0°','40 cm','2x'],['杯子放窗边，光从杯子后面来','手机放低到杯子一半高','曝光稍微往下拉，保留颜色'],'从上往下拍冷饮：只看到冰块。',{k:'food',item:'glass',cam:{h:.88,t:0,D:.42,z:2}},'iced-drink-backlight');
+mk('latte','咖啡拉花：90°','drink','cafe home','win soft','clean detail','phone',['正上方','前倾 90°','30 cm','1x'],['端上来马上拍，泡沫会散','杯柄转到 4 点钟方向','旁边放可颂、勺子，留一点桌面'],'斜着拍：爱心变歪。',{k:'food',item:'latte',cam:{h:1.08,t:90,D:.01,z:1}},'latte-art-top-view');
+mk('takeaway','手拿饮料、冰淇淋','drink dessert','st spot park market mall','sun soft back','mood clean blur','phone',['胸口','0–10°','手臂伸出','2x'],['一只手拿着杯子往前伸','2x，背景是店招、街道或天空','点杯子对焦，logo 朝镜头'],'贴着衣服拍：看不出在哪。',{k:'R',r:'dtake'},'holding-coffee-cup-street');
+mk('product','小物件：白纸 + 窗光','product dessert drink','home cafe','win soft','clean detail fresh','phone white',['略高于桌面','前倾 30–45°','30–40 cm','2x'],['桌上铺一张白纸，弯起来当背景','东西放窗边，光从侧面来；另一边立一张白纸补光','2x 靠近，转一转找最好看的一面'],'在乱糟糟的桌子上直接拍：东西看不清。',{k:'food',item:'latte',cam:{h:1.0,t:32,D:.4,z:2}},'product-photography-white-background');
+/* ---------- nature & city ---------- */
+mk('flower','花特写','flower','field park home','back soft shade morning','detail blur fresh','phone tele',['花的高度','0–15°','20–40 cm','2x'],['手机放低到和花一样高','2x 靠近，背景会虚化','逆光时花瓣会透光发亮；早上有露珠更好看'],'站着往下拍花：像在看地面。',{k:'land',bg:'meadow',cam:{h:.22,t:0,D:3,z:2}},'flower-close-up-backlight');
+mk('thirds','地平线放三分线','land water sky','sea lake park mountain field spot','gold sun soft morning','wide','phone',['站着','0°','—','1x 或 0.5x'],['横拍，打开网格','天空好看放下面那条线，地面好看放上面那条','地平线一定要水平'],'地平线在正中间又歪了。',{k:'land',bg:'scenic',cam:{h:1.6,t:-12,D:10,z:1}},'landscape-rule-of-thirds');
+mk('fg','加个前景：低角度','land flower','park field sea mountain lake','gold back sun','mood wide scale','uw',['贴近地面','后倾 5°','前景 30 cm','0.5x'],['手机倒拿贴近花、石头、栏杆','0.5x 把前景放大、把远处推远','放一个小小的人，显出风景有多大'],'只拍远处的山：画面很平。',{k:'land',bg:'meadow',cam:{h:.2,t:-4,D:16,z:.5},f:[{p:'walk',lh:'front'}]},'landscape-foreground-flowers');
+mk('sky','日落天空','sky land water','sea lake mountain spot','gold blue back','mood wide','phone',['站着','0° 或往上','—','1x'],['点天空最亮的地方，曝光往下拉，颜色才浓','地面只留下面 1/3','太阳落下去以后再等 10 分钟，云会变色'],'以地面为准曝光：天空一片白。',{k:'land',bg:'dusk',cam:{h:1.5,t:-10,D:10,z:1}},'sunset-sky');
+mk('clouds','蓝天白云','sky land','park field mountain sea','sun morning','fresh wide','phone',['低','后倾 15–20°','—','0.5x 或 1x'],['蹲低往上拍，地面只留一条','把树、楼的顶部放在画面边上当前景','偏振的效果：背对太阳 90° 方向的天空最蓝'],'对着太阳那边拍：天空发白。',{k:'land',bg:'skyonly',cam:{h:.5,t:-20,D:10,z:.5}},'blue-sky-clouds');
+mk('refl','水面倒影','land water bld city','sea lake st park','gold soft blue','mood','phone',['贴近水面','0°','—','1x'],['手机越贴近水面，倒影越大','无风的早上和傍晚最平','这时地平线可以放正中间'],'站着往下拍水面：倒影很小。',{k:'R',r:'lrefl'},'reflection-lake');
+mk('water','流水拍成丝绸','water land','forest mountain park lake','soft shade gold','mood','tri',['靠在石头上','0°','—','1x'],['iPhone：打开 Live Photo 拍，在相册里选“长曝光”','安卓：相机里找“流光快门”“慢门”（各品牌叫法不同）','手机一定要放稳'],'手拿着拍长曝光：整张都糊。',{k:'R',r:'lrefl'},'long-exposure-waterfall');
+mk('layers','山景有层次','land','mountain lake forest','morning gold rain','scale mood wide','phone tele',['站着','0°','—','2x 或 3x'],['早上或雾天，远处的山会一层比一层淡','用 2x、3x 只拍几层山，画面更干净','横拍，放一棵树或一个人在前面'],'正午拍远山：灰蒙蒙一片。',{k:'land',bg:'scenic',cam:{h:1.6,t:-6,D:20,z:2}},'layered-mountains');
+mk('wide','0.5x 大场面','land bld grp city','spot park sea st mountain','sun soft gold','wide scale','uw',['胸口','必须 0°','—','0.5x'],['打开水平仪，手机拿正','找一条路或河，把视线带到远处','有人的话放画面中间'],'0.5x 时手机一倾斜：边上严重变形。',{k:'land',bg:'scenic',cam:{h:1.5,t:0,D:9,z:.5},f:[{p:'walk'}]},'wide-angle-landscape');
+mk('bldup','建筑仰拍有气势','bld','spot st oldtown','sun soft','wide mood cool','uw',['低','后倾 30°','靠近','0.5x'],['走近，手机放低','大胆往后倾，让线条往上汇聚','建筑放正中间，左右对称'],'只倾一点点：楼像要倒了。',{k:'bld',cam:{h:1.4,t:-30,D:12,z:.5}},'architecture-looking-up');
+mk('bldflat','建筑不变形','bld','spot st oldtown museum','sun soft gold','wide clean','uw',['胸口','0°','退远','0.5x'],['手机保持 0°，竖线才是直的','拍不全就退后，或者用 0.5x 再裁掉多的地面','修图里的“透视校正”能再拉直'],'往后倾又不够大胆：楼歪向后面。',{k:'bld',cam:{h:1.5,t:0,D:40,z:.5}},'architecture-straight-lines');
+mk('blddetail','建筑细节','bld','spot oldtown museum','side sun gold','detail cool','tele',['站着','往上','—','3x 以上'],['用长焦拍窗户、雕花、门、屋顶的一角','侧光让纹理更明显','重复的图案（窗户、柱子）很好看'],'每次都想把整栋楼拍全：照片都差不多。',{k:'bld',cam:{h:1.5,t:-25,D:14,z:3}},'architecture-details');
+mk('citynight','城市夜景','city land bld','st spot sea lake mountain','night blue neon','mood wide','tri',['靠在栏杆上','0°','—','1x'],['先擦镜头','日落后 20–30 分钟拍：天还是深蓝色','1x + 夜间模式，靠稳 3 秒；曝光往下拉保留灯光'],'用 2x、3x 拍夜景：糊、噪点多。',{k:'R',r:'lnight'},'city-night-blue-hour');
+const SDV={shigh:['selfie',172,34,35],stick:['selfie',150,30,20],ootdmirror:['mirror',186,82,180],sscen:['selfie',164,60,8],cself:['selfie',170,44,25],gtop:['group',200,20,90],detail:['food',140,94,25],yellow:['food',112,80,40],takeaway:['hand',150,86,4],refl:['water',44,126,0],water:['water',44,126,0],citynight:['land',40,104,0]};
+function howSvg(r){const v=r.pv;if(v.k==='p')return side3(Object.assign({},v));if(v.k==='pet')return side3({cam:v.cam,side:'pet'});if(v.k==='food')return side3({cam:v.cam,side:'food'});if(v.k==='land')return side3({cam:v.cam,side:'land'});if(v.k==='bld')return side3({cam:v.cam,side:'bld'});const d=SDV[r.id];return d?sidev.apply(null,d).replace('class="dg"','class="dg3"'):''}
+function topSvg(r){const v=r.pv;if(v.k==='p'){const lk=v.light==='golden'?'golden':v.light==='window'?'window':v.light==='back'?'back':v.light==='side'?'side':'shade';return topLive(v.cam,(v.f[0]&&v.f[0].yaw)||0,lk,false)}if(v.k==='pet')return topLive(v.cam,0,'shade',true);return ''}
+/* ---------- lookups ---------- */
+const DETAIL=[['💇','长发放到肩膀前面，碎发整理好'],['🧍','侧身 30–45°，重心放一条腿'],['💪','手臂离开身体，手有事做（拿包、插口袋、扶头发）'],['👔','衣领、衣角整理好，口袋里的手机钥匙拿出来'],['🙂','下巴往前伸再微收，眼睛看镜头上方一点'],['✂️','不要切在膝盖、手肘、腰、脚踝；头顶留一点空'],['🌅','地平线不要穿过头和脖子'],['📸','一个动作连拍 5 张，拍完马上给对方看']];
+const LRN=[
+{e:'📍',t:'先站位，再倾斜',k:'比例主要由手机的位置决定（多高、多远），倾斜只是让镜头对准你想拍的地方。',b:['想显高：蹲低，手机到膝盖','想显脸小：手机举到眼睛稍上','倾斜只调到人刚好完整进画面就停','手机越倾斜，楼和门框越歪'],v:[['膝盖，人拍全：腿最长',{h:.45,t:-12,D:1.6,z:1}],['胸口，0°：比例真实',{h:1.3,t:0,D:2.6,z:1}],['眼睛往下拍：腿变短',{h:1.6,t:15,D:2.2,z:1}]]},
+{e:'🔭',t:'远近和焦段',k:'拍人退远用 2x；拍大场面走近用 0.5x。',b:['离脸 1 米以内别拍特写：鼻子会变大','退远 + 长焦：背后的楼、山显得更近更大','0.5x 边缘会拉伸：脸放中间，想显腿长就把脚放边上','你的 2x、3x 不一定是真镜头：看手机参数里的“光学变焦”'],v2:[['走近 0.5x',{h:1,t:0,D:1,z:.5}],['退远 3x',{h:1,t:0,D:5.9,z:3}]]},
+{e:'☀️',t:'光',k:'人站在柔和的光里，脸朝亮处。',b:['阴影边上、阴天 = 软光，皮肤最好看','中午太阳直射别拍人','日落前一小时 = 黄金时刻；日落后 20 分钟 = 蓝调时刻','逆光：曝光拉亮；用手挡一下镜头上方，防止发灰','暗的一边用白纸、白墙补光','别信屏幕亮度：照片看着暗，可能只是屏幕暗'],v3:[['正午直射','top'],['树荫边上','shade'],['黄金时刻','golden']]},
+{e:'👀',t:'人物细节',k:'同一个机位，细节决定被拍的人满不满意。',pairs:1,b:DETAIL.map(d=>d[1])},
+{e:'🧱',t:'背景',k:'背景越好看，人越小；背景越乱，人越大。',b:['简单：东西越少越好','头顶后面别长出电线杆和树','衣服和背景颜色有反差','人离背景 3 米以上，用 2x','乱就换角度：蹲下拍天空、举高拍地面、走一步']},
+{e:'🖼️',t:'构图',k:'先拿正，再放到三分线上。',b:['地平线水平，别穿过头和脖子','人看向哪边，哪边多留空间','留白：别把画面塞满','隔着树叶、花、玻璃拍，画面有层次','用门框、拱门、窗户做“框”','不要切在关节：膝盖、手肘、腰、脚踝']},
+{e:'🗣️',t:'怎么指挥别人',k:'别说“自然一点”，说具体动作。',b:['“重心放左腿，右脚往前半步”','“手插口袋，看那棵树”','“想想上次笑得最厉害的事”','让对方动起来：走、转身、整理头发','拍完马上给对方看']},
+{e:'⚙️',t:'手机设置',k:'网格、水平仪、点对焦，三样必开。',b:['网格 — iPhone：设置 → 相机 → 网格；安卓：相机设置 → 参考线','点主体对焦，旁边小太阳上下拖调亮度','长按锁定对焦和曝光（AE/AF 锁定）','HDR 保持打开；开 Live Photo 可以事后挑帧','人像模式拍完放大看发丝边缘','重要的自拍用后置 + 定时或手表遥控']},
+{e:'🎨',t:'1 分钟修图',k:'拉直 → 裁剪 → 亮度 → 对比 → 饱和度 → 色温。',b:['饱和度别超过 130，皮肤会发橘','黄灯下的照片色温往蓝调','美颜磨皮别拉满','App：手机自带、醒图、Lightroom、Snapseed','去路人：iPhone“清除”，安卓“魔术橡皮擦 / 对象橡皮擦”（各品牌叫法不同）']},
+{e:'🤝',t:'拍摄礼仪',k:'拍人之前先问一句。',b:['拍陌生人先征得同意；在欧洲很多国家，未经同意发布可辨认的他人照片可能违法','小朋友的照片发到网上前，先问家长，或者遮住脸','博物馆、教堂很多地方禁止闪光灯，有的禁止拍照','别为了拍照挡路、踩草坪、翻栏杆']}
+];
+const DPAIR=[['头发在后面 → 放到肩膀前',{bg:'plain',bgc:'#c9c3b8',cam:{h:1.45,t:4,D:1.7,z:2},f:[{p:'stand',lh:1,yaw:15}]},{bg:'plain',bgc:'#c9c3b8',cam:{h:1.45,t:4,D:1.7,z:2},f:[{p:'stand',lh:'front',yaw:15}]}],['手臂贴身 → 离开身体',{bg:'plain',bgc:'#c9c3b8',cam:{h:1.3,t:0,D:2,z:2},f:[{p:'tight'}]},{bg:'plain',bgc:'#c9c3b8',cam:{h:1.3,t:0,D:2,z:2},f:[{p:'pocket',yaw:30}]}],['切在膝盖 → 切在大腿',{bg:'street',cam:{h:1.35,t:0,D:2.6,z:2},f:[W1()]},{bg:'street',cam:{h:1.35,t:0,D:2.0,z:2},f:[W1()]}],['海平面穿过脖子 → 放低',{bg:'dusk',cam:{h:1.42,t:0,D:3.2,z:1},f:[W1({p:'hair'})]},{bg:'dusk',cam:{h:.9,t:-2,D:3.2,z:1},f:[W1({p:'hair'})]}]];
+/* ---------- knowledge for every option ---------- */
+/* each: h = what's here / what to do, n = watch out, plus picture modifiers */
+const KN={
+s:{
+one:{h:['身体侧 30–45°，重心放一条腿','手要有事做：插口袋、拿包、扶头发','一个动作连拍 5 张']},
+self:{h:['手机举得比头高一点，往下倾','脸朝着光','重要的照片用后置摄像头 + 定时或遥控']},
+two:{h:['给他们一件事做：说悄悄话、牵手走、一起看远处','两个人身体要有接触，不要中间空一大块','身高差大：高的人分腿站，或一前一后']},
+bff:{h:['穿同色系，照片更统一','挽着手、靠着肩、一起笑','一个人逗另一个人，抓笑出来的瞬间']},
+grp:{h:['高的站后排，后排站在前排空隙后面','你站在队伍正中间的正前方','人多站成弧形，一组拍 10 张挑都睁眼的']},
+family:{h:['大人在后，小朋友在前或被抱着','你蹲低，和小朋友胸口一样高','正经拍完，再拍一张大家闹着玩的']},
+kid:{h:['蹲到孩子眼睛的高度','给他一件事做：找东西、跑过来、吹泡泡','一直连拍，别让他摆姿势']},
+pet:{h:['趴下来，和它的眼睛一样高','零食举在手机正上方，它就看镜头','点眼睛对焦，不开闪光']},
+ootd:{h:['拍全身：手机到膝盖，脚贴下边','鞋子、包、配饰都要拍清楚','背景比衣服简单，颜色和衣服有反差']},
+street:{h:['用 2x、3x 远远地拍，不打扰别人','拍背影、剪影、远处的人更自然','拍清楚正脸、要发布前先征得同意']},
+food:{h:['平的 90° 俯拍，碗装的 45°，高的平拍','靠窗，关闪光','热的先拍，冰的赶紧拍']},
+dessert:{h:['30° 左右靠近，用 2x','光从侧后方来，奶油有光泽','切面朝镜头，叉子勺子放旁边']},
+drink:{h:['冷饮平拍 + 逆光，颜色最透','咖啡拉花从正上方拍，杯柄转到 4 点钟','杯子 logo 朝镜头']},
+product:{h:['白纸铺在桌上、弯起来当背景','窗光从侧面来，另一边立一张白纸补光','2x 靠近，转一转找最好看的一面']},
+flower:{h:['手机放低到花的高度','2x 靠近，背景会虚化','逆光时花瓣透光发亮']},
+land:{h:['横拍，地平线放三分线','找一个前景：花、石头、栏杆','放一个小小的人，显出风景有多大']},
+water:{h:['贴近水面拍倒影，越低倒影越大','无风的早上和傍晚水最平','流水用 Live Photo 的“长曝光”']},
+sky:{h:['点天空最亮处，曝光往下拉，颜色才浓','地面只留下面 1/3','太阳落下后再等 10 分钟，云会变色']},
+bld:{h:['要么手机保持 0°，竖线笔直','要么大胆后倾 30° 拍出气势','窗户、雕花这些细节用 3x']},
+city:{h:['日落后 20–30 分钟的蓝调时刻最好','找高处或河边，把灯和倒影一起拍','1x + 夜间模式，手机靠稳 3 秒']}
+},
+p:{
+st:{bg:'street',has:'橱窗、斑马线、路灯、路牌、咖啡店门口',h:['让对方沿着人行道朝你走，路的线条把视线带到人身上','站在店门口、橱窗前拍，比站在马路中间好看','看一眼头顶后面：电线杆、路牌别从头上长出来'],n:'别挡路，注意车和自行车。'},
+oldtown:{bg:'alley',has:'石板路、小巷、拱门、彩色的墙、窗台上的花、老门',h:['小巷：人站在正中间，你也站正中间，两边的墙会“框住”人','拱门、门洞：让人站进去，做“框中框”','彩色的墙当纯色背景，人离墙 1 米'],n:'这里是别人的家：小声一点，别拍别人家里面。'},
+park:{bg:'park',has:'树、长椅、草地、小路、湖',h:['长椅坐着拍，最自然','树荫下的光最柔','地上乱就蹲下来，仰拍树叶和天空'],n:'中午树叶的影子会在脸上变成斑点，换个地方站。'},
+forest:{bg:'canopy',has:'很高的树、穿过树叶的光束、落叶、小路',h:['仰拍树冠，人站在树干之间','逆光拍穿过树叶的光束，有雾时最美','人放小一点，显得森林很大'],n:'林子里比外面暗，手机要靠稳。'},
+field:{bg:'meadow',has:'花海、草地、远处的山或树',h:['蹲低，让前面的花挡住画面下边一点点','用 2x，花会显得更密','穿浅色、纯色的衣服，和花的颜色有反差'],n:'别踩花，走已有的小路。'},
+sea:{bg:'dusk',has:'沙滩、海浪、地平线、礁石',h:['地平线放三分线，别穿过头和脖子','逆光拍剪影，日落前后最好','浪打过来的时候连拍'],n:'手机防沙防水，别背对着海浪站太近。'},
+lake:{bg:'dusk',has:'倒影、栈桥、船、湖边的树',h:['手机贴近水面拍倒影','栈桥是天然的引导线，人站在尽头','清晨无风，水面最平'],n:'栈桥边上注意脚下。'},
+mountain:{bg:'scenic',has:'远山一层一层、观景台、栏杆、云海',h:['人背对或侧对镜头，放在三分线上，人越小山越大','用 2x、3x 把远处的山“压”在一起，层次更多','早上有雾时，山会一层比一层淡'],n:'安全第一：别翻栏杆、别站在悬崖边。'},
+spot:{bg:'landmark',has:'地标、广场、很多游客',h:['地标完整地放在上面，人在下半部分','手机放低、0.5x，人显高、地标也更大','早点去；或者用 2x + 人像模式把游客虚化'],n:'别长时间占着最好的位置，拍完就让开。'},
+museum:{bg:'gallery',has:'画作、雕塑、玻璃展柜、长廊、天窗、长椅、白墙',h:['作品也是主角：人站在画的一侧，或背对着看画，人只占画面的一半以下','画框、门洞、展厅的门都能做“框中框”','好玩的拍法：模仿画里人物或雕塑的姿势','长廊：人站正中间，你也站正中间，用 0.5x 拍出对称','拍玻璃柜里的展品：镜头贴近玻璃、斜 30° 拍，避开反光；穿深色衣服反光更少','天窗下面的光最柔，适合拍人'],n:'先看规定：很多地方不能开闪光，有的不能拍照；不要碰展品，别长时间挡在画前，别拍其他参观者的正脸。馆里暗：用 1x 主摄，手要稳。'},
+cafe:{bg:'cafe',has:'窗边座位、杯子、甜点、绿植、吧台',h:['坐窗边，光从侧面来','杯子、甜点、书都是道具','也可以从外面隔着玻璃拍里面的人'],n:'关闪光，别影响其他客人。'},
+rest:{bg:'cafe',has:'菜、餐具、桌面、吊灯',h:['先拍菜再拍人','黄灯下的照片，修图时色温往蓝调','能选座位就坐窗边'],n:'小声、快拍，别站起来挡到别人。'},
+home:{bg:'cafe',has:'窗户、沙发、床、镜子、白墙',h:['窗边是最好的“影棚”：关灯，只用窗光','白墙就是纯色背景','镜子全身照前，先收拾镜子里的东西'],n:'背景里的杂物、晾的衣服先收起来。'},
+mall:{bg:'shop',has:'橱窗、灯光、扶梯、玻璃',h:['站在亮着的橱窗前，脸朝橱窗的光','扶梯、栏杆的线条可以引导视线','玻璃的倒影可以拍出“双重”画面'],n:'有的商场和店铺不让拍，先看一眼。'},
+market:{bg:'night',has:'灯串、摊位、热红酒、小吃、人群',h:['人离背后的灯远一点，用 2x + 人像模式，灯变成光斑','手里拿热饮、小吃，更有气氛','天还没全黑的蓝调时刻最好看'],n:'人多，护好手机和包。'},
+station:{bg:'alley',has:'站台、列车、长长的线条、大钟、灯箱',h:['站在站台中间，让线条往远处延伸','列车进站、人走过的瞬间连拍','等车、看表、拿着行李，很有故事感'],n:'别越过黄线，很多车站不让用三脚架。'},
+snowp:{bg:'snow',has:'白色的雪地、挂雪的树、下落的雪花',h:['曝光往上拉，不然雪会发灰','穿红色、黄色的衣服，在白色里特别跳','下雪时用 2x，前面的雪花会变成白色光点'],n:'手机冷了掉电快，不拍时放口袋里。'}
+},
+l:{
+sun:{lk:'front',h:['拍人：找阴影站在边上，脸朝亮处','实在没阴影：让人背对太阳，曝光往上拉','拍风景、建筑、蓝天没问题，颜色很鲜艳'],n:'太阳直射脸会眯眼、眼睛下面有黑影。'},
+morning:{lk:'side',h:['光低、柔和，人也少','侧光让脸和风景都有立体感','早上的雾和露水是加分项']},
+gold:{lk:'golden',h:['脸朝着光转 45°，皮肤最暖最好看','也可以逆光：头发和轮廓会发光','影子很长，可以拍影子'],n:'光变化很快，提前到。'},
+blue:{lk:'front',flt:'brightness(.78) saturate(1.1)',ov:'blue',h:['天空是深蓝色，灯刚亮，比天全黑好看得多','拍人：让人站在灯旁边，脸有光','1x + 夜间模式，手机靠稳']},
+soft:{lk:'shade',h:['光很均匀，拍人皮肤最好看','曝光稍微往上拉一点','天空发白就少拍天空']},
+shade:{lk:'shade',h:['站在阴影的边上，脸朝向亮的那一边','眼睛里会有亮点，人更有神','背景里有阳光照到的地方也很好看']},
+back:{lk:'back',h:['点脸对焦，曝光往上拉，头发会发光','或者曝光往下拉，拍成剪影','画面发灰：用手在镜头上方挡一下']},
+side:{lk:'side',h:['脸一半亮一半暗，立体有质感','暗的那一边用白纸、白墙补一点光','适合酷、有故事感的照片']},
+win:{lk:'window',h:['人侧对窗户 45°，脸朝光','关掉室内的灯，只用窗光','暗的一边放白纸补光']},
+warm:{lk:'front',flt:'sepia(.32) saturate(1.15)',h:['黄灯会让皮肤和白墙发黄：拍完色温往蓝调','或者干脆保留暖色，营造温馨氛围','别同时有窗光和黄灯，脸会一半蓝一半黄']},
+neon:{lk:'side',flt:'saturate(1.35)',h:['人靠近霓虹灯，让彩色的光照到脸上','曝光往下拉，颜色更浓','侧脸、看远处更有感觉']},
+night:{lk:'front',flt:'brightness(.72)',h:['找光：路灯、橱窗、招牌，让光照到脸上','1x 主摄 + 夜间模式，别用长焦','人和手机都要保持 2–3 秒不动'],n:'别开闪光：脸发白、背景全黑。'},
+rain:{lk:'shade',flt:'saturate(.72) brightness(.95) contrast(.92)',h:['彩色的雨伞是最好的道具','手机贴近水坑拍倒影','雾天远处会变淡，拍剪影和层次；曝光往上拉一点']},
+snow:{lk:'shade',flt:'brightness(1.08)',h:['曝光往上拉，雪才是白的','穿亮色衣服','2x 拍前景的雪花']}
+},
+e:{
+tall:{cam:{h:.45,t:-12,D:1.6,z:1},h:['手机放低到膝盖，后倾 10°','脚尖贴着画面最下面的边','头顶留一点点空']},
+legs:{cam:{h:.3,t:-8,D:1.3,z:.5},h:['0.5x + 手机放到小腿高度','脚尖贴画面下边，越靠边腿越长','脸放在画面中间，别贴边']},
+face:{cam:{h:1.62,t:10,D:2,z:2},h:['手机举到眼睛稍上，往前倾 10°','用 2x，退到 2 米','下巴往前伸再微微收']},
+slim:{yaw:35,h:['身体侧 30–45°','手臂离开身体，留出空隙','不要从下往上拍']},
+candid:{pose:'walk',h:['让对方动起来：走路、转身、整理头发','不看镜头，看路、看同伴、看远处','一直连拍，用 2x 离远一点']},
+clean:{h:['背景越简单越好：一面墙、天空、地面','人离背景远一点','背景乱就换角度：蹲下、举高、走一步']},
+blur:{blur:1,cam:{h:1.3,t:0,D:2.6,z:2},h:['用 2x 或 3x，打开人像模式','人离背景 3 米以上','拍完放大检查头发边缘']},
+mood:{h:['用侧光或逆光，有明有暗','画面留白，不要塞满','颜色少一点，饱和度稍低']},
+story:{story:1,cam:{h:1.3,t:0,D:3.4,z:1},h:['人不看镜头，在做一件事：看画、看海、走路、等车','把环境拍进来，人只占画面的三分之一左右','背影和侧面比正脸更有故事感']},
+cute:{cam:{h:1.95,t:28,D:1.1,z:1},pose:'hair',h:['手机举高一点往下拍','歪一点点头，抬眼看镜头','拿花、气球、饮料当道具']},
+cool:{cam:{h:.8,t:-6,D:2.6,z:2},h:['手机稍低往上一点','侧身、不笑、看远处','背景简单、颜色深']},
+film:{flt:'sepia(.35) contrast(.9) saturate(.85)',h:['找有年代感的地方和纯色、复古的衣服','拍的时候选暖光','修图：对比往下、色温往暖、加一点颗粒']},
+fresh:{flt:'brightness(1.1) saturate(.9)',h:['阴天或树荫，避开硬光','曝光往上拉一点','浅色衣服 + 绿色或浅色背景']},
+dark:{flt:'brightness(.72) contrast(1.25)',h:['只留一束光：窗户、台灯、路灯','对着亮处对焦，曝光往下拉','让四周暗下去']},
+wide:{cam:{h:1.3,t:0,D:3.5,z:.5},h:['0.5x，手机一定拿正','退后，把环境都拍进来','拍风景、合照用横拍']},
+scale:{cam:{h:1.2,t:-2,D:8,z:1},h:['人放得很小，在三分线上','横拍，留出大片的景','人背对或侧对，看着风景']},
+detail:{cam:{h:1.3,t:6,D:1.1,z:3},h:['用 2x、3x 靠近','拍手、脸的一部分、衣服的细节','背景会自然虚化']},
+together:{h:['两个人身体有接触','互相看，或者一起看同一个地方','做同一件事：一起走、一起笑']}
+},
+g:{
+phone:{h:[]},
+uw:{h:['0.5x 拍大场面','显腿长：脚放在画面下边缘','人的脸放在画面中间，别放边上']},
+tele:{h:['3x 能把背景“拉近”、更干净','远远地拍，被拍的人更放松','光线暗时长焦会糊，换回 1x']},
+stick:{h:['自拍杆拉到最长，脸离镜头远，不会被拉宽','举高一点往下拍','用遥控按钮拍']},
+tri:{h:['手机放稳，用定时 3 秒或 10 秒','夜景、流水长曝光一定要放稳','先构好图，留出你自己的位置']},
+watch:{h:['用手表或遥控看取景、按快门','自己也能进画面，不用求路人']},
+white:{h:['白纸放在暗的一边，把光反射回脸上','拍小物件时，白纸弯起来当背景']},
+lamp:{h:['另一台手机屏幕调成白色、最亮，当补光灯','从侧前方照，别正对着脸']},
+helper:{h:['先给帮忙的人看一张你想要的参考图','告诉对方：手机放多高、往哪倾、拍全身还是半身']},
+props:{h:['花、气球、书、饮料让手有事做','道具颜色和衣服呼应']}
+}
+};
+const PERSONS={one:()=>[W1()],self:()=>[W1()],ootd:()=>[W1({dress:'#7a6a8f'})],street:()=>[{p:'walk',sh:'#3f5d7d',lh:0}],two:()=>[{p:'hold',x:-.36},{p:'hold',x:.36,mx:1,lh:'front',sh:'#f2c94c',pa:'#7a5c8f'}],bff:()=>[{p:'hold',x:-.32,lh:'front',sh:'#e8e2d6'},{p:'hold',x:.32,mx:1,lh:'front',sh:'#c4a052'}],grp:()=>[{p:'stand',x:-.72,z:.5,sc:1.06,sh:'#3a7bd5'},{p:'pocket',x:0,z:.5,sc:1.08,sh:'#2f9e6a'},{p:'stand',x:.72,z:.5,sc:1.05,sh:'#8e6bd8',lh:1},{p:'contra',x:-.38,sc:.96,lh:'front',sh:'#f2c94c'},{p:'pocket',x:.38,sc:.97}],family:()=>[{p:'stand',x:-.42,z:.3,sh:'#3f5d7d'},{p:'pocket',x:.42,z:.3,lh:'front',sh:'#c4a052'},{p:'walk',x:0,z:-.2,sc:.6,sh:'#5b7d63',lh:0}],kid:()=>[{p:'walk',sc:.62,sh:'#5b7d63',lh:0}]};
+const EPRI=['story','tall','legs','face','cute','cool','scale','wide','detail','blur','slim','candid','together','clean','mood','film','fresh','dark'];
+function compose(){
+ const s=SEL.s[0],p=SEL.p[0],l=SEL.l[0],es=SEL.e.slice(),gs=SEL.g.filter(x=>x!=='phone');
+ if(!s&&!p&&!l&&!es.length)return null;
+ const person=!s||PERSONS[s]||s==='pet';
+ const P1=p&&KN.p[p],L1=l&&KN.l[l];
+ let o=null,cam={h:1.3,t:0,D:2,z:2};
+ const mainE=EPRI.find(e=>es.includes(e));
+ if(person){const figs=(PERSONS[s]||PERSONS.one)();const ek=mainE&&KN.e[mainE];if(ek&&ek.cam)cam=Object.assign({},ek.cam);else if(['two','bff'].includes(s))cam={h:1.25,t:0,D:4.5,z:2};if(s==='kid'&&!(ek&&ek.cam))cam={h:.72,t:0,D:2.6,z:1};
+  if(['grp','family'].includes(s)&&!['story','scale','wide'].includes(mainE))cam={h:1.3,t:0,D:3.4,z:1};
+  if(['two','bff'].includes(s)&&['face','detail','cute'].includes(mainE))cam=Object.assign({},cam,{D:Math.max(cam.D,2.6)});
+  for(const e of es){const k=KN.e[e];if(k.yaw!=null)figs.forEach(f=>{if(!f.yaw)f.yaw=k.yaw});if(k.pose&&figs.length===1)figs[0].p=k.pose}
+  if(es.includes('story')){figs.forEach((f,i)=>{f.yaw=180;f.p=figs.length>1?'stand':'stand'});if(figs.length===1)figs[0].x=.55}
+  o={bg:(P1&&P1.bg)||'park',cam,f:figs,light:(L1&&L1.lk)||'shade'};
+  if(p==='museum'){o.bd=2.2;o.statue=3.1;if(!es.includes('story')&&figs.length===1){figs[0].x=.7;figs[0].yaw=figs[0].yaw||-20}}
+  if(p==='spot')o.crowd=es.includes('clean')||es.includes('blur')?0:6;
+  if(p==='cafe'||p==='home'||p==='rest'){if(!l)o.light='window'}
+  if(es.includes('blur'))o.blur=1,o.bd=o.bd||6;
+  const flt=[L1&&L1.flt,...es.map(e=>KN.e[e].flt)].filter(Boolean).join(' ');if(flt)o.flt=flt;if(L1&&L1.ov)o.ov=L1.ov;
+  if(s==='pet'){o={bg:(P1&&P1.bg)||'park',pet:1,f:[],cam:{h:.45,t:0,D:1.2,z:1}}}
+ }
+ const best=results()[0];
+ if(!person&&best)o=null;
+ const title=[s&&lab('s',s),p&&lab('p',p),l&&lab('l',l),...es.map(e=>lab('e',e))].filter(Boolean).map(x=>x[1]+' '+x[2]).join(' · ');
+ const sec=[];
+ if(s&&KN.s[s].h.length)sec.push(['📸 拍'+lab('s',s)[2]+'的要点',KN.s[s].h]);
+ if(P1)sec.push(['📍 '+lab('p',p)[2]+'：这里有'+P1.has+'，可以这样用',P1.h]);
+ for(const x of SEL.p.slice(1))sec.push(['📍 '+lab('p',x)[2],KN.p[x].h.slice(0,2)]);
+ if(L1)sec.push(['☀️ '+lab('l',l)[2]+'：光这样用',L1.h]);
+ for(const x of SEL.l.slice(1))sec.push(['☀️ '+lab('l',x)[2],KN.l[x].h.slice(0,2)]);
+ for(const e of es)sec.push(['✨ 想要'+lab('e',e)[2]+'：这样做',KN.e[e].h]);
+ for(const g of gs)if(KN.g[g].h.length)sec.push(['🎒 用'+lab('g',g)[2].replace(/^有 /,''),KN.g[g].h]);
+ const warn=[P1&&P1.n,L1&&L1.n,...SEL.p.slice(1).map(x=>KN.p[x].n),...SEL.l.slice(1).map(x=>KN.l[x].n)].filter(Boolean);
+ return {o,title,sec,warn,best:best&&best.r,person:!!(person&&s!=='pet'),pet:s==='pet'};
+}
+function camTxt(c){return[HLAB(c.h),Math.abs(c.t)<1?'0°':Math.abs(c.t)+'° '+(c.t<0?'后倾':'前倾'),c.D<1?Math.round(c.D*100)+' cm':c.D.toFixed(1)+' m',zl(c.z)]}
+let CMP=null;
+function composedHTML(){const c=compose();CMP=c;if(!c)return '';
+ let pic='',how='',top='',cam=null;
+ if(c.o){const sv=scene3(Object.assign({},c.o)).svg;pic='<div class="dpv">'+(c.o.flt?'<div style="filter:'+c.o.flt+';width:100%;height:100%">'+sv+'</div>':sv)+(c.o.ov?'<i class="lo" style="background:'+LO[c.o.ov]+'"></i>':'')+'<i class="grid"></i></div>';cam=c.o.cam;how=c.o.pet?side3({cam,side:'pet'}):side3(Object.assign({},c.o));top=c.o.pet?topLive(cam,0,'shade',true):topLive(cam,(c.o.f[0]&&c.o.f[0].yaw)||0,c.o.light,false)}
+ else if(c.best){const r=c.best,lf=SEL.l.map(x=>KN.l[x].flt).filter(Boolean).join(' ');pic='<div class="dpv'+(r.pv.k==='land'?' wide':'')+'">'+(lf?'<div style="filter:'+lf+';width:100%;height:100%">'+thumb(r)+'</div>':thumb(r))+'<i class="grid"></i></div>';how=howSvg(r);top=topSvg(r);cam=null}
+ const ct=cam?camTxt(cam):(c.best?c.best.c:['','','','']);
+ return '<section class="cmp"><div class="cmph"><span>🧩 为你组合的拍法</span><h3>'+c.title+'</h3></div><div class="hw'+(top?' three':'')+'"><figure class="hp"><figcaption>🖼️ 拍出来大概是这样</figcaption>'+pic+'</figure><figure class="hp"><figcaption>📱 手机这样拿</figcaption><div class="hsv">'+how+'</div><div class="dcam">'+[['📏','高度'],['📐','倾斜'],['↔️','距离'],['🔍','焦段']].map((m,i)=>'<div><span>'+m[0]+' '+m[1]+'</span><b>'+ct[i]+'</b></div>').join('')+'</div></figure>'+(top?'<figure class="hp"><figcaption>👣 你站在哪、光从哪来</figcaption><div class="hsv tv">'+top+'</div></figure>':'')+'</div>'+
+ '<div class="secs">'+c.sec.map(x=>'<div class="sc"><h4>'+x[0]+'</h4><ul>'+x[1].map(t=>'<li>'+t+'</li>').join('')+'</ul></div>').join('')+(c.warn.length?'<div class="sc wn"><h4>⚠️ 注意</h4><ul>'+c.warn.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>':'')+(c.person?'<details class="pd"><summary>👀 人物细节：按快门前看一眼</summary><ul>'+DETAIL.map(d=>'<li><span>'+d[0]+'</span>'+d[1]+'</li>').join('')+'</ul></details>':'')+'</div>'+
+ (c.o?'<div class="da"><button type="button" class="btn pri" id="csim">🎛️ 自己调一调</button></div><div id="cstage"></div>':'')+'</section>'}
+function mountStage(el,cfg){document.querySelectorAll('.stg').forEach(x=>x.remove());document.querySelectorAll('#csim,#dsim').forEach(b=>b.hidden=false);el.innerHTML=stageHTML(cfg);stageInit(cfg)}
+function bindComposed(){const b=document.getElementById('csim');if(!b||!CMP||!CMP.o)return;b.onclick=()=>{const o=CMP.o;const sg=o.pet?{subj:'pet',scene:{bg:o.bg,f:[]},cam:Object.assign({},o.cam)}:{subj:'person',scene:Object.assign({},o,{f:o.f.map(f=>Object.assign({},f))}),cam:Object.assign({},o.cam),lo:['shade','side','golden','back','window','front','top'],g:[o.light||'shade'],b:['top'],who:o.f.length===1&&!(o.f[0].sc<.8)};mountStage(document.getElementById('cstage'),sg);b.hidden=true}}
+
+/* ---------- state ---------- */
+let SEL={s:[],p:[],l:[],e:[],g:[]},MODE='loose',Q='',FAV=[];
+try{FAV=JSON.parse(localStorage.getItem('cam-fav')||'[]');const sv=JSON.parse(localStorage.getItem('cam-sel2')||'null');if(sv)SEL=Object.assign(SEL,sv)}catch(e){}
+const save=()=>{try{localStorage.setItem('cam-fav',JSON.stringify(FAV));localStorage.setItem('cam-sel2',JSON.stringify(SEL))}catch(e){}};
+const LAB={};for(const c of CAT)for(const o of c.o)LAB[c.k+':'+o[0]]=o;
+const lab=(k,v)=>LAB[k+':'+v]||['','',v];
+/* ---------- previews ---------- */
+const TH={};
+function thumb(r){if(TH[r.id])return TH[r.id];const v=r.pv;let h;
+ if(v.k==='p')h=scene3(Object.assign({},v)).svg;
+ else if(v.k==='pet')h=scene3({bg:v.bg,pet:1,f:[],cam:v.cam}).svg;
+ else if(v.k==='food')h=food3(v.cam,300,400,v.item);
+ else if(v.k==='bld')h=bld3(v.cam,300,400);
+ else if(v.k==='land')h=scene3({bg:v.bg,cam:v.cam,f:v.f||[]},400,300).svg;
+ else{const x=R[v.r]();h=x.replace(/^<div class="pv[^"]*">/,'').replace(/<i class="g"><\/i>.*$/,'')}
+ if(v.flt)h='<div style="filter:'+v.flt+';width:100%;height:100%">'+h+'</div>';
+ return TH[r.id]=h}
+/* ---------- matching ---------- */
+const KS=['s','p','l','e','g'],WT={s:10,p:3,l:3,e:4,g:2};
+function score(r){let sc=0,miss=0;for(const k of KS){const sel=SEL[k];if(!sel.length)continue;const hit=sel.filter(x=>r[k].includes(x)).length;if(hit)sc+=hit*WT[k]+(k==='p'&&r.p.length<=3?4:0);else miss++}return{sc,miss}}
+function txtOf(r){return r.t+r.d.join('')+r.c.join('')+r.x+KS.map(k=>r[k].map(x=>lab(k,x)[2]).join('')).join('')}
+function results(){const any=KS.some(k=>SEL[k].length);
+ if(Q.trim()){const ws=Q.trim().split(/[\s,，、]+/).filter(Boolean);return RC.map(r=>{const t=txtOf(r);let n=0;for(const w of ws){if(t.includes(w))n+=3;else for(const c of w)if(t.includes(c))n+=.35}return{r,sc:n,miss:0}}).filter(x=>x.sc>=1.5).sort((a,b)=>b.sc-a.sc)}
+ if(!any)return[];
+ let list=RC.map(r=>Object.assign({r},score(r)));
+ if(SEL.s.length)list=list.filter(x=>x.r.s.some(v=>SEL.s.includes(v)));
+ list=MODE==='strict'?list.filter(x=>x.miss===0):list.filter(x=>x.sc>0);
+ return list.sort((a,b)=>b.sc-a.sc||a.miss-b.miss)}
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+function chips(){return CAT.map(c=>'<section class="grp"><h2><span>'+c.e+'</span>'+c.zh+(SEL[c.k].length?'<button type="button" class="cl1" data-clr="'+c.k+'">清空这一组</button>':'')+'</h2><div class="chips">'+c.o.map(o=>'<button type="button" class="chip" data-c="'+c.k+'" data-v="'+o[0]+'" aria-pressed="'+SEL[c.k].includes(o[0])+'"><span class="em">'+o[1]+'</span>'+o[2]+'</button>').join('')+'</div></section>').join('')}
+function card(x){const r=x.r;const tags=['l','e','g'].flatMap(k=>r[k].filter(v=>SEL[k].includes(v)).map(v=>'<i>'+lab(k,v)[1]+' '+lab(k,v)[2]+'</i>'));const ms=Q.trim()?[]:KS.filter(k=>SEL[k].length&&!SEL[k].some(v=>r[k].includes(v))).map(k=>({s:'拍什么',p:'地点',l:'光线',e:'效果',g:'工具'})[k]);return '<button type="button" class="rc" data-id="'+r.id+'"><span class="th'+(r.pv.k==='land'?' wide':'')+'">'+thumb(r)+'</span><span class="rb"><b>'+r.t+(FAV.includes(r.id)?' <span class="st">★</span>':'')+'</b><span class="cm">'+r.c.map(v=>'<em>'+v+'</em>').join('')+'</span>'+(tags.length?'<span class="tgs">'+tags.join('')+'</span>':'')+(ms.length?'<span class="ms">'+ms.join('、')+'不完全符合</span>':'')+'</span></button>'}
+let JUMPOK=false,BARV=true;function upJump(){$('jump').hidden=!(JUMPOK&&!BARV)}
+function drawRes(){const list=results(),any=KS.some(k=>SEL[k].length)||Q.trim();
+ $('cnt').textContent=any?list.length+' 个':'';$('jump').textContent='👇 看 '+list.length+' 个拍法';JUMPOK=!!(any&&list.length);upJump();
+ if(!any){$('res').innerHTML='<p class="hint">👆 点上面的选项，马上告诉你手机怎么拿。也可以 <button type="button" class="lk" id="rnd2">🎲 随便来一个</button></p><h3 class="sub">大家常用的拍法</h3><div class="rl">'+['longleg','face','half','flat','bowl','thirds','rows','pet','hands'].map(id=>card({r:RC.find(r=>r.id===id)})).join('')+'</div>';const b=$('rnd2');if(b)b.onclick=rand;return}
+ if(!list.length){$('res').innerHTML=composedHTML()+'<p class="hint">🤔 没有现成的拍法完全符合。上面是按你的条件组合的方案；也可以换成“宽松匹配”。</p>';bindComposed();return}
+ if(Q.trim()){$('res').innerHTML='<div class="rl">'+list.map(card).join('')+'</div>';return}
+ const ex=list.filter(x=>x.miss===0),pa=list.filter(x=>x.miss>0);
+ $('res').innerHTML=composedHTML()+'<h3 class="sub">✅ 现成的拍法：完全符合 <small>'+ex.length+' 个</small></h3>'+(ex.length?'<div class="rl">'+ex.map(card).join('')+'</div>':'<p class="hint" style="margin:8px 0">没有同时符合所有条件的拍法，看看下面的。</p>')+(pa.length?'<h3 class="sub" style="margin-top:22px">🔸 部分符合，也可以参考 <small>'+pa.length+' 个</small></h3><div class="rl">'+pa.map(card).join('')+'</div>':'');bindComposed()}
+const LMAP={gold:'golden',back:'back',shade:'shade',soft:'shade',side:'side',win:'window',morning:'side'};
+function stgCfg(r){const v=r.pv;if(v.k==='p'){const lo=['shade','side','golden','back','front','top'];if(r.l.includes('win'))lo.unshift('window');const g=[...new Set(r.l.map(x=>LMAP[x]).filter(Boolean))].filter(x=>lo.includes(x));return{subj:'person',scene:Object.assign({},v,{f:v.f.map(f=>Object.assign({},f))}),cam:Object.assign({},v.cam),lo,g:g.length?g:['shade'],b:['top'],who:v.f.length===1&&!(v.f[0].sc<.8)}}
+ if(v.k==='pet')return{subj:'pet',scene:{bg:v.bg,f:[]},cam:Object.assign({},v.cam)};
+ if(v.k==='food')return{subj:'food',item:v.item,cam:Object.assign({},v.cam),food:1};
+ if(v.k==='land')return{subj:'land',orient:'l',scene:{bg:v.bg,f:v.f||[]},cam:Object.assign({},v.cam)};
+ if(v.k==='bld')return{subj:'bld',cam:Object.assign({},v.cam)};return null}
+function detail(id){const r=RC.find(x=>x.id===id),f=FAV.includes(id),sg=stgCfg(r),per=r.s.some(x=>PERSON.includes(x))&&r.pv.k!=='food'&&!(r.pv.k==='p'&&!r.pv.f.length);
+ const tp=topSvg(r);$('dlg').innerHTML='<div class="dc" role="dialog" aria-modal="true" aria-labelledby="dt"><button type="button" class="x" id="dx" aria-label="关闭">✕</button><h2 id="dt">'+r.t+'</h2><div class="hw'+(tp?' three':'')+'"><figure class="hp"><figcaption>🖼️ 拍出来是这样</figcaption><div class="dpv'+(r.pv.k==='land'?' wide':'')+'">'+thumb(r)+'<i class="grid"></i></div><a class="real" href="https://unsplash.com/s/photos/'+r.q+'" target="_blank" rel="noopener">看真实照片示例 ↗</a></figure><figure class="hp"><figcaption>📱 手机这样拿</figcaption><div class="hsv">'+howSvg(r)+'</div><div class="dcam">'+[['📏','高度'],['📐','倾斜'],['↔️','距离'],['🔍','焦段']].map((m,i)=>'<div><span>'+m[0]+' '+m[1]+'</span><b>'+r.c[i]+'</b></div>').join('')+'</div></figure>'+(tp?'<figure class="hp"><figcaption>👣 你站在哪、光从哪来</figcaption><div class="hsv tv">'+tp+'</div></figure>':'')+'</div><div class="dg"><div><h3 class="sth" style="margin-top:4px">👉 怎么拍</h3><ol>'+r.d.map(s=>'<li>'+s+'</li>').join('')+'</ol><p class="no">⚠️ '+r.x+'</p>'+(per?'<details class="pd"><summary>👀 人物细节：按快门前看一眼</summary><ul>'+DETAIL.map(d=>'<li><span>'+d[0]+'</span>'+d[1]+'</li>').join('')+'</ul></details>':'')+'<div class="dtags">'+KS.flatMap(k=>r[k].filter(v=>!(k==='g'&&v==='phone')).map(v=>'<i>'+lab(k,v)[1]+' '+lab(k,v)[2]+'</i>')).join('')+'</div><div class="da">'+(sg?'<button type="button" class="btn pri" id="dsim">🎛️ 自己调一调</button>':'')+'<button type="button" class="btn" id="dfav" aria-pressed="'+f+'">'+(f?'★ 已收藏':'☆ 收藏')+'</button><button type="button" class="btn" id="drnd">🎲 换一个</button></div></div></div><div id="dstage"></div></div>';
+ $('dlg').hidden=false;document.body.classList.add('lock');
+ $('dx').onclick=close;$('dfav').onclick=()=>{const i=FAV.indexOf(id);i<0?FAV.push(id):FAV.splice(i,1);save();$('dfav').setAttribute('aria-pressed',i<0);$('dfav').textContent=i<0?'★ 已收藏':'☆ 收藏';drawRes();drawFav()};$('drnd').onclick=rand;
+ if(sg)$('dsim').onclick=()=>{mountStage($('dstage'),sg);$('dstage').insertAdjacentHTML('afterbegin','<h3 class="sth">🎛️ 拖一拖，看照片怎么变</h3>');$('dsim').hidden=true;$('dstage').scrollIntoView({behavior:'smooth',block:'start'})};
+ $('dx').focus()}
+function close(){$('dlg').hidden=true;document.body.classList.remove('lock');$('dlg').innerHTML=''}
+function rand(){const l=results();const pool=l.length?l.map(x=>x.r):RC;detail(pool[Math.floor(Math.random()*pool.length)].id)}
+const fig2=(o,cap)=>'<figure><div class="mini">'+scene3(o).svg+(o.lov?'<i class="lo" style="background:'+LO[o.lov]+'"></i>':'')+'</div><figcaption>'+cap+'</figcaption></figure>';
+let LSIM=null;
+function drawLearn(){const sim={subj:'person',subjects:[['person','人'],['food','美食'],['bld','建筑']],scene:{bg:'park',f:[W1()]},cam:{h:.5,t:-12,D:1.8,z:1},lo:['shade','side','golden','back','front','top'],g:['shade','golden'],b:['top'],who:1};
+ LSIM=sim;$('learn').innerHTML='<section class="lsim"><h2>🎛️ 先玩一下：拖高度、倾斜、距离</h2><p class="hint" style="margin:4px 0 0;text-align:left">右边的提示会告诉你这张照片哪里好、哪里不好。</p><div id="lstage"></div></section>'+LRN.map((c,i)=>'<details class="lc"'+(i<1?' open':'')+'><summary><span class="em">'+c.e+'</span><b>'+c.t+'</b><span class="k">'+c.k+'</span></summary><div class="lb">'+
+ (c.v?'<div class="lv">'+c.v.map(v=>fig2({bg:'park',cam:v[1],f:[W1()]},'手机在'+v[0])).join('')+'</div>':'')+
+ (c.v2?'<div class="lv two">'+c.v2.map(v=>fig2({bg:'street',cam:v[1],f:[W1()]},v[0]+'：人一样大，背景不同')).join('')+'</div>':'')+
+ (c.v3?'<div class="lv">'+c.v3.map(v=>fig2({bg:'park',cam:{h:1.3,t:0,D:2,z:2},light:v[1],lov:v[1],f:[W1({p:'pocket'})]},v[0])).join('')+'</div>':'')+
+ (c.pairs?'<div class="pairs">'+DPAIR.map(p=>'<div class="pr"><b>'+p[0]+'</b><div class="lv two">'+fig2(p[1],'❌ 之前')+fig2(p[2],'✅ 改好')+'</div></div>').join('')+'</div>':'')+
+ '<ul>'+c.b.map(b=>'<li>'+b+'</li>').join('')+'</ul></div></details>').join('')}
+function drawFav(){const l=RC.filter(r=>FAV.includes(r.id));$('fav').innerHTML=l.length?'<div class="rl">'+l.map(r=>card({r})).join('')+'</div>':'<p class="hint">⭐ 还没有收藏。打开任何一个拍法，点“收藏”，下次就在这里。</p>'}
+function tab(t){for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-current',b.dataset.t===t?'page':'false');$('find').hidden=t!=='find';$('learnp').hidden=t!=='learn';$('favp').hidden=t!=='fav';if(t==='learn'){if(!$('learn').innerHTML)drawLearn();mountStage($('lstage'),LSIM)}if(t==='fav')drawFav();if(t!=='find')$('jump').hidden=true;else upJump();window.scrollTo(0,0)}
+function init(){$('chipsw').innerHTML=chips();$('total').textContent=RC.length;
+ new IntersectionObserver(es=>{BARV=es[0].isIntersecting||es[0].boundingClientRect.top<0;upJump()}).observe($('resbar'));$('jump').onclick=()=>$('resbar').scrollIntoView({behavior:'smooth'});
+ $('chipsw').addEventListener('click',e=>{const c=e.target.closest('[data-clr]');if(c){SEL[c.dataset.clr]=[];save();$('chipsw').innerHTML=chips();drawRes();return}const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.c,v=b.dataset.v,a=SEL[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);save();$('chipsw').innerHTML=chips();drawRes()});
+ $('res').addEventListener('click',e=>{const b=e.target.closest('.rc');if(b)detail(b.dataset.id)});
+ $('fav').addEventListener('click',e=>{const b=e.target.closest('.rc');if(b)detail(b.dataset.id)});
+ $('q').addEventListener('input',e=>{Q=e.target.value;drawRes()});
+ for(const b of document.querySelectorAll('.mode button'))b.addEventListener('click',()=>{MODE=b.dataset.m;for(const x of document.querySelectorAll('.mode button'))x.setAttribute('aria-pressed',x===b);drawRes()});
+ $('clr').onclick=()=>{SEL={s:[],p:[],l:[],e:[],g:[]};Q='';$('q').value='';save();$('chipsw').innerHTML=chips();drawRes()};
+ $('rnd').onclick=rand;
+ $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)close()});
+ for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>tab(b.dataset.t));
+ drawRes();
+}
+init();
+
+}
+</script>
+</body>
+</html>
